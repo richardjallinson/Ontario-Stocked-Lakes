@@ -232,7 +232,7 @@ const I18N={
   helpRules:"Regulations",helpRulesText:"The app imports Ontario's open regulation data for the season named on the Regulations tab, and warns you when that season has passed. Current official Ontario rules remain the final verification source.",
   helpTrips:"Trips & catches",helpTripsText:"Trip notes and catch logs are stored on this device. Save a backup below before you reset or change devices.",
   helpWeather:"Weather",helpWeatherText:"Weather alerts come from Environment and Climate Change Canada. Weather information is for trip planning and safety, not a bite prediction.",
-  privacy:"Privacy",privacyText:"Location is requested only when you use a location feature, and is never sent anywhere. Your most recent position is kept on this device for two weeks so distances still show next time. Trips and catches stay on this device.",
+  privacy:"Privacy",privacyText:"Location is requested only when you use a location feature, and is never sent to us. A search near you asks Ontario's public lake-data service for lakes in that area, and the map loads tiles for the area on screen; there is no account, so neither request is tied to your name. Your most recent position is kept on this device for two weeks so distances still show next time. Trips and catches stay on this device.",
   dataSources:"Government data sources",disclaimer:"Not an official Government of Ontario app.",
   yourData:"Your data",yourDataText:"Trips, catches and saved lakes stay on this device. Save a backup before you change or reset your device.",
   exportData:"Save a backup",importData:"Restore a backup",
@@ -311,7 +311,7 @@ const I18N={
   helpReports:"Lake reports",
   helpReportsText:"The Reports tab on each lake sums up that lake's stocking record, shows today's sunrise, sunset and moon phase, and checks Environment Canada for active weather alerts. It also gives you one-tap searches of Ontario fishing forums, Reddit and Google for recent posts about that lake. Sunrise, sunset and moon are worked out on your phone and need no signal; the alert check and the searches do. The app does not predict whether fish will bite, and the posts you find are written by other anglers, not by us. Nothing you do in the Reports tab is sent anywhere.",
   helpTracking:"Location tracking",
-  helpTrackingText:"Track follows your position on the lake map, and Record draws a breadcrumb trail behind you that you can save and name. Both need the screen to stay on \u2014 iOS stops feeding position to the app once the phone locks, so a trail will have a gap if the screen sleeps. The map recentres on you while you are tracking, and stops auto-panning as soon as you drag it, so you can look around without losing the trail. Recording is off every time the app opens: continuous GPS is the fastest way to flatten a battery, and turning it on should always be your decision. Your position is never transmitted.",
+  helpTrackingText:"Track follows your position on the lake map, and Record draws a breadcrumb trail behind you that you can save and name. Both need the screen to stay on \u2014 iOS stops feeding position to the app once the phone locks, so a trail will have a gap if the screen sleeps. The map recentres on you while you are tracking, and stops auto-panning as soon as you drag it, so you can look around without losing the trail. Recording is off every time the app opens: continuous GPS is the fastest way to flatten a battery, and turning it on should always be your decision. Your position is never sent to us; the map only loads tiles for the area on screen.",
 
   reportsIntro:"Every lake now has a Reports tab.",
   reportsTitle:"Lake report",
@@ -608,7 +608,7 @@ const I18N={
   helpRules:"Règlements",helpRulesText:"L’application importe les données ouvertes de l’Ontario pour la saison indiquée dans l’onglet Règlements et vous avertit lorsque cette saison est passée. Les règles officielles actuelles de l’Ontario demeurent la source finale de vérification.",
   helpTrips:"Sorties et prises",helpTripsText:"Les notes de sortie et les prises sont enregistrées sur cet appareil. Enregistrez une copie ci-dessous avant de changer d’appareil.",
   helpWeather:"Météo",helpWeatherText:"Les alertes météo proviennent d’Environnement et Changement climatique Canada. Elles servent à la planification et à la sécurité, pas à prédire les prises.",
-  privacy:"Confidentialité",privacyText:"La position est demandée seulement lorsque vous utilisez une fonction géolocalisée et n’est jamais transmise. Votre position la plus récente est conservée sur cet appareil pendant deux semaines afin que les distances s’affichent à la prochaine ouverture. Les sorties et les prises restent sur cet appareil.",
+  privacy:"Confidentialité",privacyText:"La position est demandée seulement lorsque vous utilisez une fonction géolocalisée et ne nous est jamais transmise. Une recherche près de vous demande au service de données publiques de l’Ontario les lacs du secteur, et la carte charge les tuiles de la zone affichée; il n’y a aucun compte, donc aucune de ces demandes n’est liée à votre nom. Votre position la plus récente est conservée sur cet appareil pendant deux semaines afin que les distances s’affichent à la prochaine ouverture. Les sorties et les prises restent sur cet appareil.",
   dataSources:"Sources de données gouvernementales",disclaimer:"Ceci n’est pas une application officielle du gouvernement de l’Ontario.",
   yourData:"Vos données",yourDataText:"Les sorties, les prises et les lacs enregistrés restent sur cet appareil. Enregistrez une copie avant de changer ou de réinitialiser votre appareil.",
   exportData:"Enregistrer une copie",importData:"Restaurer une copie",
@@ -686,7 +686,7 @@ const I18N={
   helpReports:"Rapports de lac",
   helpReportsText:"L'onglet Rapports de chaque lac r\u00e9sume son registre d'ensemencement, affiche le lever et le coucher du soleil ainsi que la phase de la lune du jour, et v\u00e9rifie les alertes m\u00e9t\u00e9o actives d'Environnement Canada. Il propose aussi des recherches en un geste dans les forums de p\u00eache de l'Ontario, sur Reddit et sur Google pour trouver des publications r\u00e9centes sur ce lac. Le soleil et la lune sont calcul\u00e9s sur votre appareil et ne demandent aucun signal; la v\u00e9rification des alertes et les recherches en exigent un. L'application ne pr\u00e9dit pas si le poisson mordra, et les publications trouv\u00e9es sont r\u00e9dig\u00e9es par d'autres p\u00eacheurs, non par nous. Rien de ce que vous faites dans l'onglet Rapports n'est transmis.",
   helpTracking:"Suivi de position",
-  helpTrackingText:"Suivi affiche votre position sur la carte du lac, et Enregistrer trace derri\u00e8re vous un parcours que vous pouvez enregistrer et nommer. Les deux exigent que l'\u00e9cran reste allum\u00e9 : iOS cesse de transmettre la position \u00e0 l'application d\u00e8s que le t\u00e9l\u00e9phone se verrouille, et le trac\u00e9 pr\u00e9sentera alors une coupure. La carte se recentre sur vous pendant le suivi et cesse de le faire d\u00e8s que vous la d\u00e9placez, ce qui vous permet d'explorer sans perdre votre trac\u00e9. L'enregistrement est d\u00e9sactiv\u00e9 \u00e0 chaque ouverture : le GPS continu vide une batterie tr\u00e8s vite, et l'activer doit toujours \u00eatre votre choix. Votre position n'est jamais transmise.",
+  helpTrackingText:"Suivi affiche votre position sur la carte du lac, et Enregistrer trace derri\u00e8re vous un parcours que vous pouvez enregistrer et nommer. Les deux exigent que l'\u00e9cran reste allum\u00e9 : iOS cesse de transmettre la position \u00e0 l'application d\u00e8s que le t\u00e9l\u00e9phone se verrouille, et le trac\u00e9 pr\u00e9sentera alors une coupure. La carte se recentre sur vous pendant le suivi et cesse de le faire d\u00e8s que vous la d\u00e9placez, ce qui vous permet d'explorer sans perdre votre trac\u00e9. L'enregistrement est d\u00e9sactiv\u00e9 \u00e0 chaque ouverture : le GPS continu vide une batterie tr\u00e8s vite, et l'activer doit toujours \u00eatre votre choix. Votre position ne nous est jamais transmise; la carte charge seulement les tuiles de la zone affich\u00e9e.",
 
   reportsIntro:"Chaque lac a maintenant un onglet Rapports.",
   reportsTitle:"Rapport du lac",
@@ -799,7 +799,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v7p";
+const APP_VERSION="v7q";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -817,8 +817,27 @@ const CAUGHT_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO
 const BATHY_URL="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer";
 const BATHY_LAYER=30;
 let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false,userLoc=null,currentView="explore";
-let trips=JSON.parse(localStorage.getItem("osl-trips")||"[]"),recentLakes=JSON.parse(localStorage.getItem("osl-recent")||"[]");
-let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(JSON.parse(localStorage.getItem("osl-favorites")||"[]"));
+/* Reading saved data must never be able to stop this file. These three reads
+   used to be bare JSON.parse calls at the top level: one damaged value threw
+   before the splash timer further down existed, and the splash then stayed up
+   on every launch. storedJSON returns the fallback instead, and parks the
+   unreadable text under "<key>-damaged" (first time only) so nothing of the
+   person's is thrown away by the next save. */
+function storedJSON(key,fallback){
+ let raw=null;
+ try{raw=localStorage.getItem(key)}catch(e){return fallback}
+ if(raw==null||raw==="")return fallback;
+ try{
+  const v=JSON.parse(raw);
+  if(v==null||typeof v!=="object"||Array.isArray(v)!==Array.isArray(fallback))throw new Error("shape");
+  return v;
+ }catch(e){
+  try{if(localStorage.getItem(key+"-damaged")==null)localStorage.setItem(key+"-damaged",raw)}catch(_){}
+  return fallback;
+ }
+}
+let trips=storedJSON("osl-trips",[]),recentLakes=storedJSON("osl-recent",[]);
+let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(storedJSON("osl-favorites",[]));
 const $=id=>document.getElementById(id);
 
 /* ---------------------------------------------------------------------------
@@ -973,8 +992,8 @@ try{savedTrails=JSON.parse(localStorage.getItem("osl-saved-trails")||"[]")||[]}c
 let shownTrailIds=[];
 try{shownTrailIds=JSON.parse(localStorage.getItem("osl-trails-shown")||"[]")||[]}catch(e){shownTrailIds=[]}
 const savedTrailLines={main:{},detail:{}};
-function persistSavedTrails(){try{localStorage.setItem("osl-saved-trails",JSON.stringify(savedTrails))}catch(e){}}
-function persistShown(){try{localStorage.setItem("osl-trails-shown",JSON.stringify(shownTrailIds))}catch(e){}}
+function persistSavedTrails(){try{localStorage.setItem("osl-saved-trails",JSON.stringify(savedTrails))}catch(e){}durableSoon()}
+function persistShown(){try{localStorage.setItem("osl-trails-shown",JSON.stringify(shownTrailIds))}catch(e){}durableSoon()}
 function drawSavedTrails(which,mapObj){
  if(!mapObj)return;
  Object.keys(savedTrailLines[which]).forEach(id=>{
@@ -1116,9 +1135,9 @@ function lakeKeyForSpots(l){
  }catch(e){}
 })();
 function getSpots(lk){return savedSpots[lk]||[]}
-function setSpots(lk,spots){savedSpots[lk]=spots;try{localStorage.setItem("osl-spots",JSON.stringify(savedSpots))}catch(e){}}
+function setSpots(lk,spots){savedSpots[lk]=spots;try{localStorage.setItem("osl-spots",JSON.stringify(savedSpots))}catch(e){}durableSoon()}
 function getShownSpots(lk){return shownSpotIds[lk]||[]}
-function setShownSpots(lk,ids){shownSpotIds[lk]=ids;try{localStorage.setItem("osl-spots-shown",JSON.stringify(shownSpotIds))}catch(e){}}
+function setShownSpots(lk,ids){shownSpotIds[lk]=ids;try{localStorage.setItem("osl-spots-shown",JSON.stringify(shownSpotIds))}catch(e){}durableSoon()}
 /* Icon library for spots: what Navionics calls symbols. Each is a compact
    SVG path drawn in the chosen colour, so a "blue fish" and a "red fish"
    are the same shape in different category colours. */
@@ -1157,7 +1176,9 @@ function drawSpots(which,mapObj){if(!mapObj||!currentLakeForSpots)return;Object.
 function redrawSpots(){drawSpots("main",map);drawSpots("detail",detailMap)}
 function setSpotCreation(on){spotCreationMode=on;document.body.classList.toggle("spotCreating",on)}
 function attachTapHold(mapObj){
- /* Leaflet 1.1.1 predates the TapHold handler (added in 1.8), so on iOS a
+ /* (Written when the bundled Leaflet was believed to be 1.1.1; it is 1.9.4.
+    The hand-rolled timer below is kept because it is what has been tested
+    on device.) Leaflet before 1.8 has no TapHold handler, so on iOS a
     press-and-hold never becomes a contextmenu event and spotLongPress was
     simply never called -- the feature worked on a desktop right-click and
     nowhere else. Rather than move the whole app to a new Leaflet, this is
@@ -1584,8 +1605,9 @@ async function loadDetailContours(l){
   contourCache.set(key,gj);
   if(contourCache.size>30)contourCache.delete(contourCache.keys().next().value);
  }
- /* The user may have opened a different lake while the fetch was in flight. */
- if(token!==contourToken||!detailMap)return;
+ /* The user may have opened a different lake while the fetch was in flight --
+    or switched the sheet to Map or Topo, which must stay free of depth bands. */
+ if(token!==contourToken||!detailMap||!(BASEMAPS[detailBaseKey]||{}).contours)return;
  if(!gj||!gj.features||!gj.features.length)return;
  /* Labels, not just popups. A 1.2px line is close to untappable on a phone,
     so the depth is printed on the line the way a paper chart does it, and the
@@ -1674,18 +1696,32 @@ function makeBaseLayer(b){
   if(co||co==="")img.crossOrigin=co===true?"":co;
   img.alt=""; img.setAttribute("role","presentation");
   const url=this.getTileUrl(coords);
-  let tries=0, settled=false;
+  let tries=0, settled=false, active=false, dead=false;
   const settle=err=>{if(settled)return;settled=true;done(err,img)};
-  const ask=()=>{inflight++;img.src=url};
-  img.onload=()=>{inflight--;pump();settle(null)};
-  img.onerror=()=>{
-   inflight--;
+  /* v7q: the counter is only ever touched through ask/release, and release
+     is a no-op unless THIS tile really holds a slot. Before, every load
+     event subtracted one -- and Leaflet fires an extra one whenever it
+     discards a tile (it swaps the image for a blank). Each pan or zoom
+     pushed the counter below zero and the six-at-a-time cap stopped holding. */
+  const release=()=>{if(active){active=false;inflight--}};
+  const ask=()=>{if(dead)return;active=true;inflight++;img.src=url};
+  /* Listeners, not img.onload/onerror: when Leaflet abandons tiles on a zoom
+     it overwrites those two properties, which would strand a slot forever. */
+  img.addEventListener("load",()=>{
+   /* A blank image means Leaflet threw this tile away. Free its slot if it
+      had one, never request it again, and do not report it as loaded. */
+   if(img.getAttribute("src")===L.Util.emptyImageUrl){dead=true;release();pump();return}
+   release();pump();settle(null);
+  });
+  img.addEventListener("error",()=>{
+   if(dead)return;
+   release();
    /* Back off further each time: a server shedding load needs a moment, and
       hammering it is what caused the drop in the first place. */
    if(tries++<WMS_RETRIES)setTimeout(()=>{queue.push(ask);pump()},WMS_RETRY_MS*tries);
    else settle(new Error("tile"));
    pump();
-  };
+  });
   queue.push(ask); pump();
   return img;
  };
@@ -1709,7 +1745,9 @@ function setDetailBasemap(key){
  applyDetailBase();
  if((BASEMAPS[key]||{}).contours){
   if(detailLakeObj)loadDetailContours(detailLakeObj);
- }else if(detailContours){
+ }else{
+  contourToken++;   /* cancels a depth fetch still in flight */
+  if(!detailContours)return;
   try{detailMap.removeLayer(detailContours)}catch(e){}detailContours=null;
   try{detailMap.attributionControl.removeAttribution(t("bathyNote"))}catch(e){}
  }
@@ -4503,7 +4541,10 @@ function noteLakeSheetOpened(){
   if(localStorage.getItem("osl-review-asked")==="1")return;
   const n=(parseInt(localStorage.getItem("osl-review-sheets"),10)||0)+1;
   localStorage.setItem("osl-review-sheets",String(n));
-  const today=new Date().toISOString().slice(0,10);
+  /* The phone's own calendar day. toISOString() is UTC, which rolls over at
+     7 or 8 pm in Ontario and counted one evening as two days. */
+  const now=new Date(),p2=n=>String(n).padStart(2,"0");
+  const today=now.getFullYear()+"-"+p2(now.getMonth()+1)+"-"+p2(now.getDate());
   let days=[];
   try{days=JSON.parse(localStorage.getItem("osl-review-days")||"[]")}catch(e){days=[]}
   if(!Array.isArray(days))days=[];
@@ -5058,10 +5099,43 @@ const nativeBridge=k=>window.webkit&&window.webkit.messageHandlers&&window.webki
    Language, units and text size stay plain localStorage on purpose: losing
    them costs two taps, and rebuilding them here would be complexity spent on
    nothing. */
-const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked"];
+const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked",
+ /* v7q: fishing spots and saved trails. They were left in web storage only,
+    so a storage purge or a move to a new phone kept the trips and lost every
+    mark on the water. */
+ "osl-spots","osl-spots-shown","osl-saved-trails","osl-trails-shown"];
+/* Keys whose value must parse as JSON. osl-review-asked is a plain flag. */
+const DURABLE_JSON_KEYS=DURABLE_KEYS.filter(k=>k!=="osl-review-asked");
+function storedReadable(k){
+ const raw=localStorage.getItem(k);
+ if(raw==null)return true;
+ try{const v=JSON.parse(raw);return v!=null&&typeof v==="object"}catch(e){return false}
+}
+/* Spot and trail saves can come in pairs (the list, then which are shown),
+   so they share one write to the Documents file a moment later rather than
+   two back to back. Wrapped so a failure here can never break the save that
+   called it. */
+let durableTimer=0;
+function durableSoon(){
+ try{clearTimeout(durableTimer);durableTimer=setTimeout(()=>{try{persistDurable()}catch(e){}},150)}catch(e){}
+}
+/* Re-read spots and trails into memory after a restore or an import, and
+   put them back on whichever maps are open. */
+function reloadSpotsAndTrails(){
+ try{
+  savedSpots=storedJSON("osl-spots",{});shownSpotIds=storedJSON("osl-spots-shown",{});
+  savedTrails=storedJSON("osl-saved-trails",[]);shownTrailIds=storedJSON("osl-trails-shown",[]);
+  redrawSavedTrails();redrawSpots();
+ }catch(e){}
+}
 const SAVED_AT_KEY="osl-saved-at";
 
+/* Nothing is written to the Documents file until startup has read it. A save
+   in the first instant after launch used to be able to stamp an emptied web
+   store as "newest", and the good file was then ignored. */
+var durableReady=false;   /* var on purpose: readable (as undefined) even if a save runs before this line */
 function persistDurable(){
+ if(!durableReady)return;
  const stamp=Date.now();
  try{localStorage.setItem(SAVED_AT_KEY,String(stamp))}catch(e){}
  const br=nativeBridge("persistStore");
@@ -5082,22 +5156,32 @@ async function restoreDurable(){
  }catch(e){ /* the plain web: nothing at that path, and nothing to do */ }
  const localAt=Number(localStorage.getItem(SAVED_AT_KEY)||0);
  let changed=false;
- if(file&&file.data&&Number(file.savedAt||0)>localAt){
+ /* The Documents copy wins when it is newer -- and, key by key, when the web
+    copy of that key can no longer be read at all. */
+ const fileNewer=!!(file&&file.data&&Number(file.savedAt||0)>localAt);
+ if(file&&file.data){
   for(const k of DURABLE_KEYS){
-   if(typeof file.data[k]==="string"&&file.data[k]!==localStorage.getItem(k)){
+   if(!fileNewer&&!(DURABLE_JSON_KEYS.indexOf(k)>=0&&!storedReadable(k)))continue;
+   if(typeof file.data[k]!=="string")continue;
+   /* The file is only trusted for JSON keys if it parses: a damaged file
+      must not replace readable data. */
+   if(DURABLE_JSON_KEYS.indexOf(k)>=0){try{JSON.parse(file.data[k])}catch(e){continue}}
+   if(file.data[k]!==localStorage.getItem(k)){
     try{localStorage.setItem(k,file.data[k]);changed=true}catch(e){}
    }
   }
   if(changed){
-   try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}
-   trips=JSON.parse(localStorage.getItem("osl-trips")||"[]");
-   favoriteKeys=new Set(JSON.parse(localStorage.getItem("osl-favorites")||"[]"));
-   recentLakes=JSON.parse(localStorage.getItem("osl-recent")||"[]");
+   if(fileNewer){try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}}
+   trips=storedJSON("osl-trips",[]);
+   favoriteKeys=new Set(storedJSON("osl-favorites",[]));
+   recentLakes=storedJSON("osl-recent",[]);
+   reloadSpotsAndTrails();
   }
  }
  // First run after this update, or a fresh install restored from an iCloud
  // device backup: make sure the Documents file exists from here on. On the
  // web this is only the stamp write.
+ durableReady=true;
  persistDurable();
  // The web fallback can at least ask Safari not to evict. Best effort;
  // browsers that do not support it ignore it.
@@ -5110,9 +5194,13 @@ window.__nativeBackupFailed=()=>toast("The backup could not be saved. Try again,
 
 function exportMyData(){
  const payload={app:"Ontario Stocked Lakes",version:APP_VERSION,exported:new Date().toISOString(),
-  trips:JSON.parse(localStorage.getItem("osl-trips")||"[]"),
-  favorites:JSON.parse(localStorage.getItem("osl-favorites")||"[]"),
-  recent:JSON.parse(localStorage.getItem("osl-recent")||"[]")};
+  trips:storedJSON("osl-trips",[]),
+  favorites:storedJSON("osl-favorites",[]),
+  recent:storedJSON("osl-recent",[]),
+  spots:storedJSON("osl-spots",{}),
+  spotsShown:storedJSON("osl-spots-shown",{}),
+  trails:storedJSON("osl-saved-trails",[]),
+  trailsShown:storedJSON("osl-trails-shown",[])};
  const json=JSON.stringify(payload,null,2);
  const filename="ontario-stocked-lakes-backup.json";
 
@@ -5128,7 +5216,7 @@ function exportMyData(){
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download=filename;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- toast("Saved a backup of your trips, catches and saved lakes.");
+ toast("Saved a backup of your trips, catches, saved lakes, spots and trails.");
 }
 
 function importMyData(file){
@@ -5139,11 +5227,19 @@ function importMyData(file){
    if(Array.isArray(d.trips))localStorage.setItem("osl-trips",JSON.stringify(d.trips));
    if(Array.isArray(d.favorites))localStorage.setItem("osl-favorites",JSON.stringify(d.favorites));
    if(Array.isArray(d.recent))localStorage.setItem("osl-recent",JSON.stringify(d.recent));
+   /* Spots and trails: only when the backup carries them, so restoring a
+      backup made before v7q leaves the marks already on this phone alone. */
+   const isObj=v=>v&&typeof v==="object"&&!Array.isArray(v);
+   if(isObj(d.spots))localStorage.setItem("osl-spots",JSON.stringify(d.spots));
+   if(isObj(d.spotsShown))localStorage.setItem("osl-spots-shown",JSON.stringify(d.spotsShown));
+   if(Array.isArray(d.trails))localStorage.setItem("osl-saved-trails",JSON.stringify(d.trails));
+   if(Array.isArray(d.trailsShown))localStorage.setItem("osl-trails-shown",JSON.stringify(d.trailsShown));
    persistDurable();
-   trips=JSON.parse(localStorage.getItem("osl-trips")||"[]");
+   trips=storedJSON("osl-trips",[]);
    migrateTrips();
-   favoriteKeys=new Set(JSON.parse(localStorage.getItem("osl-favorites")||"[]"));
-   recentLakes=JSON.parse(localStorage.getItem("osl-recent")||"[]");
+   favoriteKeys=new Set(storedJSON("osl-favorites",[]));
+   recentLakes=storedJSON("osl-recent",[]);
+   reloadSpotsAndTrails();
    apply();toast("Restored your backup.");
   }catch(e){toast("That file is not a Stocked Lakes backup. Choose the .json file you exported.")}
  };
