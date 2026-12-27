@@ -1573,6 +1573,10 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .campHero{margin:0 0 12px}
 .campHero .searchrow{margin-top:12px}
 .campFilters{margin-bottom:10px}
+/* Camping has two pills, not four, and "Lakes within 60 km" is too long for
+   half a phone's width, so on a phone they stack. Side by side from 700px. */
+.filters.campFilters:not(.wideline){grid-template-columns:1fr}
+@media(min-width:700px){.filters.campFilters:not(.wideline){grid-template-columns:1fr 1fr}}
 .campNote.parkFeeNote{margin:0 2px 14px}
 /* Lake sheet: one camping section with two sub-headings. The distance sits
    in a small label at the right, so a heading never breaks as "within 35 / km". */

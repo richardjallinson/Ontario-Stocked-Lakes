@@ -20,6 +20,7 @@ const I18N={
   campOsm:"Park and campground locations \u00a9 OpenStreetMap contributors (ODbL).",
   campNearArea:"near {area}",
   campNearTown:"Parks near {town}",campFromTown:"Distance from {town}",
+  campLakesWithin:"Lakes within {n} km",
   lakeCampStays:"Campgrounds and lodging",lakeCampDirections:"Directions",
   lakeCampNone:"Nothing within {n} km is on the map for this area. That means no data, not that there is nowhere to stay.",
   lakeCampOsm:"Campground and lodging locations \u00a9 OpenStreetMap contributors (ODbL). Community-maintained and incomplete: confirm a place is open and taking bookings before you drive.",
@@ -344,7 +345,7 @@ const I18N={
   helpTracking:"Location tracking",
   helpTrackingText:"Track follows your position on the lake map, and Record draws a breadcrumb trail behind you that you can save and name. Both need the screen to stay on \u2014 iOS stops feeding position to the app once the phone locks, so a trail will have a gap if the screen sleeps. The map recentres on you while you are tracking, and stops auto-panning as soon as you drag it, so you can look around without losing the trail. Recording is off every time the app opens: continuous GPS is the fastest way to flatten a battery, and turning it on should always be your decision. Your position is never sent to us; the map only loads tiles for the area on screen.",
 
-  reportsIntro:"Every lake now has a Reports tab.",
+  reportsIntro:"New: Camping. Find parks near stocked lakes.",
   reportsTitle:"Lake report",
   reportsSub:"Built from Ontario stocking records and today's conditions. Recent angler reports open in your browser.",
   stockedRecent:"This year",
@@ -430,6 +431,7 @@ const I18N={
   campOsm:"Emplacements des parcs et des terrains de camping \u00a9 les contributeurs d\u2019OpenStreetMap (ODbL).",
   campNearArea:"pr\u00e8s de {area}",
   campNearTown:"Parcs pr\u00e8s de {town}",campFromTown:"Distance de {town}",
+  campLakesWithin:"Lacs \u00e0 moins de {n} km",
   lakeCampStays:"Campings et h\u00e9bergement",lakeCampDirections:"Itin\u00e9raire",
   lakeCampNone:"Rien \u00e0 moins de {n} km ne figure sur la carte pour ce secteur. Cela signifie une absence de donn\u00e9es, pas qu\u2019il n\u2019y a nulle part o\u00f9 loger.",
   lakeCampOsm:"Emplacements des campings et de l\u2019h\u00e9bergement \u00a9 les contributeurs d\u2019OpenStreetMap (ODbL). Donn\u00e9es communautaires et incompl\u00e8tes : v\u00e9rifiez qu\u2019un \u00e9tablissement est ouvert et accepte les r\u00e9servations avant de partir.",
@@ -750,7 +752,7 @@ const I18N={
   helpTracking:"Suivi de position",
   helpTrackingText:"Suivi affiche votre position sur la carte du lac, et Enregistrer trace derri\u00e8re vous un parcours que vous pouvez enregistrer et nommer. Les deux exigent que l'\u00e9cran reste allum\u00e9 : iOS cesse de transmettre la position \u00e0 l'application d\u00e8s que le t\u00e9l\u00e9phone se verrouille, et le trac\u00e9 pr\u00e9sentera alors une coupure. La carte se recentre sur vous pendant le suivi et cesse de le faire d\u00e8s que vous la d\u00e9placez, ce qui vous permet d'explorer sans perdre votre trac\u00e9. L'enregistrement est d\u00e9sactiv\u00e9 \u00e0 chaque ouverture : le GPS continu vide une batterie tr\u00e8s vite, et l'activer doit toujours \u00eatre votre choix. Votre position ne nous est jamais transmise; la carte charge seulement les tuiles de la zone affich\u00e9e.",
 
-  reportsIntro:"Chaque lac a maintenant un onglet Rapports.",
+  reportsIntro:"Nouveau : Camping. Trouvez des parcs pr\u00e8s de lacs ensemenc\u00e9s.",
   reportsTitle:"Rapport du lac",
   reportsSub:"\u00c9tabli \u00e0 partir des registres d'ensemencement de l'Ontario et des conditions du jour. Les rapports r\u00e9cents des p\u00eacheurs s'ouvrent dans votre navigateur.",
   stockedRecent:"Cette ann\u00e9e",
@@ -861,7 +863,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v7z";
+const APP_VERSION="v8a";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2858,7 +2860,7 @@ function campControlsMarkup(withSort){
  const sp=campSpeciesChoices();
  return `<div class="filters campFilters">
   <span class="fpill"><i class="fi" aria-hidden="true">${CAMP_ICON_FISH}</i><select id="campSpecies" aria-label="${t("allSpecies")}"><option value="">${t("allSpecies")}</option>${sp.map(s=>`<option value="${esc(s)}"${s===campState.sp?" selected":""}>${esc(speciesLabel(s))}</option>`).join("")}</select></span>
-  <span class="fpill"><i class="fi" aria-hidden="true">${CAMP_ICON_PIN}</i><select id="campKm" aria-label="${t("withinKm").replace("{n}",campState.km)}">${PARK_KM_CHOICES.map(k=>`<option value="${k}"${k===campState.km?" selected":""}>${t("withinKm").replace("{n}",k)}</option>`).join("")}</select></span>
+  <span class="fpill"><i class="fi" aria-hidden="true">${CAMP_ICON_PIN}</i><select id="campKm" aria-label="${t("campLakesWithin").replace("{n}",campState.km)}">${PARK_KM_CHOICES.map(k=>`<option value="${k}"${k===campState.km?" selected":""}>${t("campLakesWithin").replace("{n}",k)}</option>`).join("")}</select></span>
  </div>
  ${withSort?`<div class="filters wideline campFilters"><label class="inlinefield sortField"><span>${t("sortResults")}</span><select id="campSort"><option value="near"${campState.sort==="near"?" selected":""}>${t("closest")}</option><option value="lakes"${campState.sort==="lakes"?" selected":""}>${t("campSortLakes")}</option></select></label></div>`:""}`;
 }
@@ -3773,9 +3775,9 @@ function updateDashboard(){
 function showReportsIntro(){
  const host=$("dataAge"); if(!host||!host.parentNode)return;
  if(document.getElementById("reportsIntro"))return;
- let n=0; try{ n=Number(localStorage.getItem("osl-reports-intro")||0); }catch(e){ return; }
+ let n=0; try{ n=Number(localStorage.getItem("osl-camping-intro")||0); }catch(e){ return; }
  if(n>=5)return;
- try{ localStorage.setItem("osl-reports-intro",String(n+1)); }catch(e){}
+ try{ localStorage.setItem("osl-camping-intro",String(n+1)); }catch(e){}
  const el=document.createElement("span");
  el.id="reportsIntro"; el.className="reportsIntro"; el.textContent=" "+t("reportsIntro");
  host.parentNode.appendChild(el);
