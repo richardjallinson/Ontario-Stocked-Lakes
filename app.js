@@ -21,6 +21,7 @@ const I18N={
   campNearArea:"near {area}",
   campNearTown:"Parks near {town}",campFromTown:"Distance from {town}",
   campLakesWithin:"Lakes within {n} km",
+  myParks:"My Parks",campFavAria:"Save this park",
   campHiddenFish:"{n} parks with no {species} stocked within {km} km since {year} are not shown.",
   campHiddenFishOne:"1 park with no {species} stocked within {km} km since {year} is not shown.",
   campNoParkFish:"No park has {species} stocked within {km} km since {year}. Try a wider distance or another fish.",
@@ -284,7 +285,7 @@ const I18N={
   regs2026:"Fishing Regulations",regs2026Sub:"Official Ontario fishing rules",
   fishOnlineSub:"Government lake information",fishOnlineSub2:"Government lake information and maps",
   lakesNearYou:"Lakes near you",sortedByDrive:"Sorted by how far you'd have to drive.",within:"Within",
-  myLakesSub:"Lakes you've saved. Tap \u2606 on any lake to keep it here.",filterSavedPh:"Filter your saved lakes",
+  myLakesSub:"Lakes and parks you've saved. Tap \u2606 on any lake or park to keep it here.",filterSavedPh:"Filter your saved lakes",
   tripsCatches:"Trips & catches",logbookSub:"Your logbook, stored on this device.",
   findFishHead:"\uD83D\uDD0E Find Fish",findFishSub:"Find which lakes hold a species, near you.",
   modeAny:"Anywhere the fish are",modeStocked:"Stocked lakes only",
@@ -435,6 +436,7 @@ const I18N={
   campNearArea:"pr\u00e8s de {area}",
   campNearTown:"Parcs pr\u00e8s de {town}",campFromTown:"Distance de {town}",
   campLakesWithin:"Lacs \u00e0 moins de {n} km",
+  myParks:"Mes parcs",campFavAria:"Enregistrer ce parc",
   campHiddenFish:"{n} parcs sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} ne sont pas affich\u00e9s.",
   campHiddenFishOne:"1 parc sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} n\u2019est pas affich\u00e9.",
   campNoParkFish:"Aucun parc n\u2019a d\u2019ensemencement de {species} \u00e0 moins de {km} km depuis {year}. Essayez une distance plus grande ou un autre poisson.",
@@ -695,7 +697,7 @@ const I18N={
   regs2026:"R\u00e8glements de p\u00eache",regs2026Sub:"R\u00e8gles de p\u00eache officielles de l'Ontario",
   fishOnlineSub:"Renseignements gouvernementaux sur les lacs",fishOnlineSub2:"Renseignements et cartes du gouvernement",
   lakesNearYou:"Lacs pr\u00e8s de vous",sortedByDrive:"Tri\u00e9s selon la distance \u00e0 parcourir.",within:"Dans un rayon de",
-  myLakesSub:"Vos lacs enregistr\u00e9s. Touchez \u2606 sur un lac pour l'ajouter ici.",filterSavedPh:"Filtrer vos lacs enregistr\u00e9s",
+  myLakesSub:"Vos lacs et parcs enregistr\u00e9s. Touchez \u2606 sur un lac ou un parc pour l'ajouter ici.",filterSavedPh:"Filtrer vos lacs enregistr\u00e9s",
   tripsCatches:"Sorties et prises",logbookSub:"Votre carnet, conserv\u00e9 sur cet appareil.",
   findFishHead:"\uD83D\uDD0E Trouver du poisson",findFishSub:"Trouvez les lacs o\u00f9 vit une esp\u00e8ce, pr\u00e8s de vous.",
   modeAny:"Partout o\u00f9 vit le poisson",modeStocked:"Lacs ensemenc\u00e9s seulement",
@@ -869,7 +871,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8b";
+const APP_VERSION="v8d";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2808,6 +2810,58 @@ let exploreMode="lakes";            // "lakes" | "camping" -- which half of Expl
 let campState={km:PARK_KM_DEFAULT,sort:"near",sp:"",open:null,q:""};
 let parkMap=null;
 
+/* Saved parks (v8c). The same idea as a saved lake: a star, nothing more.
+   Kept under its own key and, like saved lakes, copied to the Documents file
+   and into "Save a backup" (see DURABLE_KEYS, exportMyData, importMyData).
+   The buttons use the class "pstar", NOT "star": render() binds every .star
+   to the lake toggle, which would file a park under saved lakes. */
+let favoriteParks=new Set(storedJSON("osl-fav-parks",[]));
+function reloadFavParks(){try{favoriteParks=new Set(storedJSON("osl-fav-parks",[]))}catch(e){}}
+function parkStar(id,big){
+ const on=favoriteParks.has(id);
+ return `<button type="button" class="${big?"bigstar ":""}pstar${on?" saved":""}" data-favpark="${esc(id)}" aria-label="${t("campFavAria")}" aria-pressed="${on}">${on?"\u2605":"\u2606"}</button>`;
+}
+function paintParkStars(){
+ document.querySelectorAll("[data-favpark]").forEach(b=>{
+  const on=favoriteParks.has(b.dataset.favpark);
+  b.classList.toggle("saved",on);b.textContent=on?"\u2605":"\u2606";b.setAttribute("aria-pressed",String(on));
+ });
+}
+function toggleFavPark(id){
+ if(!id)return;
+ favoriteParks.has(id)?favoriteParks.delete(id):favoriteParks.add(id);
+ try{localStorage.setItem("osl-fav-parks",JSON.stringify([...favoriteParks]))}catch(e){}
+ durableSoon();
+ paintParkStars();
+ if(currentView==="favorites")renderFavParks();
+}
+/* One park card, used by the Camping list and by My Parks. */
+function parkCardHtml(x,km,sp,cutoff,centre){
+ const head=x.top.length?esc(x.top.slice(0,3).map(speciesLabel).join(" \u2022 "))+(x.top.length>3?` <span class="more">+${x.top.length-3}</span>`:""):"";
+ const where=x.away!=null&&centre?`<span class="dist">${kmLabel(x.away)} ${bearingLabel(centre[0],centre[1],x.p.lat,x.p.lon)}</span>`:"";
+ return `<article class="record parkCard" data-park="${esc(x.p.id)}"><div class="topline"><div><h4>${esc(parkFullName(x.p))}</h4>${parkAreaLine(x.p)?`<div class="parkArea">${esc(parkAreaLine(x.p))}</div>`:""}${head?`<div class="species">${head}</div>`:""}</div><div class="cardactions"><span class="pill parkPill${x.n?"":" none"}">${num(x.n)}</span>${parkStar(x.p.id)}${CAMP_CHEVRON}</div></div><div class="meta">${where}<span>${esc(campCountLine(x.n,km,sp,cutoff))}</span></div></article>`;
+}
+function parkSummary(p,km,sp,centre){
+ const near=lakesNearPark(p,km,sp);
+ const tally=new Map();
+ near.forEach(x=>x.spp.forEach(s=>tally.set(s,(tally.get(s)||0)+1)));
+ const top=[...tally.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(e=>e[0]);
+ return {p,n:near.length,top,away:centre?distance(centre[0],centre[1],p.lat,p.lon):null};
+}
+/* My Lakes also lists the parks that have been starred. Empty (and so
+   invisible) until there is one. */
+function renderFavParks(){
+ const el=$("favParks");if(!el)return;
+ const saved=parksLoaded&&lakes.length?parks.filter(p=>favoriteParks.has(p.id)):[];
+ if(!saved.length){el.innerHTML="";return}
+ const rc=recentlyStocked(),centre=userLoc;
+ const list=saved.map(p=>parkSummary(p,PARK_KM_DEFAULT,"",centre));
+ list.sort((a,b)=>(centre?a.away-b.away:0)||a.p.name.localeCompare(b.p.name));
+ el.innerHTML=`<div class="sectiontitle"><h3>${t("myParks")}</h3><span>${num(list.length)} ${t(list.length===1?"campParkOne":"campParkMany")}</span></div>
+ <div class="results campList">${list.map(x=>parkCardHtml(x,PARK_KM_DEFAULT,"",rc.cutoff,centre)).join("")}</div>`;
+ el.querySelectorAll("[data-park]").forEach(c=>c.onclick=e=>{if(e.target.closest("[data-favpark]"))return;openParkFromLake(c.dataset.park)});
+}
+
 function parkFullName(p){return t("campParkName").replace("{name}",p.name)}
 /* A park whose campgrounds are far apart (Algonquin) is listed once per
    campground area; this is the line that tells the entries apart. */
@@ -2928,13 +2982,7 @@ function renderCamping(){
  if(!lakes.length){el.innerHTML=`<div class="record empty">${t("loadingData")}</div>`;return}
  if(!parksLoaded||!parks.length){el.innerHTML=`<div class="record empty">${t("campNoData")}</div>`;return}
  const rc=recentlyStocked(),km=campState.km,sp=campState.sp,centre=campCentre();
- const list=parks.map(p=>{
-  const near=lakesNearPark(p,km,sp);
-  const tally=new Map();
-  near.forEach(x=>x.spp.forEach(s=>tally.set(s,(tally.get(s)||0)+1)));
-  const top=[...tally.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(e=>e[0]);
-  return {p,n:near.length,top,away:centre?distance(centre[0],centre[1],p.lat,p.lon):null};
- });
+ const list=parks.map(p=>parkSummary(p,km,sp,centre));
  /* "Closest" needs somewhere to measure from. Without a town or a location
     it falls back to most lakes first, the same way the lake list falls back
     to the alphabet. */
@@ -2957,11 +3005,7 @@ function renderCamping(){
  </section>
  ${campControlsMarkup(true)}
  <div class="sectiontitle"><h3>${townOrigin?esc(t("campNearTown").replace("{town}",townOrigin.name)):t("campParksTitle")}</h3><span id="campCount"></span></div>
- <div class="results campList">${shownList.map(x=>{
-  const head=x.top.length?esc(x.top.slice(0,3).map(speciesLabel).join(" • "))+(x.top.length>3?` <span class="more">+${x.top.length-3}</span>`:""):"";
-  const where=x.away!=null?`<span class="dist">${kmLabel(x.away)} ${bearingLabel(centre[0],centre[1],x.p.lat,x.p.lon)}</span>`:"";
-  return `<article class="record parkCard" data-park="${esc(x.p.id)}"><div class="topline"><div><h4>${esc(parkFullName(x.p))}</h4>${parkAreaLine(x.p)?`<div class="parkArea">${esc(parkAreaLine(x.p))}</div>`:""}${head?`<div class="species">${head}</div>`:""}</div><div class="cardactions"><span class="pill parkPill${x.n?"":" none"}">${num(x.n)}</span>${CAMP_CHEVRON}</div></div><div class="meta">${where}<span>${esc(campCountLine(x.n,km,sp,rc.cutoff))}</span></div></article>`;
- }).join("")}${sp&&!shownList.length?`<div class="record empty">${esc(t("campNoParkFish").replace("{species}",speciesLabel(sp)).replace("{km}",km).replace("{year}",rc.cutoff))}</div>`:""}<div class="record empty" id="campNoName" hidden>${t("campNoParkName")}</div></div>
+ <div class="results campList">${shownList.map(x=>parkCardHtml(x,km,sp,rc.cutoff,centre)).join("")}${sp&&!shownList.length?`<div class="record empty">${esc(t("campNoParkFish").replace("{species}",speciesLabel(sp)).replace("{km}",km).replace("{year}",rc.cutoff))}</div>`:""}<div class="record empty" id="campNoName" hidden>${t("campNoParkName")}</div></div>
  ${hiddenNoFish&&shownList.length?`<p class="microcopy campNote" id="campHiddenNote">${esc(t(hiddenNoFish===1?"campHiddenFishOne":"campHiddenFish").replace("{n}",num(hiddenNoFish)).replace("{species}",speciesLabel(sp)).replace("{km}",km).replace("{year}",rc.cutoff))}</p>`:""}
  ${campFootnote()}`;
  wireCampControls();
@@ -2971,7 +3015,7 @@ function renderCamping(){
   const go=()=>{if(userLoc)campState.sort="near";renderCamping()};
   if(userLoc)go();else locate(go);
  };
- el.querySelectorAll("[data-park]").forEach(c=>c.onclick=()=>openPark(c.dataset.park));
+ el.querySelectorAll("[data-park]").forEach(c=>c.onclick=e=>{if(e.target.closest("[data-favpark]"))return;openPark(c.dataset.park)});
  /* Typing narrows the list by park name as you go, by hiding cards rather
     than redrawing, so the keyboard stays up. Search (or Return) is what
     looks the text up as a town. */
@@ -3034,7 +3078,7 @@ function renderPark(p){
   return `<article class="record parkLake" data-plake="${i}"><div class="topline"><div><h4>${esc(l.name)}</h4><div class="species">${head}</div></div><div class="cardactions"><span class="pill">${esc(l.latestYear||"—")}</span>${CAMP_CHEVRON}</div></div><div class="meta"><span class="dist">${kmLabel(x.km)} ${bearingLabel(p.lat,p.lon,l.lat,l.lon)} ${t("campFromPark")}</span>${latest?`<span>${num(latest)} ${t("campStocked")}</span>`:""}</div></article>`;
  }).join("");
  el.innerHTML=`<button type="button" class="campBack" id="campBack">‹ ${t("campAllParks")}</button>
- <div class="detailhead parkHead"><div><h2>${esc(parkFullName(p))}</h2>${parkAreaLine(p)?`<div class="species">${esc(parkAreaLine(p))}</div>`:""}</div></div>
+ <div class="detailhead parkHead"><div><h2>${esc(parkFullName(p))}</h2>${parkAreaLine(p)?`<div class="species">${esc(parkAreaLine(p))}</div>`:""}</div>${parkStar(p.id,true)}</div>
  <div class="detailgrid"><div><small>${t("campStockedWithin").replace("{km}",km)}</small><b>${num(near.length)}</b></div>${away?`<div><small>${townOrigin?esc(t("campFromTown").replace("{town}",townOrigin.name)):t("campFromYou")}</small><b>${esc(away)}</b></div>`:""}<div><small>${t("campYears")}</small><b>${rc.cutoff}–${rc.cutoff+PARK_RECENT_YEARS-1}</b></div>${parkFeesCurrent()?`<div><small>${t("campFeeLabel")}</small><b>${campMoney(PARK_FEES.low)}–${campMoney(PARK_FEES.high)}</b></div>`:""}</div>
  ${mapAvailable?`<div class="parkMapWrap"><div id="parkMap" role="img" aria-label="${esc(parkFullName(p))}"></div></div>`:""}
  <div class="actionstack parkActions">
@@ -3139,6 +3183,7 @@ async function loadTripData(){
   if(r.ok){const j=await r.json();parks=j.parks||[];parksBuilt=j.built||"";parksLoaded=true}
  }catch(e){ /* not built; the Camping view says so and lake sheets carry no parks card */ }
  if(currentView==="explore"&&exploreMode==="camping")renderCamping();
+ if(currentView==="favorites")renderFavParks();
 }
 
 /* ---------------------------------------------------------------------------
@@ -3829,6 +3874,7 @@ function apply(){
     lake list -- data landing, a language switch, a location fix -- comes
     through here, so this one line keeps the Camping view current too. */
  if(currentView==="explore"&&exploreMode==="camping"){renderCamping();return}
+ if(currentView==="favorites")renderFavParks();
  let q=(currentView==="favorites"&&$("favSearch")?$("favSearch").value:committed.q).trim().toLowerCase();
  const sp=committed.sp,yr=committed.yr,radius=committed.radius;
  // A town query is a centre, not a text to match — "belleville" matches no
@@ -3970,7 +4016,7 @@ function render(){
   const meta=where+(l.stocked
    ?`<span>${num(latestFish)} stocked</span><span>${l.records.length} record${l.records.length===1?"":"s"}</span>`
    :`<span>${surveyMetaLabel(l)}</span>${depthFt(l.depthMax)?`<span>${depthFt(l.depthMax)} ft deep</span>`:""}`);
-  return `<article class="record" data-i="${i}"><div class="topline"><div><h4>${esc(l.name)}</h4><div class="species">${head}</div></div><div class="cardactions">${pill}<button class="star ${fav?"saved":""}" data-fav="${esc(l.key)}" aria-label="Favourite">${fav?"★":"☆"}</button></div></div><div class="meta">${meta}</div></article>`;
+  return `<article class="record" data-i="${i}"><div class="topline"><div><h4>${esc(l.name)}</h4><div class="species">${head}</div></div><div class="cardactions">${pill}<button class="star ${fav?"saved":""}" data-fav="${esc(l.key)}" aria-label="Favourite">${fav?"★":"☆"}</button>${CAMP_CHEVRON}</div></div><div class="meta">${meta}</div></article>`;
  }).join("")||`<div class="record empty">${emptyMessage()}</div>`;
  /* The species plate used to live in Find Fish, which no longer exists. It
     belongs wherever a single species has been named — the same rule as before:
@@ -5443,6 +5489,8 @@ document.addEventListener("click",e=>{
     sheet is rebuilt on every open). */
  const mb=e.target.closest(".modeSwitch button");
  if(mb)setExploreMode(mb.dataset.mode);
+ const fp=e.target.closest("[data-favpark]");
+ if(fp){toggleFavPark(fp.dataset.favpark);return}
  const op=e.target.closest("[data-openpark]");
  if(op)openParkFromLake(op.dataset.openpark);
  /* The lake sheet's Map/Topo/Depth tabs. Delegated because detail() rebuilds
@@ -5563,7 +5611,9 @@ const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked",
  /* v7q: fishing spots and saved trails. They were left in web storage only,
     so a storage purge or a move to a new phone kept the trips and lost every
     mark on the water. */
- "osl-spots","osl-spots-shown","osl-saved-trails","osl-trails-shown"];
+ "osl-spots","osl-spots-shown","osl-saved-trails","osl-trails-shown",
+ /* v8c: parks starred in Camping. */
+ "osl-fav-parks"];
 /* Keys whose value must parse as JSON. osl-review-asked is a plain flag. */
 const DURABLE_JSON_KEYS=DURABLE_KEYS.filter(k=>k!=="osl-review-asked");
 function storedReadable(k){
@@ -5636,6 +5686,7 @@ async function restoreDurable(){
    favoriteKeys=new Set(storedJSON("osl-favorites",[]));
    recentLakes=storedJSON("osl-recent",[]);
    reloadSpotsAndTrails();
+   reloadFavParks();
   }
  }
  // First run after this update, or a fresh install restored from an iCloud
@@ -5660,7 +5711,8 @@ function exportMyData(){
   spots:storedJSON("osl-spots",{}),
   spotsShown:storedJSON("osl-spots-shown",{}),
   trails:storedJSON("osl-saved-trails",[]),
-  trailsShown:storedJSON("osl-trails-shown",[])};
+  trailsShown:storedJSON("osl-trails-shown",[]),
+  favParks:storedJSON("osl-fav-parks",[])};
  const json=JSON.stringify(payload,null,2);
  const filename="ontario-stocked-lakes-backup.json";
 
@@ -5694,12 +5746,16 @@ function importMyData(file){
    if(isObj(d.spotsShown))localStorage.setItem("osl-spots-shown",JSON.stringify(d.spotsShown));
    if(Array.isArray(d.trails))localStorage.setItem("osl-saved-trails",JSON.stringify(d.trails));
    if(Array.isArray(d.trailsShown))localStorage.setItem("osl-trails-shown",JSON.stringify(d.trailsShown));
+   /* Saved parks: only when the backup carries them, so a backup made before
+      v8c leaves the parks already saved on this phone alone. */
+   if(Array.isArray(d.favParks))localStorage.setItem("osl-fav-parks",JSON.stringify(d.favParks.filter(x=>typeof x==="string")));
    persistDurable();
    trips=storedJSON("osl-trips",[]);
    migrateTrips();
    favoriteKeys=new Set(storedJSON("osl-favorites",[]));
    recentLakes=storedJSON("osl-recent",[]);
    reloadSpotsAndTrails();
+   reloadFavParks();
    apply();toast("Restored your backup.");
   }catch(e){toast("That file is not a Stocked Lakes backup. Choose the .json file you exported.")}
  };

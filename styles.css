@@ -1585,11 +1585,28 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .lakeCamping .staysSection{margin-top:6px}
 .lakeCamping .parksCard .microcopy{margin-top:8px}
 .parkCard[hidden]{display:none}
+/* Park stars: the lake star's look under its own class (see app.js). */
+.pstar{border:0;background:transparent;color:#8494A5;font-size:29px;line-height:1;cursor:pointer;padding:0;font-family:inherit;-webkit-appearance:none;appearance:none}
+.pstar.saved{color:#C4941F}
+.pstar.bigstar{font-size:34px;flex:0 0 auto}
+.favParks:empty{display:none}
+.favParks{margin-bottom:6px}
+/* v8d: lake cards carry the arrow too. On the narrowest screens (Display
+   Zoom, 320 wide) the row is tightened so the card does not grow sideways. */
+.results .record .topline>div:first-child{min-width:0}
+@media (max-width:350px){
+ .results .record[data-i] .cardactions{gap:2px}
+ .results .record[data-i] .pill{padding-left:7px;padding-right:7px;font-size:11px}
+ .results .record[data-i] .star{font-size:25px;padding:0 1px}
+ .results .record[data-i] .campChev{margin-right:-7px}
+ .results .record[data-i] .campChev svg{width:16px;height:16px}
+ .results .record[data-i] .topline{gap:6px}
+}
 /* "Tap to open" arrow on park cards and on the lake rows of a park page. */
 .campList .cardactions{display:flex;align-items:center;gap:6px}
 .campChev{display:block;line-height:0;color:#9FB2C4;margin-right:-4px}
 .campChev svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.campList .record:active .campChev{color:var(--green)}
+.campList .record:active .campChev,.results .record:active .campChev{color:var(--green)}
 .parkArea{font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
 /* The half that is NOT selected looks like every other tappable control on
    the page: blue label (the iPhone's own blue, which is what the filter
