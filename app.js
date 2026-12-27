@@ -1,6 +1,31 @@
 
 const I18N={
  en:{
+  // Camping (v7r)
+  modeLakes:"Lakes",modeCamping:"Camping",modeSwitchLabel:"Explore lakes or camping",
+  campTitle:"Camp near stocked lakes",
+  campSub:"Pick a provincial park and see the waters Ontario has stocked around it.",
+  campFishFor:"I want to fish for",campAnyFish:"Any fish",
+  campWithin:"Lakes within",campShowFirst:"Show first",
+  campSortLakes:"Most stocked lakes",campSortNear:"Nearest to me",
+  campUseLocation:"Use my location to show distances",
+  campParksTitle:"Provincial parks",campParkOne:"park",campParkMany:"parks",
+  campParkName:"{name} Provincial Park",
+  campWatersN:"{n} stocked waters within {km} km",campWatersOne:"1 stocked water within {km} km",
+  campNone:"Ontario hasn't stocked a lake within {km} km since {year}.",
+  campNoneSp:"No {species} stocked within {km} km since {year}.",
+  campAllParks:"All parks",
+  campStockedWithin:"Stocked waters within {km} km",campFromYou:"Distance from you",campYears:"Stocking years counted",
+  campBook:"Booking, fees and season on Ontario Parks",campBookHome:"Booking, fees and season: Ontario Parks website",
+  campDirections:"Get directions to the park",
+  campAround:"Stocked waters around the park",campFromPark:"from the park",campStocked:"stocked",
+  campNote:"Counts come from Ontario's fish stocking records ({built}) and include only waters stocked since {year}. A few are creeks or rivers. Distances are straight lines, not driving distances. This app is not connected with Ontario Parks or the Government of Ontario. Check fishing rules, park fees and access before you go.",
+  campSample:"Lists {n} provincial park camping areas with drive-in campgrounds. A few parks may be missing.",
+  campOsm:"Park and campground locations \u00a9 OpenStreetMap contributors (ODbL).",
+  campNearArea:"near {area}",campFind:"Find a park by name",
+  campNoData:"The park list isn't in this copy of the app.",
+  parksNearLake:"\ud83c\udfd5\ufe0f Provincial parks within {n} km",parkSee:"See park",
+  parksNearNote:"Straight-line distance. Only parks with drive-in campgrounds are listed.",
   // Survey / species-presence wording. Three distinct facts — see speciesGap().
   fishPresentHead:"Fish species present",
   fishPresentSub:"Species recorded in Ontario's Aquatic Resource Area surveys.",
@@ -380,6 +405,31 @@ const I18N={
   asOf:"Ontario stocking data as of",liveData:"Ontario stocking data, loaded live."
  },
  fr:{
+  // Camping (v7r)
+  modeLakes:"Lacs",modeCamping:"Camping",modeSwitchLabel:"Explorer les lacs ou le camping",
+  campTitle:"Camper pr\u00e8s de lacs ensemenc\u00e9s",
+  campSub:"Choisissez un parc provincial et voyez les plans d\u2019eau que l\u2019Ontario a ensemenc\u00e9s aux alentours.",
+  campFishFor:"Je veux p\u00eacher",campAnyFish:"Tout poisson",
+  campWithin:"Lacs \u00e0 moins de",campShowFirst:"Afficher d\u2019abord",
+  campSortLakes:"Le plus de lacs ensemenc\u00e9s",campSortNear:"Le plus pr\u00e8s de moi",
+  campUseLocation:"Utiliser ma position pour afficher les distances",
+  campParksTitle:"Parcs provinciaux",campParkOne:"parc",campParkMany:"parcs",
+  campParkName:"Parc provincial {name}",
+  campWatersN:"{n} plans d\u2019eau ensemenc\u00e9s \u00e0 moins de {km} km",campWatersOne:"1 plan d\u2019eau ensemenc\u00e9 \u00e0 moins de {km} km",
+  campNone:"L\u2019Ontario n\u2019a ensemenc\u00e9 aucun lac \u00e0 moins de {km} km depuis {year}.",
+  campNoneSp:"Aucun ensemencement de {species} \u00e0 moins de {km} km depuis {year}.",
+  campAllParks:"Tous les parcs",
+  campStockedWithin:"Plans d\u2019eau ensemenc\u00e9s \u00e0 moins de {km} km",campFromYou:"Distance de vous",campYears:"Ann\u00e9es d\u2019ensemencement compt\u00e9es",
+  campBook:"R\u00e9servations, tarifs et saison sur Parcs Ontario",campBookHome:"R\u00e9servations, tarifs et saison : site de Parcs Ontario",
+  campDirections:"Itin\u00e9raire vers le parc",
+  campAround:"Plans d\u2019eau ensemenc\u00e9s autour du parc",campFromPark:"du parc",campStocked:"ensemenc\u00e9s",
+  campNote:"Les nombres proviennent des registres d\u2019ensemencement de l\u2019Ontario ({built}) et ne comptent que les plans d\u2019eau ensemenc\u00e9s depuis {year}. Quelques-uns sont des ruisseaux ou des rivi\u00e8res. Les distances sont \u00e0 vol d\u2019oiseau, pas des distances routi\u00e8res. Cette application n\u2019est pas associ\u00e9e \u00e0 Parcs Ontario ni au gouvernement de l\u2019Ontario. V\u00e9rifiez les r\u00e8glements de p\u00eache, les tarifs du parc et l\u2019acc\u00e8s avant de partir.",
+  campSample:"Compte {n} secteurs de camping de parcs provinciaux accessibles en voiture. Quelques parcs peuvent manquer.",
+  campOsm:"Emplacements des parcs et des terrains de camping \u00a9 les contributeurs d\u2019OpenStreetMap (ODbL).",
+  campNearArea:"pr\u00e8s de {area}",campFind:"Trouver un parc par son nom",
+  campNoData:"La liste des parcs n\u2019est pas incluse dans cette copie de l\u2019application.",
+  parksNearLake:"\ud83c\udfd5\ufe0f Parcs provinciaux \u00e0 moins de {n} km",parkSee:"Voir le parc",
+  parksNearNote:"Distance \u00e0 vol d\u2019oiseau. Seuls les parcs avec terrains de camping accessibles en voiture sont r\u00e9pertori\u00e9s.",
   // Formulation des relev\u00e9s d'esp\u00e8ces \u2014 trois faits distincts, voir speciesGap().
   fishPresentHead:"Esp\u00e8ces de poissons pr\u00e9sentes",
   fishPresentSub:"Esp\u00e8ces r\u00e9pertori\u00e9es dans les relev\u00e9s des aires de ressources aquatiques de l'Ontario.",
@@ -799,7 +849,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v7q";
+const APP_VERSION="v7s";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2686,6 +2736,241 @@ async function loadWaterbodies(){
    Both are optional, and both fail the same way the waterbody index does:
    silently. Missing files mean the cards simply do not render.
 --------------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------------
+   Camping (v7r).
+
+   The lake sheet has always answered "where can I stay near this lake?".
+   This is the same question asked from the other end: start from a
+   provincial park and see the waters Ontario has stocked around it.
+
+   Everything a park card says about fishing is worked out here, from the
+   stocking data the app already carries, every time it is drawn -- nothing
+   is stored, so the numbers move whenever the stocking file is rebuilt.
+   The park file itself (ontario-parks.json) holds a name and a location and
+   nothing that goes out of date: fees, seasons and facilities are Ontario
+   Parks' to publish, and each park page links there instead of copying them.
+
+   Declared up here, ahead of detail(), because detail() calls parksCard().
+--------------------------------------------------------------------------- */
+const PARK_KM_CHOICES=[15,35,60], PARK_KM_DEFAULT=35;
+const PARK_RECENT_YEARS=4;          // "recently stocked" = the newest year in the data and the three before it
+const ONTARIO_PARKS_HOME="https://www.ontarioparks.ca/";
+let parks=[],parksLoaded=false,parksBuilt="";
+let exploreMode="lakes";            // "lakes" | "camping" -- which half of Explore is showing
+let campState={km:PARK_KM_DEFAULT,sort:"lakes",sp:"",open:null,q:""};
+let parkMap=null;
+
+function parkFullName(p){return t("campParkName").replace("{name}",p.name)}
+/* A park whose campgrounds are far apart (Algonquin) is listed once per
+   campground area; this is the line that tells the entries apart. */
+function parkAreaLine(p){return p.area?t("campNearArea").replace("{area}",p.area):(p.town||"")}
+function kmLabel(km){return (km<10?km.toFixed(1):String(Math.round(km)))+" km"}
+
+/* Waters with a stocking record in the recent window. Rebuilt only when the
+   lake list changes, because every park card asks for it. */
+let _recentStocked={stamp:"",list:[],cutoff:0};
+function recentlyStocked(){
+ const stamp=lakes.length+"|"+rows.length;
+ if(_recentStocked.stamp===stamp)return _recentStocked;
+ let newest=0;
+ for(const l of lakes){if(l.stocked&&(l.latestYear||0)>newest)newest=l.latestYear}
+ const cutoff=newest?newest-(PARK_RECENT_YEARS-1):0;
+ const list=lakes.filter(l=>l.stocked&&isFinite(l.lat)&&isFinite(l.lon)&&(l.latestYear||0)>=cutoff);
+ _recentStocked={stamp,list,cutoff};
+ return _recentStocked;
+}
+function recentSpeciesOf(l,cutoff){
+ return [...new Set(l.records.filter(r=>Number(r.Stocking_Year)>=cutoff).map(r=>r.Species).filter(Boolean))].sort();
+}
+/* Straight-line, like every other distance in the app. The box test first
+   keeps this cheap enough to run for every park on every redraw. */
+function lakesNearPark(p,km,sp){
+ const rc=recentlyStocked(),out=[];
+ const dLat=km/111+0.02,dLon=km/(111*Math.cos(rad(p.lat)))+0.02;
+ for(const l of rc.list){
+  if(Math.abs(l.lat-p.lat)>dLat||Math.abs(l.lon-p.lon)>dLon)continue;
+  const d=distance(p.lat,p.lon,l.lat,l.lon);
+  if(d>km)continue;
+  const spp=recentSpeciesOf(l,rc.cutoff);
+  if(sp&&!spp.includes(sp))continue;
+  out.push({l,km:d,spp});
+ }
+ return out.sort((a,b)=>a.km-b.km);
+}
+function campSpeciesChoices(){
+ const rc=recentlyStocked(),set=new Set();
+ rc.list.forEach(l=>recentSpeciesOf(l,rc.cutoff).forEach(s=>set.add(s)));
+ return [...set].sort((a,b)=>speciesLabel(a).localeCompare(speciesLabel(b)));
+}
+function campCountLine(n,km,sp,cutoff){
+ if(n===0)return sp
+  ?t("campNoneSp").replace("{species}",speciesLabel(sp)).replace("{km}",km).replace("{year}",cutoff)
+  :t("campNone").replace("{km}",km).replace("{year}",cutoff);
+ return t(n===1?"campWatersOne":"campWatersN").replace("{n}",num(n)).replace("{km}",km);
+}
+function campControlsMarkup(withSort){
+ const sp=campSpeciesChoices();
+ return `<div class="campControls">
+  <label><span>${t("campFishFor")}</span><select id="campSpecies"><option value="">${t("campAnyFish")}</option>${sp.map(s=>`<option value="${esc(s)}"${s===campState.sp?" selected":""}>${esc(speciesLabel(s))}</option>`).join("")}</select></label>
+  <label><span>${t("campWithin")}</span><select id="campKm">${PARK_KM_CHOICES.map(k=>`<option value="${k}"${k===campState.km?" selected":""}>${k} km</option>`).join("")}</select></label>
+  ${withSort?`<label><span>${t("campShowFirst")}</span><select id="campSort"><option value="lakes"${campState.sort==="lakes"?" selected":""}>${t("campSortLakes")}</option><option value="near"${campState.sort==="near"?" selected":""}>${t("campSortNear")}</option></select></label>`:""}
+ </div>`;
+}
+function wireCampControls(){
+ const sp=$("campSpecies"),km=$("campKm"),so=$("campSort");
+ if(sp)sp.onchange=()=>{campState.sp=sp.value;renderCamping()};
+ if(km)km.onchange=()=>{campState.km=Number(km.value)||PARK_KM_DEFAULT;renderCamping()};
+ if(so)so.onchange=()=>{
+  campState.sort=so.value;
+  if(campState.sort==="near"&&!userLoc)return locate(renderCamping);
+  renderCamping();
+ };
+}
+function campFootnote(){
+ const rc=recentlyStocked();
+ const osm=parks.some(p=>p.src==="osm");
+ return `<p class="microcopy campNote">${t("campNote").replace("{built}",esc(stockingBuilt||"—")).replace("{year}",rc.cutoff)}</p>
+ <p class="microcopy campNote">${t("campSample").replace("{n}",parks.length)}${osm?" "+t("campOsm"):""}</p>`;
+}
+function destroyParkMap(){
+ if(parkMap){try{parkMap.remove()}catch(e){}parkMap=null}
+}
+
+function renderCamping(){
+ const el=$("campingView");if(!el)return;
+ if(campState.open){
+  const p=parks.find(x=>x.id===campState.open);
+  if(p&&lakes.length)return renderPark(p);
+  if(!p)campState.open=null;
+ }
+ destroyParkMap();
+ if(!lakes.length){el.innerHTML=`<div class="record empty">${t("loadingData")}</div>`;return}
+ if(!parksLoaded||!parks.length){el.innerHTML=`<div class="record empty">${t("campNoData")}</div>`;return}
+ const rc=recentlyStocked(),km=campState.km,sp=campState.sp;
+ const list=parks.map(p=>{
+  const near=lakesNearPark(p,km,sp);
+  const tally=new Map();
+  near.forEach(x=>x.spp.forEach(s=>tally.set(s,(tally.get(s)||0)+1)));
+  const top=[...tally.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(e=>e[0]);
+  return {p,n:near.length,top,away:userLoc?distance(userLoc[0],userLoc[1],p.lat,p.lon):null};
+ });
+ const byNear=campState.sort==="near"&&userLoc;
+ list.sort(byNear
+  ?(a,b)=>a.away-b.away
+  :(a,b)=>b.n-a.n||(userLoc?a.away-b.away:0)||a.p.name.localeCompare(b.p.name));
+ el.innerHTML=`<div class="campHead"><h2>${t("campTitle")}</h2><p>${t("campSub")}</p></div>
+ ${campControlsMarkup(true)}
+ ${userLoc?"":`<button type="button" class="campLocate" id="campLocate">${t("campUseLocation")}</button>`}
+ <input type="search" id="campFind" class="campFind" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t("campFind")}" aria-label="${t("campFind")}" value="${esc(campState.q)}">
+ <div class="sectiontitle"><h3>${t("campParksTitle")}</h3><span id="campCount"></span></div>
+ <div class="results campList">${list.map(x=>{
+  const head=x.top.length?esc(x.top.slice(0,3).map(speciesLabel).join(" • "))+(x.top.length>3?` <span class="more">+${x.top.length-3}</span>`:""):"";
+  const where=x.away!=null?`<span class="dist">${kmLabel(x.away)} ${bearingLabel(userLoc[0],userLoc[1],x.p.lat,x.p.lon)}</span>`:"";
+  return `<article class="record parkCard" data-park="${esc(x.p.id)}"><div class="topline"><div><h4>${esc(parkFullName(x.p))}</h4>${parkAreaLine(x.p)?`<div class="parkArea">${esc(parkAreaLine(x.p))}</div>`:""}${head?`<div class="species">${head}</div>`:""}</div><div class="cardactions"><span class="pill parkPill${x.n?"":" none"}">${num(x.n)}</span></div></div><div class="meta">${where}<span>${esc(campCountLine(x.n,km,sp,rc.cutoff))}</span></div></article>`;
+ }).join("")}</div>
+ ${campFootnote()}`;
+ wireCampControls();
+ const cl=$("campLocate");if(cl)cl.onclick=()=>locate(renderCamping);
+ el.querySelectorAll("[data-park]").forEach(c=>c.onclick=()=>openPark(c.dataset.park));
+ /* The name box hides cards rather than redrawing the view, so the keyboard
+    stays up and the box keeps its place while someone types. */
+ const find=$("campFind");
+ const applyFind=()=>{
+  const q=normName(campState.q);let n=0;
+  el.querySelectorAll("[data-park]").forEach(c=>{
+   const hit=!q||normName(c.querySelector("h4").textContent+" "+((c.querySelector(".parkArea")||{}).textContent||"")).includes(q);
+   c.hidden=!hit;if(hit)n++;
+  });
+  const cc=$("campCount");if(cc)cc.textContent=num(n)+" "+t(n===1?"campParkOne":"campParkMany");
+ };
+ if(find)find.oninput=()=>{campState.q=find.value;applyFind()};
+ applyFind();
+}
+
+function openPark(id){
+ campState.open=id;
+ renderCamping();
+ window.scrollTo({top:0,behavior:"auto"});
+}
+function closePark(){
+ campState.open=null;
+ renderCamping();
+ window.scrollTo({top:0,behavior:"auto"});
+}
+/* From a lake sheet's parks card. Closes the sheet and lands on that park. */
+function openParkFromLake(id){
+ if(!parks.some(p=>p.id===id))return;
+ $("sheet").classList.add("hidden");
+ exploreMode="camping";campState.open=id;
+ setView("explore");
+}
+function setExploreMode(m){
+ exploreMode=m==="camping"?"camping":"lakes";
+ if(exploreMode==="lakes")campState.open=null;
+ setView("explore");
+}
+
+function renderPark(p){
+ const el=$("campingView");if(!el)return;
+ destroyParkMap();
+ const rc=recentlyStocked(),km=campState.km,sp=campState.sp;
+ const near=lakesNearPark(p,km,sp);
+ const away=userLoc?`${kmLabel(distance(userLoc[0],userLoc[1],p.lat,p.lon))} ${bearingLabel(userLoc[0],userLoc[1],p.lat,p.lon)}`:"";
+ const rowsHtml=near.map((x,i)=>{
+  const l=x.l;
+  const head=x.spp.length?esc(x.spp.slice(0,3).map(speciesLabel).join(" • "))+(x.spp.length>3?` <span class="more">+${x.spp.length-3}</span>`:""):"";
+  const latest=l.records.filter(r=>Number(r.Stocking_Year)===l.latestYear).reduce((n,r)=>n+(Number(r.Number_of_Fish_Stocked)||0),0);
+  return `<article class="record parkLake" data-plake="${i}"><div class="topline"><div><h4>${esc(l.name)}</h4><div class="species">${head}</div></div><div class="cardactions"><span class="pill">${esc(l.latestYear||"—")}</span></div></div><div class="meta"><span class="dist">${kmLabel(x.km)} ${bearingLabel(p.lat,p.lon,l.lat,l.lon)} ${t("campFromPark")}</span>${latest?`<span>${num(latest)} ${t("campStocked")}</span>`:""}</div></article>`;
+ }).join("");
+ el.innerHTML=`<button type="button" class="campBack" id="campBack">‹ ${t("campAllParks")}</button>
+ <div class="detailhead parkHead"><div><h2>${esc(parkFullName(p))}</h2>${parkAreaLine(p)?`<div class="species">${esc(parkAreaLine(p))}</div>`:""}</div></div>
+ <div class="detailgrid"><div><small>${t("campStockedWithin").replace("{km}",km)}</small><b>${num(near.length)}</b></div>${away?`<div><small>${t("campFromYou")}</small><b>${esc(away)}</b></div>`:""}<div><small>${t("campYears")}</small><b>${rc.cutoff}–${rc.cutoff+PARK_RECENT_YEARS-1}</b></div></div>
+ ${mapAvailable?`<div class="parkMapWrap"><div id="parkMap" role="img" aria-label="${esc(parkFullName(p))}"></div></div>`:""}
+ <div class="actionstack parkActions">
+  <a class="secondaryAction" target="_blank" rel="noopener" href="${esc(p.url||ONTARIO_PARKS_HOME)}">${t(p.url?"campBook":"campBookHome")}</a>
+  <a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t("campDirections")}</a>
+ </div>
+ ${campControlsMarkup(false)}
+ <div class="sectiontitle"><h3>${t("campAround")}</h3><span>${num(near.length)}</span></div>
+ <div class="results campList">${rowsHtml||`<div class="record empty">${esc(campCountLine(0,km,sp,rc.cutoff))}</div>`}</div>
+ ${campFootnote()}`;
+ wireCampControls();
+ $("campBack").onclick=closePark;
+ const openLake=l=>{if(mapAvailable&&map){try{map.setView([l.lat,l.lon],11)}catch(e){}}detail(l)};
+ el.querySelectorAll("[data-plake]").forEach(c=>c.onclick=()=>openLake(near[+c.dataset.plake].l));
+ if(mapAvailable&&$("parkMap")){
+  try{
+   parkMap=L.map("parkMap",{scrollWheelZoom:false});
+   /* The view has to be set before anything is drawn: a circle cannot
+      report its bounds on a map that has no view yet. */
+   const bounds=L.latLng(p.lat,p.lon).toBounds(km*2000);
+   parkMap.fitBounds(bounds,{padding:[8,8]});
+   makeBaseLayer(BASEMAPS.map).addTo(parkMap);
+   L.circle([p.lat,p.lon],{radius:km*1000,color:"#13263C",weight:1.5,dashArray:"5 6",fillOpacity:.04,interactive:false}).addTo(parkMap);
+   near.forEach(x=>{
+    L.circleMarker([x.l.lat,x.l.lon],{radius:7,color:"#13263C",weight:2,fillColor:"#C4941F",fillOpacity:.92}).addTo(parkMap)
+     .bindPopup(`<b>${esc(x.l.name)}</b><br>${esc(x.spp.slice(0,4).map(speciesLabel).join(", "))}`)
+     .on("click",()=>openLake(x.l));
+   });
+   L.circleMarker([p.lat,p.lon],{radius:10,color:"#fff",weight:3,fillColor:"#20421A",fillOpacity:1}).addTo(parkMap).bindPopup(`<b>${esc(parkFullName(p))}</b>`);
+   setTimeout(()=>{try{if(parkMap){parkMap.invalidateSize();parkMap.fitBounds(bounds,{padding:[8,8]})}}catch(e){}},120);
+  }catch(e){destroyParkMap()}
+ }
+}
+
+/* On a lake sheet: the provincial parks close enough to camp at. Says
+   nothing at all when none are in range -- the park list is not complete,
+   so "no parks nearby" would be a claim the data cannot support. */
+function parksCard(l){
+ if(!parksLoaded||!parks.length)return "";
+ const within=parks.map(p=>({p,km:distance(l.lat,l.lon,p.lat,p.lon)}))
+  .filter(x=>x.km<=PARK_KM_DEFAULT).sort((a,b)=>a.km-b.km).slice(0,5);
+ if(!within.length)return "";
+ return `<div class="infoCard parksCard"><h3>${t("parksNearLake").replace("{n}",PARK_KM_DEFAULT)}</h3>${within.map(x=>
+  `<div class="accessrow"><div><b>${esc(parkFullName(x.p))}</b><span>${kmLabel(x.km)} ${bearingLabel(l.lat,l.lon,x.p.lat,x.p.lon)}${x.p.area?" • "+esc(parkAreaLine(x.p)):""}</span></div><button type="button" class="parkOpen" data-openpark="${esc(x.p.id)}">${t("parkSee")}</button></div>`).join("")}
+ <p class="microcopy">${t("parksNearNote")}</p></div>`;
+}
+
 const NEARBY_KM=10;
 let gazetteer=[],nearbyStays=[],nearbyLoaded=false;
 /* Fishing access points, bundled by tools/build-access.py.
@@ -2710,6 +2995,11 @@ async function loadTripData(){
   const r=await fetch("ontario-access.json");
   if(r.ok){const j=await r.json();accessPoints=j.access||[];accessLoaded=true}
  }catch(e){ /* not built yet; the access card says so rather than guessing */ }
+ try{
+  const r=await fetch("ontario-parks.json");
+  if(r.ok){const j=await r.json();parks=j.parks||[];parksBuilt=j.built||"";parksLoaded=true}
+ }catch(e){ /* not built; the Camping view says so and lake sheets carry no parks card */ }
+ if(currentView==="explore"&&exploreMode==="camping")renderCamping();
 }
 
 /* ---------------------------------------------------------------------------
@@ -3396,6 +3686,10 @@ function fillSpecies(){
 
 function apply(){
  if(currentView==="trips"){renderTrips();return}
+ /* Camping is the other half of Explore. Everything that used to redraw the
+    lake list -- data landing, a language switch, a location fix -- comes
+    through here, so this one line keeps the Camping view current too. */
+ if(currentView==="explore"&&exploreMode==="camping"){renderCamping();return}
  let q=(currentView==="favorites"&&$("favSearch")?$("favSearch").value:committed.q).trim().toLowerCase();
  const sp=committed.sp,yr=committed.yr,radius=committed.radius;
  // A town query is a centre, not a text to match — "belleville" matches no
@@ -4087,6 +4381,7 @@ ${presentBlock(l)}
  <div id="lake-depth" class="tabAnchor"></div><div class="infoCard"><h3>🌊 ${t("lakeDepth")}</h3><p>${l.depthMax?t("depthKnown").replace("{max}",esc(depthFt(l.depthMax))).replace("{mean}",depthFt(l.depthMean)?esc(depthFt(l.depthMean)):"—"):t("depthUnknown")}</p><p class="helpNote">${t("depthNotForNav")}</p></div>
  <div id="lake-stocking" class="tabAnchor"></div><h3>Recent Stocking History</h3><div class="history">${history}</div>
  ${accessCard(l)}
+ ${parksCard(l)}
  ${nearbyStaysCard(l)}
  <div class="infoCard"><h3>Fishing information</h3><p>Stocking records are useful planning information, but fishing seasons, limits and exceptions can change. Check Ontario's current regulations before fishing.</p>
  <div class="actionstack">
@@ -4911,6 +5206,20 @@ function setView(v){
  document.querySelectorAll("[data-show]").forEach(el=>{
   el.hidden=!el.dataset.show.split(" ").includes(v);
  });
+ /* Explore has two halves. The switch is only ever visible on Explore, and
+    body.campMode is what hides the lake half -- see styles.css. */
+ const camp=v==="explore"&&exploreMode==="camping";
+ document.body.classList.toggle("campMode",camp);
+ document.querySelectorAll(".modeSwitch button").forEach(b=>{
+  const on=b.dataset.mode===exploreMode;
+  b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));
+ });
+ if(!camp){
+  destroyParkMap();
+  /* The main map was display:none while Camping showed; Leaflet has to
+     re-measure or it draws into a zero-sized box. */
+  if(v==="explore"&&mapAvailable&&map)setTimeout(()=>{try{map.invalidateSize()}catch(e){}},80);
+ }
 
  window.scrollTo({top:0,behavior:"smooth"});
 
@@ -4985,6 +5294,12 @@ $("year").onchange=markFiltersDirty;
 $("radius").onchange=markFiltersDirty;
 document.addEventListener("click",e=>{
  if(e.target.closest("#distancePrompt"))locate(apply);
+ /* Lakes / Camping switch, and "See park" on a lake sheet (delegated: the
+    sheet is rebuilt on every open). */
+ const mb=e.target.closest(".modeSwitch button");
+ if(mb)setExploreMode(mb.dataset.mode);
+ const op=e.target.closest("[data-openpark]");
+ if(op)openParkFromLake(op.dataset.openpark);
  /* The lake sheet's Map/Topo/Depth tabs. Delegated because detail() rebuilds
     the sheet's HTML on every open, which would orphan a per-button handler. */
  const db=e.target.closest(".detailBaseSwitch button");
