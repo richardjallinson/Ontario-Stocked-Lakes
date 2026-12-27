@@ -849,7 +849,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v7s";
+const APP_VERSION="v7u";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2756,6 +2756,8 @@ const PARK_KM_CHOICES=[15,35,60], PARK_KM_DEFAULT=35;
 const PARK_RECENT_YEARS=4;          // "recently stocked" = the newest year in the data and the three before it
 const ONTARIO_PARKS_HOME="https://www.ontarioparks.ca/";
 let parks=[],parksLoaded=false,parksBuilt="";
+/* Always "lakes" at launch, on purpose: it is never saved, so the app opens
+   on the lake search every time no matter where it was left. */
 let exploreMode="lakes";            // "lakes" | "camping" -- which half of Explore is showing
 let campState={km:PARK_KM_DEFAULT,sort:"lakes",sp:"",open:null,q:""};
 let parkMap=null;
