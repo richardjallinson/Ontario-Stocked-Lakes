@@ -4,12 +4,8 @@ const I18N={
   // Camping (v7r)
   modeLakes:"Lakes",modeCamping:"Camping",modeSwitchLabel:"Explore lakes or camping",
   campTitle:"Camp near stocked lakes",
-  campSub:"Pick a provincial park and see the waters Ontario has stocked around it.",
-  campFishFor:"I want to fish for",campAnyFish:"Any fish",
-  campWithin:"Lakes within",campShowFirst:"Show first",
-  campSortLakes:"Most stocked lakes",campSortNear:"Nearest to me",
-  campUseLocation:"Use my location to show distances",
-  campParksTitle:"Provincial parks",campParkOne:"park",campParkMany:"parks",
+  campSub:"Search by park name or by town, or use your location. Each park shows the waters Ontario has stocked around it.",
+  campSortLakes:"Most stocked lakes",campParksTitle:"Provincial parks",campParkOne:"park",campParkMany:"parks",
   campParkName:"{name} Provincial Park",
   campWatersN:"{n} stocked waters within {km} km",campWatersOne:"1 stocked water within {km} km",
   campNone:"Ontario hasn't stocked a lake within {km} km since {year}.",
@@ -22,10 +18,20 @@ const I18N={
   campNote:"Counts come from Ontario's fish stocking records ({built}) and include only waters stocked since {year}. A few are creeks or rivers. Distances are straight lines, not driving distances. This app is not connected with Ontario Parks or the Government of Ontario. Check fishing rules, park fees and access before you go.",
   campSample:"Lists {n} provincial park camping areas with drive-in campgrounds. A few parks may be missing.",
   campOsm:"Park and campground locations \u00a9 OpenStreetMap contributors (ODbL).",
-  campNearArea:"near {area}",campFind:"Find a park by name",
+  campNearArea:"near {area}",
+  campNearTown:"Parks near {town}",campFromTown:"Distance from {town}",
+  lakeCampStays:"Campgrounds and lodging",lakeCampDirections:"Directions",
+  lakeCampNone:"Nothing within {n} km is on the map for this area. That means no data, not that there is nowhere to stay.",
+  lakeCampOsm:"Campground and lodging locations \u00a9 OpenStreetMap contributors (ODbL). Community-maintained and incomplete: confirm a place is open and taking bookings before you drive.",
+  campFeeLabel:"Campsite, per night",
+  campFeeNote:"Ontario Parks rates until {until}, tax included: about {low} to {high} a night, depending on the site and whether it has power, or {slow} to {shigh} for Ontario seniors. Booking online adds a reservation fee of {res}. This park's exact price is on its Ontario Parks page. Checked {checked}.",
+  campFeeStale:"Camping fees change each April. See this park's Ontario Parks page for current prices.",
+  campNoParkName:"No park by that name. Tap Search to look for a town instead.",
+  campNoMatch:"No park or town called \u201c{q}\u201d.",
+  campNearLakeBtn:"\ud83c\udfd5\ufe0f Camping near this lake",campFind:"Park name or town",
   campNoData:"The park list isn't in this copy of the app.",
-  parksNearLake:"\ud83c\udfd5\ufe0f Provincial parks within {n} km",parkSee:"See park",
-  parksNearNote:"Straight-line distance. Only parks with drive-in campgrounds are listed.",
+  parkSee:"See park",
+  parksNearNote:"Straight-line distance. Only parks with drive-in campgrounds are listed. See park shows the stocked waters around it.",
   // Survey / species-presence wording. Three distinct facts — see speciesGap().
   fishPresentHead:"Fish species present",
   fishPresentSub:"Species recorded in Ontario's Aquatic Resource Area surveys.",
@@ -408,12 +414,8 @@ const I18N={
   // Camping (v7r)
   modeLakes:"Lacs",modeCamping:"Camping",modeSwitchLabel:"Explorer les lacs ou le camping",
   campTitle:"Camper pr\u00e8s de lacs ensemenc\u00e9s",
-  campSub:"Choisissez un parc provincial et voyez les plans d\u2019eau que l\u2019Ontario a ensemenc\u00e9s aux alentours.",
-  campFishFor:"Je veux p\u00eacher",campAnyFish:"Tout poisson",
-  campWithin:"Lacs \u00e0 moins de",campShowFirst:"Afficher d\u2019abord",
-  campSortLakes:"Le plus de lacs ensemenc\u00e9s",campSortNear:"Le plus pr\u00e8s de moi",
-  campUseLocation:"Utiliser ma position pour afficher les distances",
-  campParksTitle:"Parcs provinciaux",campParkOne:"parc",campParkMany:"parcs",
+  campSub:"Cherchez par nom de parc ou par ville, ou utilisez votre position. Chaque parc indique les plans d\u2019eau ensemenc\u00e9s aux alentours.",
+  campSortLakes:"Le plus de lacs ensemenc\u00e9s",campParksTitle:"Parcs provinciaux",campParkOne:"parc",campParkMany:"parcs",
   campParkName:"Parc provincial {name}",
   campWatersN:"{n} plans d\u2019eau ensemenc\u00e9s \u00e0 moins de {km} km",campWatersOne:"1 plan d\u2019eau ensemenc\u00e9 \u00e0 moins de {km} km",
   campNone:"L\u2019Ontario n\u2019a ensemenc\u00e9 aucun lac \u00e0 moins de {km} km depuis {year}.",
@@ -426,10 +428,20 @@ const I18N={
   campNote:"Les nombres proviennent des registres d\u2019ensemencement de l\u2019Ontario ({built}) et ne comptent que les plans d\u2019eau ensemenc\u00e9s depuis {year}. Quelques-uns sont des ruisseaux ou des rivi\u00e8res. Les distances sont \u00e0 vol d\u2019oiseau, pas des distances routi\u00e8res. Cette application n\u2019est pas associ\u00e9e \u00e0 Parcs Ontario ni au gouvernement de l\u2019Ontario. V\u00e9rifiez les r\u00e8glements de p\u00eache, les tarifs du parc et l\u2019acc\u00e8s avant de partir.",
   campSample:"Compte {n} secteurs de camping de parcs provinciaux accessibles en voiture. Quelques parcs peuvent manquer.",
   campOsm:"Emplacements des parcs et des terrains de camping \u00a9 les contributeurs d\u2019OpenStreetMap (ODbL).",
-  campNearArea:"pr\u00e8s de {area}",campFind:"Trouver un parc par son nom",
+  campNearArea:"pr\u00e8s de {area}",
+  campNearTown:"Parcs pr\u00e8s de {town}",campFromTown:"Distance de {town}",
+  lakeCampStays:"Campings et h\u00e9bergement",lakeCampDirections:"Itin\u00e9raire",
+  lakeCampNone:"Rien \u00e0 moins de {n} km ne figure sur la carte pour ce secteur. Cela signifie une absence de donn\u00e9es, pas qu\u2019il n\u2019y a nulle part o\u00f9 loger.",
+  lakeCampOsm:"Emplacements des campings et de l\u2019h\u00e9bergement \u00a9 les contributeurs d\u2019OpenStreetMap (ODbL). Donn\u00e9es communautaires et incompl\u00e8tes : v\u00e9rifiez qu\u2019un \u00e9tablissement est ouvert et accepte les r\u00e9servations avant de partir.",
+  campFeeLabel:"Emplacement, par nuit",
+  campFeeNote:"Tarifs de Parcs Ontario jusqu\u2019au {until}, taxes comprises : environ {low} \u00e0 {high} la nuit, selon l\u2019emplacement et l\u2019\u00e9lectricit\u00e9, ou {slow} \u00e0 {shigh} pour les a\u00een\u00e9s de l\u2019Ontario. La r\u00e9servation en ligne ajoute des frais de {res}. Le prix exact de ce parc se trouve sur sa page de Parcs Ontario. V\u00e9rifi\u00e9 le {checked}.",
+  campFeeStale:"Les tarifs de camping changent chaque avril. Consultez la page de Parcs Ontario de ce parc pour les prix actuels.",
+  campNoParkName:"Aucun parc de ce nom. Touchez Rechercher pour chercher une ville.",
+  campNoMatch:"Aucun parc ni ville du nom de \u00ab {q} \u00bb.",
+  campNearLakeBtn:"\ud83c\udfd5\ufe0f Camping pr\u00e8s de ce lac",campFind:"Nom du parc ou ville",
   campNoData:"La liste des parcs n\u2019est pas incluse dans cette copie de l\u2019application.",
-  parksNearLake:"\ud83c\udfd5\ufe0f Parcs provinciaux \u00e0 moins de {n} km",parkSee:"Voir le parc",
-  parksNearNote:"Distance \u00e0 vol d\u2019oiseau. Seuls les parcs avec terrains de camping accessibles en voiture sont r\u00e9pertori\u00e9s.",
+  parkSee:"Voir le parc",
+  parksNearNote:"Distance \u00e0 vol d\u2019oiseau. Seuls les parcs avec terrains de camping accessibles en voiture sont r\u00e9pertori\u00e9s. Voir le parc affiche les plans d\u2019eau ensemenc\u00e9s aux alentours.",
   // Formulation des relev\u00e9s d'esp\u00e8ces \u2014 trois faits distincts, voir speciesGap().
   fishPresentHead:"Esp\u00e8ces de poissons pr\u00e9sentes",
   fishPresentSub:"Esp\u00e8ces r\u00e9pertori\u00e9es dans les relev\u00e9s des aires de ressources aquatiques de l'Ontario.",
@@ -849,7 +861,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v7u";
+const APP_VERSION="v7z";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2753,13 +2765,39 @@ async function loadWaterbodies(){
    Declared up here, ahead of detail(), because detail() calls parksCard().
 --------------------------------------------------------------------------- */
 const PARK_KM_CHOICES=[15,35,60], PARK_KM_DEFAULT=35;
+const PARK_LAKE_KM=60;              // how far from a lake a park may be and still be listed on its sheet
 const PARK_RECENT_YEARS=4;          // "recently stocked" = the newest year in the data and the three before it
 const ONTARIO_PARKS_HOME="https://www.ontarioparks.ca/";
+/* Ontario Parks' province-wide car-camping fees: per campsite, per night,
+   HST included. One table covers every park (levels AA to C, with or without
+   power); which level a given park is at is not published, so the app shows
+   the range and sends people to the park's own page for the exact price.
+   Read from ontarioparks.ca/fees/camping/2026 and /fees/reservation/2026 on
+   the "checked" date. The numbers carry their own end date: after "to" the
+   app stops showing them rather than showing last year's prices.
+   TO UPDATE each spring: change the six numbers, "to" and "checked". */
+const PARK_FEES={to:"2027-03-31",checked:"2026-12-26",low:38.70,high:59.33,seniorLow:30.96,seniorHigh:47.46,reservation:11.00};
+function parkFeesCurrent(now){
+ const d=now||new Date(),p2=n=>String(n).padStart(2,"0");
+ return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())<=PARK_FEES.to;
+}
+function campMoney(n){const r=Math.round(n);return appLang==="fr"?r+"\u00a0$":"$"+r}
+function campFeeDate(iso){
+ const [y,m,d]=iso.split("-").map(Number);
+ return new Date(y,m-1,d).toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{year:"numeric",month:"long",day:"numeric"});
+}
+function parkFeeNote(){
+ if(!parkFeesCurrent())return `<p class="microcopy campNote parkFeeNote">${t("campFeeStale")}</p>`;
+ return `<p class="microcopy campNote parkFeeNote">${t("campFeeNote")
+  .replace("{until}",campFeeDate(PARK_FEES.to)).replace("{low}",campMoney(PARK_FEES.low)).replace("{high}",campMoney(PARK_FEES.high))
+  .replace("{slow}",campMoney(PARK_FEES.seniorLow)).replace("{shigh}",campMoney(PARK_FEES.seniorHigh))
+  .replace("{res}",campMoney(PARK_FEES.reservation)).replace("{checked}",campFeeDate(PARK_FEES.checked))}</p>`;
+}
 let parks=[],parksLoaded=false,parksBuilt="";
 /* Always "lakes" at launch, on purpose: it is never saved, so the app opens
    on the lake search every time no matter where it was left. */
 let exploreMode="lakes";            // "lakes" | "camping" -- which half of Explore is showing
-let campState={km:PARK_KM_DEFAULT,sort:"lakes",sp:"",open:null,q:""};
+let campState={km:PARK_KM_DEFAULT,sort:"near",sp:"",open:null,q:""};
 let parkMap=null;
 
 function parkFullName(p){return t("campParkName").replace("{name}",p.name)}
@@ -2810,13 +2848,19 @@ function campCountLine(n,km,sp,cutoff){
   :t("campNone").replace("{km}",km).replace("{year}",cutoff);
  return t(n===1?"campWatersOne":"campWatersN").replace("{n}",num(n)).replace("{km}",km);
 }
+/* The same pills, icons and sort row as the lake search, built from the same
+   classes (.filters / .fpill / .sortField), so the two halves of Explore
+   cannot drift apart in look. */
+const CAMP_ICON_FISH='<svg viewBox="0 0 24 24"><path d="M15.2 12c0 2.8-3 5.1-6.3 5.1-2.4 0-4.7-1.3-5.9-2.8a.6.6 0 0 1 0-.8c1.2-1.5 3.5-2.8 5.9-2.8 3.3 0 6.3 2.4 6.3 5.1Z" transform="translate(0 -2.4)"/><path d="m15.1 10.9 5-3.1v9.4l-5-3.1"/></svg>';
+const CAMP_ICON_PIN='<svg viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 14.9 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></svg>';
+const CAMP_ICON_TENT='<svg viewBox="0 0 24 24"><path d="M2.5 19.5 8.5 6l11 2.5 2 11Z"/><path d="M8.5 6l5 13.5M8.5 13v6.5"/></svg>';
 function campControlsMarkup(withSort){
  const sp=campSpeciesChoices();
- return `<div class="campControls">
-  <label><span>${t("campFishFor")}</span><select id="campSpecies"><option value="">${t("campAnyFish")}</option>${sp.map(s=>`<option value="${esc(s)}"${s===campState.sp?" selected":""}>${esc(speciesLabel(s))}</option>`).join("")}</select></label>
-  <label><span>${t("campWithin")}</span><select id="campKm">${PARK_KM_CHOICES.map(k=>`<option value="${k}"${k===campState.km?" selected":""}>${k} km</option>`).join("")}</select></label>
-  ${withSort?`<label><span>${t("campShowFirst")}</span><select id="campSort"><option value="lakes"${campState.sort==="lakes"?" selected":""}>${t("campSortLakes")}</option><option value="near"${campState.sort==="near"?" selected":""}>${t("campSortNear")}</option></select></label>`:""}
- </div>`;
+ return `<div class="filters campFilters">
+  <span class="fpill"><i class="fi" aria-hidden="true">${CAMP_ICON_FISH}</i><select id="campSpecies" aria-label="${t("allSpecies")}"><option value="">${t("allSpecies")}</option>${sp.map(s=>`<option value="${esc(s)}"${s===campState.sp?" selected":""}>${esc(speciesLabel(s))}</option>`).join("")}</select></span>
+  <span class="fpill"><i class="fi" aria-hidden="true">${CAMP_ICON_PIN}</i><select id="campKm" aria-label="${t("withinKm").replace("{n}",campState.km)}">${PARK_KM_CHOICES.map(k=>`<option value="${k}"${k===campState.km?" selected":""}>${t("withinKm").replace("{n}",k)}</option>`).join("")}</select></span>
+ </div>
+ ${withSort?`<div class="filters wideline campFilters"><label class="inlinefield sortField"><span>${t("sortResults")}</span><select id="campSort"><option value="near"${campState.sort==="near"?" selected":""}>${t("closest")}</option><option value="lakes"${campState.sort==="lakes"?" selected":""}>${t("campSortLakes")}</option></select></label></div>`:""}`;
 }
 function wireCampControls(){
  const sp=$("campSpecies"),km=$("campKm"),so=$("campSort");
@@ -2824,7 +2868,7 @@ function wireCampControls(){
  if(km)km.onchange=()=>{campState.km=Number(km.value)||PARK_KM_DEFAULT;renderCamping()};
  if(so)so.onchange=()=>{
   campState.sort=so.value;
-  if(campState.sort==="near"&&!userLoc)return locate(renderCamping);
+  if(campState.sort==="near"&&!campCentre())return locate(renderCamping);
   renderCamping();
  };
 }
@@ -2838,6 +2882,31 @@ function destroyParkMap(){
  if(parkMap){try{parkMap.remove()}catch(e){}parkMap=null}
 }
 
+/* Where Camping measures from. The SAME point the lake search uses: a town
+   that was searched for (on either half of Explore) or, failing that, the
+   person. Search for Pembroke under Lakes, switch to Camping, and the parks
+   are the ones around Pembroke -- and the other way round. */
+function campCentre(){return searchCentre()}
+/* Keep the lake half's search box in step, so switching back shows lakes
+   around the same town rather than around wherever it was left. */
+function campSetTown(town){
+ townOrigin=town||null;
+ const box=$("search");if(box)box.value=town?town.name:"";
+ commitFilters();
+ if(town)searched=true;
+ try{saveLastSearch()}catch(e){}
+}
+function campSearch(){
+ const box=$("campFind"),q=(box?box.value:"").trim();
+ if(!q){campState.q="";campSetTown(null);return renderCamping()}
+ const nq=normName(q);
+ /* A park's own name wins: "Sharbot Lake" is a park before it is a town. */
+ if(nq&&parks.some(p=>normName(parkFullName(p)+" "+(p.area||"")).includes(nq))){campState.q=q;return renderCamping()}
+ const town=placeByName(q);
+ if(town){campState.q="";campState.sort="near";campSetTown(town);return renderCamping()}
+ toast(t("campNoMatch").replace("{q}",q));
+}
+
 function renderCamping(){
  const el=$("campingView");if(!el)return;
  if(campState.open){
@@ -2848,34 +2917,48 @@ function renderCamping(){
  destroyParkMap();
  if(!lakes.length){el.innerHTML=`<div class="record empty">${t("loadingData")}</div>`;return}
  if(!parksLoaded||!parks.length){el.innerHTML=`<div class="record empty">${t("campNoData")}</div>`;return}
- const rc=recentlyStocked(),km=campState.km,sp=campState.sp;
+ const rc=recentlyStocked(),km=campState.km,sp=campState.sp,centre=campCentre();
  const list=parks.map(p=>{
   const near=lakesNearPark(p,km,sp);
   const tally=new Map();
   near.forEach(x=>x.spp.forEach(s=>tally.set(s,(tally.get(s)||0)+1)));
   const top=[...tally.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(e=>e[0]);
-  return {p,n:near.length,top,away:userLoc?distance(userLoc[0],userLoc[1],p.lat,p.lon):null};
+  return {p,n:near.length,top,away:centre?distance(centre[0],centre[1],p.lat,p.lon):null};
  });
- const byNear=campState.sort==="near"&&userLoc;
+ /* "Closest" needs somewhere to measure from. Without a town or a location
+    it falls back to most lakes first, the same way the lake list falls back
+    to the alphabet. */
+ const byNear=campState.sort==="near"&&centre;
  list.sort(byNear
   ?(a,b)=>a.away-b.away
-  :(a,b)=>b.n-a.n||(userLoc?a.away-b.away:0)||a.p.name.localeCompare(b.p.name));
- el.innerHTML=`<div class="campHead"><h2>${t("campTitle")}</h2><p>${t("campSub")}</p></div>
+  :(a,b)=>b.n-a.n||(centre?a.away-b.away:0)||a.p.name.localeCompare(b.p.name));
+ const boxText=campState.q||(townOrigin?townOrigin.name:"");
+ /* The same panel as the lake search: heading, a white box to type in, a
+    lime Search button, a lime My Location button and the one-line hint. */
+ el.innerHTML=`<section class="hero campHero"><h2>${t("campTitle")}</h2>
+  <div class="searchrow"><input type="search" id="campFind" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" placeholder="${t("campFind")}" aria-label="${t("campFind")}" value="${esc(boxText)}"><button type="button" id="campSearchBtn">${t("search")}</button></div>
+  <div class="searchAlt"><button type="button" id="campLocate">${t("myLocation")}</button></div>
+  <p class="searchHint"><i class="fi" aria-hidden="true">${CAMP_ICON_TENT}</i><span>${t("campSub")}</span></p>
+ </section>
  ${campControlsMarkup(true)}
- ${userLoc?"":`<button type="button" class="campLocate" id="campLocate">${t("campUseLocation")}</button>`}
- <input type="search" id="campFind" class="campFind" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t("campFind")}" aria-label="${t("campFind")}" value="${esc(campState.q)}">
- <div class="sectiontitle"><h3>${t("campParksTitle")}</h3><span id="campCount"></span></div>
+ <div class="sectiontitle"><h3>${townOrigin?esc(t("campNearTown").replace("{town}",townOrigin.name)):t("campParksTitle")}</h3><span id="campCount"></span></div>
  <div class="results campList">${list.map(x=>{
   const head=x.top.length?esc(x.top.slice(0,3).map(speciesLabel).join(" • "))+(x.top.length>3?` <span class="more">+${x.top.length-3}</span>`:""):"";
-  const where=x.away!=null?`<span class="dist">${kmLabel(x.away)} ${bearingLabel(userLoc[0],userLoc[1],x.p.lat,x.p.lon)}</span>`:"";
+  const where=x.away!=null?`<span class="dist">${kmLabel(x.away)} ${bearingLabel(centre[0],centre[1],x.p.lat,x.p.lon)}</span>`:"";
   return `<article class="record parkCard" data-park="${esc(x.p.id)}"><div class="topline"><div><h4>${esc(parkFullName(x.p))}</h4>${parkAreaLine(x.p)?`<div class="parkArea">${esc(parkAreaLine(x.p))}</div>`:""}${head?`<div class="species">${head}</div>`:""}</div><div class="cardactions"><span class="pill parkPill${x.n?"":" none"}">${num(x.n)}</span></div></div><div class="meta">${where}<span>${esc(campCountLine(x.n,km,sp,rc.cutoff))}</span></div></article>`;
- }).join("")}</div>
+ }).join("")}<div class="record empty" id="campNoName" hidden>${t("campNoParkName")}</div></div>
  ${campFootnote()}`;
  wireCampControls();
- const cl=$("campLocate");if(cl)cl.onclick=()=>locate(renderCamping);
+ /* My Location: drop any town, find me, show the nearest parks first. */
+ const cl=$("campLocate");if(cl)cl.onclick=()=>{
+  campState.q="";campSetTown(null);
+  const go=()=>{if(userLoc)campState.sort="near";renderCamping()};
+  if(userLoc)go();else locate(go);
+ };
  el.querySelectorAll("[data-park]").forEach(c=>c.onclick=()=>openPark(c.dataset.park));
- /* The name box hides cards rather than redrawing the view, so the keyboard
-    stays up and the box keeps its place while someone types. */
+ /* Typing narrows the list by park name as you go, by hiding cards rather
+    than redrawing, so the keyboard stays up. Search (or Return) is what
+    looks the text up as a town. */
  const find=$("campFind");
  const applyFind=()=>{
   const q=normName(campState.q);let n=0;
@@ -2884,8 +2967,17 @@ function renderCamping(){
    c.hidden=!hit;if(hit)n++;
   });
   const cc=$("campCount");if(cc)cc.textContent=num(n)+" "+t(n===1?"campParkOne":"campParkMany");
+  const none=$("campNoName");if(none)none.hidden=n>0;
  };
- if(find)find.oninput=()=>{campState.q=find.value;applyFind()};
+ if(find){
+  find.oninput=()=>{
+   /* Text that is just the current town's name is a centre, not a filter. */
+   campState.q=(townOrigin&&normName(find.value)===normName(townOrigin.name))?"":find.value;
+   applyFind();
+  };
+  find.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();find.blur();campSearch()}};
+ }
+ const sb=$("campSearchBtn");if(sb)sb.onclick=campSearch;
  applyFind();
 }
 
@@ -2917,7 +3009,8 @@ function renderPark(p){
  destroyParkMap();
  const rc=recentlyStocked(),km=campState.km,sp=campState.sp;
  const near=lakesNearPark(p,km,sp);
- const away=userLoc?`${kmLabel(distance(userLoc[0],userLoc[1],p.lat,p.lon))} ${bearingLabel(userLoc[0],userLoc[1],p.lat,p.lon)}`:"";
+ const centre=campCentre();
+ const away=centre?`${kmLabel(distance(centre[0],centre[1],p.lat,p.lon))} ${bearingLabel(centre[0],centre[1],p.lat,p.lon)}`:"";
  const rowsHtml=near.map((x,i)=>{
   const l=x.l;
   const head=x.spp.length?esc(x.spp.slice(0,3).map(speciesLabel).join(" • "))+(x.spp.length>3?` <span class="more">+${x.spp.length-3}</span>`:""):"";
@@ -2926,12 +3019,13 @@ function renderPark(p){
  }).join("");
  el.innerHTML=`<button type="button" class="campBack" id="campBack">‹ ${t("campAllParks")}</button>
  <div class="detailhead parkHead"><div><h2>${esc(parkFullName(p))}</h2>${parkAreaLine(p)?`<div class="species">${esc(parkAreaLine(p))}</div>`:""}</div></div>
- <div class="detailgrid"><div><small>${t("campStockedWithin").replace("{km}",km)}</small><b>${num(near.length)}</b></div>${away?`<div><small>${t("campFromYou")}</small><b>${esc(away)}</b></div>`:""}<div><small>${t("campYears")}</small><b>${rc.cutoff}–${rc.cutoff+PARK_RECENT_YEARS-1}</b></div></div>
+ <div class="detailgrid"><div><small>${t("campStockedWithin").replace("{km}",km)}</small><b>${num(near.length)}</b></div>${away?`<div><small>${townOrigin?esc(t("campFromTown").replace("{town}",townOrigin.name)):t("campFromYou")}</small><b>${esc(away)}</b></div>`:""}<div><small>${t("campYears")}</small><b>${rc.cutoff}–${rc.cutoff+PARK_RECENT_YEARS-1}</b></div>${parkFeesCurrent()?`<div><small>${t("campFeeLabel")}</small><b>${campMoney(PARK_FEES.low)}–${campMoney(PARK_FEES.high)}</b></div>`:""}</div>
  ${mapAvailable?`<div class="parkMapWrap"><div id="parkMap" role="img" aria-label="${esc(parkFullName(p))}"></div></div>`:""}
  <div class="actionstack parkActions">
   <a class="secondaryAction" target="_blank" rel="noopener" href="${esc(p.url||ONTARIO_PARKS_HOME)}">${t(p.url?"campBook":"campBookHome")}</a>
   <a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t("campDirections")}</a>
  </div>
+ ${parkFeeNote()}
  ${campControlsMarkup(false)}
  <div class="sectiontitle"><h3>${t("campAround")}</h3><span>${num(near.length)}</span></div>
  <div class="results campList">${rowsHtml||`<div class="record empty">${esc(campCountLine(0,km,sp,rc.cutoff))}</div>`}</div>
@@ -2960,17 +3054,44 @@ function renderPark(p){
  }
 }
 
-/* On a lake sheet: the provincial parks close enough to camp at. Says
-   nothing at all when none are in range -- the park list is not complete,
-   so "no parks nearby" would be a claim the data cannot support. */
+/* ---- Camping on a lake sheet -------------------------------------------
+   One section, "Camping near this lake", in two parts: provincial parks
+   (each with a See park button into the Camping view) and then the nearby
+   campgrounds and lodging from the OpenStreetMap index. These used to be two
+   separate cards with two styles, and the second was English only. */
+const STAY_KIND_FR={"Campground":"Terrain de camping","Hotel":"H\u00f4tel","Motel":"Motel","Guest house / B&B":"Maison d\u2019h\u00f4tes / g\u00eete",
+ "RV / trailer park":"Parc de VR / roulottes","Cabins / cottages":"Chalets","Hostel":"Auberge de jeunesse","Backcountry hut":"Refuge d\u2019arri\u00e8re-pays","Hut":"Refuge"};
+function stayKindLabel(k){return appLang==="fr"&&STAY_KIND_FR[k]?STAY_KIND_FR[k]:k}
+function lakeCampHead(title,km){
+ return `<h4 class="campSubhead"><span>${title}</span><small>${t("withinKm").replace("{n}",km)}</small></h4>`;
+}
+/* Provincial parks close enough to camp at. Says nothing at all when none
+   are in range: "no parks nearby" would be a claim the list cannot support. */
 function parksCard(l){
  if(!parksLoaded||!parks.length)return "";
  const within=parks.map(p=>({p,km:distance(l.lat,l.lon,p.lat,p.lon)}))
-  .filter(x=>x.km<=PARK_KM_DEFAULT).sort((a,b)=>a.km-b.km).slice(0,5);
+  .filter(x=>x.km<=PARK_LAKE_KM).sort((a,b)=>a.km-b.km).slice(0,5);
  if(!within.length)return "";
- return `<div class="infoCard parksCard"><h3>${t("parksNearLake").replace("{n}",PARK_KM_DEFAULT)}</h3>${within.map(x=>
+ return `<div class="parksCard">${lakeCampHead(t("campParksTitle"),PARK_LAKE_KM)}${within.map(x=>
   `<div class="accessrow"><div><b>${esc(parkFullName(x.p))}</b><span>${kmLabel(x.km)} ${bearingLabel(l.lat,l.lon,x.p.lat,x.p.lon)}${x.p.area?" • "+esc(parkAreaLine(x.p)):""}</span></div><button type="button" class="parkOpen" data-openpark="${esc(x.p.id)}">${t("parkSee")}</button></div>`).join("")}
  <p class="microcopy">${t("parksNearNote")}</p></div>`;
+}
+function staysSection(l){
+ if(!nearbyLoaded)return "";
+ const within=nearbyStays
+  .filter(s=>Math.abs(s.lat-l.lat)<0.15&&Math.abs(s.lon-l.lon)<0.22)
+  .map(s=>({...s,km:distance(l.lat,l.lon,s.lat,s.lon)}))
+  .filter(s=>s.km<=NEARBY_KM).sort((a,b)=>a.km-b.km).slice(0,8);
+ const rows=within.length
+  ?within.map(s=>`<div class="accessrow"><div><b>${stayIcon(s.kind)} ${esc(s.name)}</b><span>${esc(stayKindLabel(s.kind))} • ${s.km.toFixed(1)} km ${bearingLabel(l.lat,l.lon,s.lat,s.lon)}</span></div><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${s.lat},${s.lon}">${t("lakeCampDirections")}</a></div>`).join("")
+  :`<p class="setNote">${t("lakeCampNone").replace("{n}",NEARBY_KM)}</p>`;
+ return `<div class="staysSection">${lakeCampHead(t("lakeCampStays"),NEARBY_KM)}${rows}
+ <p class="microcopy osmNote">${t("lakeCampOsm")}</p></div>`;
+}
+function lakeCampingCard(l){
+ const a=parksCard(l),b=staysSection(l);
+ if(!a&&!b)return "";
+ return `<div class="infoCard lakeCamping"><h3>${t("campNearLakeBtn")}</h3>${a}${b}</div>`;
 }
 
 const NEARBY_KM=10;
@@ -4374,6 +4495,7 @@ ${lakeReportsCard(l)}
 ${presentBlock(l)}
  <button class="tripStart" id="startTrip">Start a fishing trip</button>
  <button class="shareLakeBtn" id="shareLakeBtn" type="button">${t("shareLake")}</button>
+ ${(parksLoaded||nearbyLoaded)?`<button class="shareLakeBtn" id="lakeCampBtn" type="button">${t("campNearLakeBtn")}</button>`:""}
  <div id="lake-rules" class="tabAnchor"></div>${fullRegCard(l,l.species[0]||"Fish")}
  ${fishingConditionsCard(l)}
  <div id="lake-eating" class="tabAnchor"></div><div class="infoCard"><h3>🍽️ Eating Ontario Fish</h3><p>Ontario consumption advice depends on the exact waterbody, fish species and fish length.</p>${advisoryPanel(l)}</div>
@@ -4383,8 +4505,7 @@ ${presentBlock(l)}
  <div id="lake-depth" class="tabAnchor"></div><div class="infoCard"><h3>🌊 ${t("lakeDepth")}</h3><p>${l.depthMax?t("depthKnown").replace("{max}",esc(depthFt(l.depthMax))).replace("{mean}",depthFt(l.depthMean)?esc(depthFt(l.depthMean)):"—"):t("depthUnknown")}</p><p class="helpNote">${t("depthNotForNav")}</p></div>
  <div id="lake-stocking" class="tabAnchor"></div><h3>Recent Stocking History</h3><div class="history">${history}</div>
  ${accessCard(l)}
- ${parksCard(l)}
- ${nearbyStaysCard(l)}
+ <div id="lake-camping" class="tabAnchor"></div>${lakeCampingCard(l)}
  <div class="infoCard"><h3>Fishing information</h3><p>Stocking records are useful planning information, but fishing seasons, limits and exceptions can change. Check Ontario's current regulations before fishing.</p>
  <div class="actionstack">
  <a class="secondaryAction" target="_blank" rel="noopener" href="https://www.ontario.ca/document/ontario-fishing-regulations-summary">Check 2026 Fishing Regulations</a>
@@ -4409,6 +4530,8 @@ ${presentBlock(l)}
  }
  const st=$("startTrip");if(st)st.onclick=()=>startTrip(l);
  const sh=$("shareLakeBtn");if(sh)sh.onclick=()=>shareLake(l);
+ /* The parks and campground cards sit a long scroll down the sheet. */
+ const lcb=$("lakeCampBtn");if(lcb)lcb.onclick=()=>{const a=$("lake-camping");if(a)a.scrollIntoView({behavior:"smooth",block:"start"})};
  wireReports(l);wireAdvisory(l);wireWeather(l);
  document.querySelectorAll("[data-laketab]").forEach(b=>b.onclick=()=>{
   document.querySelectorAll("[data-laketab]").forEach(x=>x.classList.remove("active"));b.classList.add("active");
@@ -5212,6 +5335,10 @@ function setView(v){
     body.campMode is what hides the lake half -- see styles.css. */
  const camp=v==="explore"&&exploreMode==="camping";
  document.body.classList.toggle("campMode",camp);
+ /* "filtering" compacts the lake panel while a lake search is active. It
+    must not carry over and hide the Camping panel's heading; render() sets
+    it again as soon as the lake half is redrawn. */
+ if(camp)document.body.classList.remove("filtering");
  document.querySelectorAll(".modeSwitch button").forEach(b=>{
   const on=b.dataset.mode===exploreMode;
   b.classList.toggle("active",on);b.setAttribute("aria-pressed",String(on));

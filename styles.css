@@ -1560,25 +1560,34 @@ button.pill.pillReport:focus-visible{outline:2px solid var(--green);outline-offs
 .modeSwitch[hidden]{display:none}
 /* The label sits in its own span: translateStaticUI() rewrites the text of
    whatever carries data-i18n, which would wipe an icon inside the same element. */
-.modeSwitch button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;border:0;background:#fff;color:var(--muted);min-height:42px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.modeSwitch button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;border:0;background:#fff;color:#007AFF;color:-apple-system-blue;min-height:42px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;-webkit-appearance:none;appearance:none}
 .modeSwitch button+button{border-left:1px solid var(--line)}
 /* The chosen half is lime, the same as the EN / FR language button. */
 .modeSwitch button.active{background:var(--accent);color:var(--green);font-weight:800}
 .modeSwitch button:focus-visible{outline:2px solid var(--accent-dark);outline-offset:-2px}
 body:not(.campMode) #campingView{display:none}
 body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:none!important}
-.campHead h2{font-family:var(--display);font-size:24px;color:var(--green);margin:4px 2px 4px}
-.campHead p{margin:0 2px 12px;color:var(--muted);font-size:14.5px;line-height:1.4}
-.campControls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 10px}
-.campControls label{display:block;min-width:0}
-.campControls label:nth-child(3){grid-column:1/-1}
-.campControls span{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 2px 4px}
-.campControls select{width:100%;min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:0 10px}
-.campFind{display:block;width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px;padding:0 12px;margin:0 0 4px;-webkit-appearance:none;appearance:none}
+/* Camping reuses the lake search's own classes (.hero, .searchrow,
+   .searchAlt, .searchHint, .filters, .fpill, .sortField), so it inherits
+   their look. Only spacing is set here. */
+.campHero{margin:0 0 12px}
+.campHero .searchrow{margin-top:12px}
+.campFilters{margin-bottom:10px}
+.campNote.parkFeeNote{margin:0 2px 14px}
+/* Lake sheet: one camping section with two sub-headings. The distance sits
+   in a small label at the right, so a heading never breaks as "within 35 / km". */
+.lakeCamping .campSubhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 0 2px;padding-bottom:6px;border-bottom:1px solid var(--line);font-family:inherit;font-size:15px;font-weight:800;color:var(--green);letter-spacing:0}
+.lakeCamping .campSubhead small{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.lakeCamping .staysSection{margin-top:6px}
+.lakeCamping .parksCard .microcopy{margin-top:8px}
 .parkCard[hidden]{display:none}
 .parkArea{font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
-.campLocate{display:block;width:100%;border:1px solid #B4C6D6;background:#fff;color:var(--green);border-radius:11px;min-height:44px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;margin:0 0 6px}
-.modeSwitch .mi{display:block;line-height:0}
+/* The half that is NOT selected looks like every other tappable control on
+   the page: blue label (the iPhone's own blue, which is what the filter
+   dropdowns show) and the darker green the filter icons use. The selected
+   half is lime with dark label and icon. */
+.modeSwitch .mi{display:block;line-height:0;color:var(--accent-dark);opacity:.9}
+.modeSwitch button.active .mi{color:inherit;opacity:1}
 .modeSwitch .mi svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 /* Gold, like the stocking-year pill on a lake card. Lime is kept for "this
    one is selected" and nothing else. */
@@ -1592,5 +1601,3 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .parkActions{margin:0 0 14px}
 .parkActions .directions{display:block;text-align:center;text-decoration:none;color:#fff;padding:13px;border-radius:11px;font-weight:800;font-size:14px}
 .accessrow button.parkOpen{border:0;background:var(--green);color:#fff;padding:8px 9px;border-radius:9px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
-body.text-large .campControls select{font-size:17px}
-body.text-larger .campControls select{font-size:18.5px}
