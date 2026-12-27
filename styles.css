@@ -1585,6 +1585,11 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .lakeCamping .staysSection{margin-top:6px}
 .lakeCamping .parksCard .microcopy{margin-top:8px}
 .parkCard[hidden]{display:none}
+/* "Tap to open" arrow on park cards and on the lake rows of a park page. */
+.campList .cardactions{display:flex;align-items:center;gap:6px}
+.campChev{display:block;line-height:0;color:#9FB2C4;margin-right:-4px}
+.campChev svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.campList .record:active .campChev{color:var(--green)}
 .parkArea{font-size:13px;font-weight:700;color:var(--muted);margin-top:2px}
 /* The half that is NOT selected looks like every other tappable control on
    the page: blue label (the iPhone's own blue, which is what the filter

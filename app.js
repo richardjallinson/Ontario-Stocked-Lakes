@@ -21,6 +21,9 @@ const I18N={
   campNearArea:"near {area}",
   campNearTown:"Parks near {town}",campFromTown:"Distance from {town}",
   campLakesWithin:"Lakes within {n} km",
+  campHiddenFish:"{n} parks with no {species} stocked within {km} km since {year} are not shown.",
+  campHiddenFishOne:"1 park with no {species} stocked within {km} km since {year} is not shown.",
+  campNoParkFish:"No park has {species} stocked within {km} km since {year}. Try a wider distance or another fish.",
   lakeCampStays:"Campgrounds and lodging",lakeCampDirections:"Directions",
   lakeCampNone:"Nothing within {n} km is on the map for this area. That means no data, not that there is nowhere to stay.",
   lakeCampOsm:"Campground and lodging locations \u00a9 OpenStreetMap contributors (ODbL). Community-maintained and incomplete: confirm a place is open and taking bookings before you drive.",
@@ -432,6 +435,9 @@ const I18N={
   campNearArea:"pr\u00e8s de {area}",
   campNearTown:"Parcs pr\u00e8s de {town}",campFromTown:"Distance de {town}",
   campLakesWithin:"Lacs \u00e0 moins de {n} km",
+  campHiddenFish:"{n} parcs sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} ne sont pas affich\u00e9s.",
+  campHiddenFishOne:"1 parc sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} n\u2019est pas affich\u00e9.",
+  campNoParkFish:"Aucun parc n\u2019a d\u2019ensemencement de {species} \u00e0 moins de {km} km depuis {year}. Essayez une distance plus grande ou un autre poisson.",
   lakeCampStays:"Campings et h\u00e9bergement",lakeCampDirections:"Itin\u00e9raire",
   lakeCampNone:"Rien \u00e0 moins de {n} km ne figure sur la carte pour ce secteur. Cela signifie une absence de donn\u00e9es, pas qu\u2019il n\u2019y a nulle part o\u00f9 loger.",
   lakeCampOsm:"Emplacements des campings et de l\u2019h\u00e9bergement \u00a9 les contributeurs d\u2019OpenStreetMap (ODbL). Donn\u00e9es communautaires et incompl\u00e8tes : v\u00e9rifiez qu\u2019un \u00e9tablissement est ouvert et accepte les r\u00e9servations avant de partir.",
@@ -863,7 +869,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8a";
+const APP_VERSION="v8b";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2855,6 +2861,8 @@ function campCountLine(n,km,sp,cutoff){
    cannot drift apart in look. */
 const CAMP_ICON_FISH='<svg viewBox="0 0 24 24"><path d="M15.2 12c0 2.8-3 5.1-6.3 5.1-2.4 0-4.7-1.3-5.9-2.8a.6.6 0 0 1 0-.8c1.2-1.5 3.5-2.8 5.9-2.8 3.3 0 6.3 2.4 6.3 5.1Z" transform="translate(0 -2.4)"/><path d="m15.1 10.9 5-3.1v9.4l-5-3.1"/></svg>';
 const CAMP_ICON_PIN='<svg viewBox="0 0 24 24"><path d="M12 21s6.5-6.1 6.5-10.3A6.5 6.5 0 0 0 5.5 10.7C5.5 14.9 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.4"/></svg>';
+/* The arrow at the right of a card: the usual iPhone sign for "tap to open". */
+const CAMP_CHEVRON='<span class="campChev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>';
 const CAMP_ICON_TENT='<svg viewBox="0 0 24 24"><path d="M2.5 19.5 8.5 6l11 2.5 2 11Z"/><path d="M8.5 6l5 13.5M8.5 13v6.5"/></svg>';
 function campControlsMarkup(withSort){
  const sp=campSpeciesChoices();
@@ -2934,6 +2942,11 @@ function renderCamping(){
  list.sort(byNear
   ?(a,b)=>a.away-b.away
   :(a,b)=>b.n-a.n||(centre?a.away-b.away:0)||a.p.name.localeCompare(b.p.name));
+ /* With a fish chosen, a park that has none of it nearby is noise: near
+    Pembroke the first three cards all said "No Brown Trout". They leave the
+    list, and one line below says how many left and why. */
+ const hiddenNoFish=sp?list.filter(x=>x.n===0).length:0;
+ const shownList=sp?list.filter(x=>x.n>0):list;
  const boxText=campState.q||(townOrigin?townOrigin.name:"");
  /* The same panel as the lake search: heading, a white box to type in, a
     lime Search button, a lime My Location button and the one-line hint. */
@@ -2944,11 +2957,12 @@ function renderCamping(){
  </section>
  ${campControlsMarkup(true)}
  <div class="sectiontitle"><h3>${townOrigin?esc(t("campNearTown").replace("{town}",townOrigin.name)):t("campParksTitle")}</h3><span id="campCount"></span></div>
- <div class="results campList">${list.map(x=>{
+ <div class="results campList">${shownList.map(x=>{
   const head=x.top.length?esc(x.top.slice(0,3).map(speciesLabel).join(" • "))+(x.top.length>3?` <span class="more">+${x.top.length-3}</span>`:""):"";
   const where=x.away!=null?`<span class="dist">${kmLabel(x.away)} ${bearingLabel(centre[0],centre[1],x.p.lat,x.p.lon)}</span>`:"";
-  return `<article class="record parkCard" data-park="${esc(x.p.id)}"><div class="topline"><div><h4>${esc(parkFullName(x.p))}</h4>${parkAreaLine(x.p)?`<div class="parkArea">${esc(parkAreaLine(x.p))}</div>`:""}${head?`<div class="species">${head}</div>`:""}</div><div class="cardactions"><span class="pill parkPill${x.n?"":" none"}">${num(x.n)}</span></div></div><div class="meta">${where}<span>${esc(campCountLine(x.n,km,sp,rc.cutoff))}</span></div></article>`;
- }).join("")}<div class="record empty" id="campNoName" hidden>${t("campNoParkName")}</div></div>
+  return `<article class="record parkCard" data-park="${esc(x.p.id)}"><div class="topline"><div><h4>${esc(parkFullName(x.p))}</h4>${parkAreaLine(x.p)?`<div class="parkArea">${esc(parkAreaLine(x.p))}</div>`:""}${head?`<div class="species">${head}</div>`:""}</div><div class="cardactions"><span class="pill parkPill${x.n?"":" none"}">${num(x.n)}</span>${CAMP_CHEVRON}</div></div><div class="meta">${where}<span>${esc(campCountLine(x.n,km,sp,rc.cutoff))}</span></div></article>`;
+ }).join("")}${sp&&!shownList.length?`<div class="record empty">${esc(t("campNoParkFish").replace("{species}",speciesLabel(sp)).replace("{km}",km).replace("{year}",rc.cutoff))}</div>`:""}<div class="record empty" id="campNoName" hidden>${t("campNoParkName")}</div></div>
+ ${hiddenNoFish&&shownList.length?`<p class="microcopy campNote" id="campHiddenNote">${esc(t(hiddenNoFish===1?"campHiddenFishOne":"campHiddenFish").replace("{n}",num(hiddenNoFish)).replace("{species}",speciesLabel(sp)).replace("{km}",km).replace("{year}",rc.cutoff))}</p>`:""}
  ${campFootnote()}`;
  wireCampControls();
  /* My Location: drop any town, find me, show the nearest parks first. */
@@ -2969,7 +2983,7 @@ function renderCamping(){
    c.hidden=!hit;if(hit)n++;
   });
   const cc=$("campCount");if(cc)cc.textContent=num(n)+" "+t(n===1?"campParkOne":"campParkMany");
-  const none=$("campNoName");if(none)none.hidden=n>0;
+  const none=$("campNoName");if(none)none.hidden=n>0||!el.querySelector("[data-park]");
  };
  if(find){
   find.oninput=()=>{
@@ -3017,7 +3031,7 @@ function renderPark(p){
   const l=x.l;
   const head=x.spp.length?esc(x.spp.slice(0,3).map(speciesLabel).join(" • "))+(x.spp.length>3?` <span class="more">+${x.spp.length-3}</span>`:""):"";
   const latest=l.records.filter(r=>Number(r.Stocking_Year)===l.latestYear).reduce((n,r)=>n+(Number(r.Number_of_Fish_Stocked)||0),0);
-  return `<article class="record parkLake" data-plake="${i}"><div class="topline"><div><h4>${esc(l.name)}</h4><div class="species">${head}</div></div><div class="cardactions"><span class="pill">${esc(l.latestYear||"—")}</span></div></div><div class="meta"><span class="dist">${kmLabel(x.km)} ${bearingLabel(p.lat,p.lon,l.lat,l.lon)} ${t("campFromPark")}</span>${latest?`<span>${num(latest)} ${t("campStocked")}</span>`:""}</div></article>`;
+  return `<article class="record parkLake" data-plake="${i}"><div class="topline"><div><h4>${esc(l.name)}</h4><div class="species">${head}</div></div><div class="cardactions"><span class="pill">${esc(l.latestYear||"—")}</span>${CAMP_CHEVRON}</div></div><div class="meta"><span class="dist">${kmLabel(x.km)} ${bearingLabel(p.lat,p.lon,l.lat,l.lon)} ${t("campFromPark")}</span>${latest?`<span>${num(latest)} ${t("campStocked")}</span>`:""}</div></article>`;
  }).join("");
  el.innerHTML=`<button type="button" class="campBack" id="campBack">‹ ${t("campAllParks")}</button>
  <div class="detailhead parkHead"><div><h2>${esc(parkFullName(p))}</h2>${parkAreaLine(p)?`<div class="species">${esc(parkAreaLine(p))}</div>`:""}</div></div>
