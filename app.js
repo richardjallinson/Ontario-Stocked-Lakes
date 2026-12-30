@@ -351,7 +351,7 @@ const I18N={
   shareLake:"Share this lake",
   reports:"Reports",
   helpReports:"Lake reports",
-  helpReportsText:"The Reports tab on each lake sums up that lake's stocking record, shows today's sunrise, sunset and moon phase, and checks Environment Canada for active weather alerts. It also gives you one-tap searches of Ontario fishing forums, Reddit and Google for recent posts about that lake. Sunrise, sunset and moon are worked out on your phone and need no signal; the alert check and the searches do. The app does not predict whether fish will bite, and the posts you find are written by other anglers, not by us. Nothing you do in the Reports tab is sent anywhere.",
+  helpReportsText:"The Reports tab on each lake sums up that lake's stocking record, shows today's sunrise, sunset, day length, moonrise, moonset and how much of the moon is lit, and checks Environment Canada for active weather alerts. It also gives you one-tap searches of Ontario fishing forums, Reddit and Google for recent posts about that lake. Sunrise, sunset and moon are worked out on your phone and need no signal; the alert check and the searches do. The app does not predict whether fish will bite, and the posts you find are written by other anglers, not by us. Nothing you do in the Reports tab is sent anywhere.",
   helpTracking:"Location tracking",
   helpTrackingText:"Track follows your position on the lake map, and Record draws a breadcrumb trail behind you that you can save and name. Both need the screen to stay on \u2014 iOS stops feeding position to the app once the phone locks, so a trail will have a gap if the screen sleeps. The map recentres on you while you are tracking, and stops auto-panning as soon as you drag it, so you can look around without losing the trail. Recording is off every time the app opens: continuous GPS is the fastest way to flatten a battery, and turning it on should always be your decision. Your position is never sent to us; the map only loads tiles for the area on screen.",
 
@@ -377,6 +377,8 @@ const I18N={
   conditionsToday:"Conditions today",
   sunrise:"Sunrise",
   sunset:"Sunset",
+  dayLen:"Day length",dayLonger:"{n} min longer than yesterday",dayShorter:"{n} min shorter than yesterday",daySame:"Same as yesterday",
+  moonrise:"Moonrise",moonset:"Moonset",moonTomorrow:"tomorrow",moonLitPct:"{n}% lit",
   moon:"Moon",
   moonNew:"New",
   moonWaxCres:"Waxing crescent",
@@ -768,7 +770,7 @@ const I18N={
   shareLake:"Partager ce lac",
   reports:"Rapports",
   helpReports:"Rapports de lac",
-  helpReportsText:"L'onglet Rapports de chaque lac r\u00e9sume son registre d'ensemencement, affiche le lever et le coucher du soleil ainsi que la phase de la lune du jour, et v\u00e9rifie les alertes m\u00e9t\u00e9o actives d'Environnement Canada. Il propose aussi des recherches en un geste dans les forums de p\u00eache de l'Ontario, sur Reddit et sur Google pour trouver des publications r\u00e9centes sur ce lac. Le soleil et la lune sont calcul\u00e9s sur votre appareil et ne demandent aucun signal; la v\u00e9rification des alertes et les recherches en exigent un. L'application ne pr\u00e9dit pas si le poisson mordra, et les publications trouv\u00e9es sont r\u00e9dig\u00e9es par d'autres p\u00eacheurs, non par nous. Rien de ce que vous faites dans l'onglet Rapports n'est transmis.",
+  helpReportsText:"L'onglet Rapports de chaque lac r\u00e9sume son registre d'ensemencement, affiche le lever et le coucher du soleil, la dur\u00e9e du jour, le lever et le coucher de la lune et la part \u00e9clair\u00e9e de la lune, et v\u00e9rifie les alertes m\u00e9t\u00e9o actives d'Environnement Canada. Il propose aussi des recherches en un geste dans les forums de p\u00eache de l'Ontario, sur Reddit et sur Google pour trouver des publications r\u00e9centes sur ce lac. Le soleil et la lune sont calcul\u00e9s sur votre appareil et ne demandent aucun signal; la v\u00e9rification des alertes et les recherches en exigent un. L'application ne pr\u00e9dit pas si le poisson mordra, et les publications trouv\u00e9es sont r\u00e9dig\u00e9es par d'autres p\u00eacheurs, non par nous. Rien de ce que vous faites dans l'onglet Rapports n'est transmis.",
   helpTracking:"Suivi de position",
   helpTrackingText:"Suivi affiche votre position sur la carte du lac, et Enregistrer trace derri\u00e8re vous un parcours que vous pouvez enregistrer et nommer. Les deux exigent que l'\u00e9cran reste allum\u00e9 : iOS cesse de transmettre la position \u00e0 l'application d\u00e8s que le t\u00e9l\u00e9phone se verrouille, et le trac\u00e9 pr\u00e9sentera alors une coupure. La carte se recentre sur vous pendant le suivi et cesse de le faire d\u00e8s que vous la d\u00e9placez, ce qui vous permet d'explorer sans perdre votre trac\u00e9. L'enregistrement est d\u00e9sactiv\u00e9 \u00e0 chaque ouverture : le GPS continu vide une batterie tr\u00e8s vite, et l'activer doit toujours \u00eatre votre choix. Votre position ne nous est jamais transmise; la carte charge seulement les tuiles de la zone affich\u00e9e.",
 
@@ -794,6 +796,8 @@ const I18N={
   conditionsToday:"Conditions du jour",
   sunrise:"Lever du soleil",
   sunset:"Coucher du soleil",
+  dayLen:"Dur\u00e9e du jour",dayLonger:"{n}\u00a0min de plus qu'hier",dayShorter:"{n}\u00a0min de moins qu'hier",daySame:"Comme hier",
+  moonrise:"Lever de lune",moonset:"Coucher de lune",moonTomorrow:"demain",moonLitPct:"{n}\u00a0% \u00e9clair\u00e9e",
   moon:"Lune",
   moonNew:"Nouvelle",
   moonWaxCres:"Premier croissant",
@@ -883,7 +887,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8g";
+const APP_VERSION="v8h";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -5447,11 +5451,38 @@ function solunarBlock(l){
  </div>`;
 }
 
+/* ---- Moon details in "Conditions today" (v8h) --------------------------
+   Today's moonrise and moonset. The moon rises about 50 minutes later each
+   day, so roughly once a month it does not rise (or set) before midnight;
+   then the next one, just after midnight, is given and marked next:true. */
+function moonRiseSet(lat,lon,date){
+ const s=solunarDay(lat,lon,date);
+ const rising=x=>moonAltitude(x+10*60000,lat,lon)>SOL_H0;
+ const pick=want=>{
+  const c=s.minorsAll.find(x=>x>=s.start&&rising(x)===want);
+  return c===undefined?null:{at:c,next:c>=s.end};
+ };
+ return {rise:pick(true),set:pick(false)};
+}
+/* Share of the moon's face that is lit, 0-100. */
+function moonLit(ms){return Math.round((1-Math.cos(moonElongation(ms)*Math.PI/180))*50)}
+/* Length of the day in minutes, and the change from yesterday. The length is
+   taken from the times as shown, so the three boxes always add up. */
+function dayLength(lat,lon,date){
+ const y=new Date(date||new Date());y.setHours(12,0,0,0);y.setDate(y.getDate()-1);
+ const a=sunTimes(lat,lon,date),b=sunTimes(lat,lon,y);
+ if(!a||!b)return null;
+ const m=d=>Math.floor(d.getTime()/60000);
+ return {min:m(a.set)-m(a.rise),diff:Math.round(((a.set-a.rise)-(b.set-b.rise))/60000)};
+}
+
 /* Sunrise and sunset, NOAA solar position, computed locally so the card
    still fills in with no signal. Returns local Date objects, or null above
    the arctic circle where the sun may not rise or set at all. */
 function sunTimes(lat,lon,date){
- const d=date||new Date();
+ /* from local noon: the evening is already tomorrow in universal time, which
+    used to bring up the next day's times */
+ const d=new Date(date||new Date());d.setHours(12,0,0,0);
  const rad=Math.PI/180, deg=180/Math.PI;
  /* Standard sunrise equation. n counts whole days since J2000, which is the
     step an earlier draft got wrong by using day-of-year -- that put every
@@ -5570,14 +5601,21 @@ function lakeReportsCard(l){
  /* --- conditions today ------------------------------------------------ */
  const sun=sunTimes(l.lat,l.lon,new Date());
  const mp=moonPhase(new Date());
+ const len=dayLength(l.lat,l.lon,new Date()),moon=moonRiseSet(l.lat,l.lon,new Date());
  const hhmm=d=>d?d.toLocaleTimeString(appLang==="fr"?"fr-CA":"en-CA",
    {hour:"numeric",minute:"2-digit"}):"\u2014";
+ const lenTxt=len?`${Math.floor(len.min/60)}\u00a0h\u00a0${String(len.min%60).padStart(2,"0")} min`:"\u2014";
+ const lenDiff=!len?"":len.diff===0?t("daySame"):t(len.diff>0?"dayLonger":"dayShorter").replace("{n}",Math.abs(len.diff));
+ const moonBox=(key,m)=>`<div><small>${t(key)}</small><b>${m?hhmm(new Date(m.at)):"\u2014"}</b>${m&&m.next?`<i>${t("moonTomorrow")}</i>`:""}</div>`;
  const conditions=`<div class="reportBlock">
   <h4>${t("conditionsToday")}</h4>
   <div class="reportCond">
    <div><small>${t("sunrise")}</small><b>${sun?hhmm(sun.rise):"\u2014"}</b></div>
    <div><small>${t("sunset")}</small><b>${sun?hhmm(sun.set):"\u2014"}</b></div>
-   <div><small>${t("moon")}</small><b>${mp.icon}<span class="moonName">${t(mp.key)}</span></b></div>
+   <div><small>${t("dayLen")}</small><b>${lenTxt}</b><i>${lenDiff}</i></div>
+   ${moonBox("moonrise",moon.rise)}
+   ${moonBox("moonset",moon.set)}
+   <div><small>${t("moon")}</small><b>${mp.icon} ${t("moonLitPct").replace("{n}",moonLit(Date.now()))}</b><i>${t(mp.key)}</i></div>
   </div>
   <div id="reportAlertBox" class="reportAlert"><span class="weatherLoading">${t("checkingAlerts")}</span></div>
  </div>`;

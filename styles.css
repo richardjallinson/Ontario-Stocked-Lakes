@@ -1524,7 +1524,7 @@ body.spotCreating .leaflet-container{cursor:crosshair}
 /* hyphens:auto broke "Waning gibbous" as "Waning gib-bous". Wrap at the
    space instead, and only break inside a word as a last resort. */
 .reportCond b{font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:break-word;hyphens:none}
-.reportCond .moonName{font-size:11px;display:block}
+.reportCond i{font-style:normal;color:var(--muted);font-size:10.5px;line-height:1.25;margin-top:2px}
 .reportAlert{margin-top:8px;font-size:13px}
 .reportOK{color:#2C6B1F;font-weight:700}
 .reportWarn{color:#8A4B00;font-weight:700}
