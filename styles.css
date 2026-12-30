@@ -1612,7 +1612,7 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .solPeriods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .solBox{background:#F1F5F9;border-radius:10px;padding:9px 10px;min-width:0}
 .solBox small{display:block;color:#52637A;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
-.solBox b{display:block;font-size:14px;margin-top:3px;white-space:nowrap}
+.solBox b{display:block;font-size:14px;margin-top:3px;line-height:1.3}
 .solBox b.solNone{font-weight:600;color:#6B7A8D}
 .solWeekTitle{font-size:12px;font-weight:800;color:var(--green);margin:12px 0 6px}
 .solWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
@@ -1623,6 +1623,28 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .solDay span{display:block;font-size:13px}
 .solDay em{display:block;font-style:normal;color:#C4941F;font-size:9px;letter-spacing:1px;min-height:11px}
 .solunar .solNote{margin-top:10px}
+/* v8g: best-days month calendar */
+.solunar .calBtn{display:block;width:100%;margin:10px 0 0;min-height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1D5E55;font-family:inherit;font-size:15px;font-weight:700}
+.solCal .calHead{display:flex;align-items:center;justify-content:space-between;margin:14px 0 4px}
+.solCal .calHead strong{font-size:17px;color:#16263D}
+.solCal .calHead button{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1D5E55;font-size:22px;line-height:1;padding:0}
+.solCal .calBest{font-size:14px;color:#152230;margin:4px 0 10px;line-height:1.4}
+.solCal .calGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.solCal .calGrid small{text-align:center;font-size:11px;font-weight:700;color:#52637A}
+.solCal .calDay{position:relative;display:block;width:100%;min-width:0;height:52px;margin:0;padding:0;border:0;border-radius:9px;text-align:center;font-family:inherit;background:#F1F5F9;color:#152230}
+.solCal .calDay b{display:block;font-size:15px;line-height:1.2}
+.solCal .calDay em{display:block;font-style:normal;font-size:8px;line-height:1.5;color:#8A6410}
+.solCal .calDay.r2,.calKey u.r2{background:#DCEBE6}.solCal .calDay.r3,.calKey u.r3{background:#A9D0C5}.solCal .calDay.r4,.calKey u.r4{background:#1D5E55}
+.solCal .calDay.r4{color:#fff}.solCal .calDay.r3 em{color:#3F3006}.solCal .calDay.r4 em{color:#FFD75E}
+.solCal .calDay.past{opacity:.42}
+.solCal .calDay.today{box-shadow:0 0 0 2px #8AD720}
+.solCal .calDay[aria-pressed="true"]{box-shadow:0 0 0 2px #fff,0 0 0 4px #C4941F;z-index:1;opacity:1}
+.solCal .calDay i{position:absolute;top:-4px;right:-3px;font-style:normal;font-size:12px;line-height:1}
+.solCal .calKey{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px;font-size:12px;color:#52637A;margin:10px 0 12px}
+.solCal .calKey span{display:flex;align-items:center;gap:5px}
+.calKey u{width:14px;height:14px;border-radius:4px;display:block;background:#F1F5F9;box-shadow:inset 0 0 0 1px rgba(21,34,48,.1)}
+@media (max-width:350px){.solCal .calGrid{gap:3px}.solCal .calDay em{font-size:6.5px;line-height:1.8}}
+.solCal .calPick{border-top:1px solid var(--line);padding-top:10px}
 @media (max-width:350px){.solPeriods{grid-template-columns:1fr}.solBox b{font-size:13.5px}}
 /* v8d: lake cards carry the arrow too. On the narrowest screens (Display
    Zoom, 320 wide) the row is tightened so the card does not grow sideways. */

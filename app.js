@@ -24,6 +24,8 @@ const I18N={
   myParks:"My Parks",campFavAria:"Save this park",
   solTitle:"Solunar forecast today",solFair:"Fair",solGood:"Good",solVeryGood:"Very good",solBest:"Best",
   solMajor:"Major periods",solMinor:"Minor periods",solNone:"None today",solNext7:"Next 7 days",
+  solCalOpen:"See the whole month",solCalBack:"Back to 7 days",solCalPrev:"Previous month",solCalNext:"Next month",
+  solCalLeft:"Best days still to come:",solCalBest:"Best days:",solCalRange:"{a} to {b}",solCalNoneLeft:"No more best days this month.",solCalNone:"None",
   solStarsAria:"{n} of 4",solAxis0:"12 AM",solAxis6:"6 AM",solAxis12:"Noon",solAxis18:"6 PM",
   solNote:"Solunar times follow the moon: overhead and underfoot (major), rising and setting (minor). Many anglers plan by them; they are a tradition, not a promise of fish. Worked out on your phone for this lake, so it works with no signal.",
   campHiddenFish:"{n} parks with no {species} stocked within {km} km since {year} are not shown.",
@@ -443,6 +445,8 @@ const I18N={
   myParks:"Mes parcs",campFavAria:"Enregistrer ce parc",
   solTitle:"Pr\u00e9visions solunaires du jour",solFair:"Moyen",solGood:"Bon",solVeryGood:"Tr\u00e8s bon",solBest:"Excellent",
   solMajor:"P\u00e9riodes majeures",solMinor:"P\u00e9riodes mineures",solNone:"Aucune aujourd\u2019hui",solNext7:"Les 7 prochains jours",
+  solCalOpen:"Voir tout le mois",solCalBack:"Retour aux 7 jours",solCalPrev:"Mois pr\u00e9c\u00e9dent",solCalNext:"Mois suivant",
+  solCalLeft:"Meilleurs jours \u00e0 venir\u00a0:",solCalBest:"Meilleurs jours\u00a0:",solCalRange:"{a} au {b}",solCalNoneLeft:"Plus de meilleurs jours ce mois-ci.",solCalNone:"Aucune",
   solStarsAria:"{n} sur 4",solAxis0:"0\u00a0h",solAxis6:"6\u00a0h",solAxis12:"Midi",solAxis18:"18\u00a0h",
   solNote:"Les p\u00e9riodes solunaires suivent la lune\u00a0: au z\u00e9nith et \u00e0 l\u2019oppos\u00e9 (majeures), \u00e0 son lever et \u00e0 son coucher (mineures). Bien des p\u00eacheurs s\u2019y fient; c\u2019est une tradition, pas une promesse de prises. Calcul\u00e9es sur votre t\u00e9l\u00e9phone pour ce lac, donc disponibles sans signal.",
   campHiddenFish:"{n} parcs sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} ne sont pas affich\u00e9s.",
@@ -879,7 +883,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8f";
+const APP_VERSION="v8g";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -5306,12 +5310,113 @@ function solunarClock(ms){
    stay on one line in a half-width box. */
 function solunarSpan(centre,half){
  const a=solunarClock(centre-half),b=solunarClock(centre+half);
- if(!b.mer)return a.txt+" \u2013 "+b.txt;
- return (a.mer===b.mer?a.txt:a.txt+"\u00a0"+a.mer)+" \u2013 "+b.txt+"\u00a0"+b.mer;
+ /* the space before the dash never breaks, so a long span folds after it */
+ if(!b.mer)return a.txt+"\u00a0\u2013 "+b.txt;
+ return (a.mer===b.mer?a.txt:a.txt+"\u00a0"+a.mer)+"\u00a0\u2013 "+b.txt+"\u00a0"+b.mer;
 }
 const SOL_WORD=["","solFair","solGood","solVeryGood","solBest"];
 function solunarStars(n){
  return `<span class="solStars" role="img" aria-label="${t("solStarsAria").replace("{n}",n)}">${"\u2605".repeat(n)}<i>${"\u2605".repeat(4-n)}</i></span>`;
+}
+/* ---- Best-days month calendar (v8g) -----------------------------------
+   Every day of a month with the same solunarRating the 7-day strip uses, so
+   the two can never disagree. Tapping a day works out its periods for this
+   lake. All on the phone: no signal needed. */
+/* How far the moon is ahead of the sun, 0-360. Used only to put the four
+   phase marks on the right date; moonPhase's average month can be most of a
+   day out. */
+function moonElongation(ms){
+ const rad=Math.PI/180,d=ms/86400000+2440587.5-2451545;
+ const M=rad*(134.963+13.064993*d),F=rad*(93.272+13.229350*d);
+ const D=rad*(297.850+12.190749*d),S=rad*(357.529+0.98560028*d);
+ const moon=218.316+13.176396*d+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)
+   +0.214*Math.sin(2*M)-0.186*Math.sin(S)-0.114*Math.sin(2*F);
+ const sun=280.459+0.98564736*d+1.915*Math.sin(S)+0.020*Math.sin(2*S);
+ return (((moon-sun)%360)+360)%360;
+}
+/* The principal phase that falls inside this local day, or null. */
+function lunarPhaseMark(date){
+ const a=new Date(date);a.setHours(0,0,0,0);
+ const b=new Date(a);b.setDate(b.getDate()+1);
+ const q0=Math.floor(moonElongation(a.getTime())/90),q1=Math.floor(moonElongation(b.getTime())/90);
+ if(q0===q1)return null;
+ return [{key:"moonNew",icon:"\u{1F311}"},{key:"moonFirst",icon:"\u{1F313}"},
+         {key:"moonFull",icon:"\u{1F315}"},{key:"moonLast",icon:"\u{1F317}"}][q1];
+}
+function solunarMonth(y,m){
+ const n=new Date(y,m+1,0).getDate(),out=[];
+ for(let d=1;d<=n;d++){const date=new Date(y,m,d,12);out.push({d,date,rating:solunarRating(date),phase:lunarPhaseMark(date)})}
+ return out;
+}
+/* Runs of top-rated days, from day `from` on: [[21,23]] */
+function solunarBestRuns(days,from){
+ const runs=[];
+ days.forEach(x=>{
+  if(x.rating<4||x.d<from)return;
+  const last=runs[runs.length-1];
+  if(last&&last[1]===x.d-1)last[1]=x.d;else runs.push([x.d,x.d]);
+ });
+ return runs;
+}
+function solunarPeriods(s,noneKey){
+ const list=(arr,half)=>arr.length?arr.map(c=>`<b>${solunarSpan(c,half)}</b>`).join(""):`<b class="solNone">${t(noneKey)}</b>`;
+ return `<div class="solPeriods">
+   <div class="solBox"><small>${t("solMajor")}</small>${list(s.majors,SOL_MAJOR_HALF)}</div>
+   <div class="solBox"><small>${t("solMinor")}</small>${list(s.minors,SOL_MINOR_HALF)}</div>
+  </div>`;
+}
+function solunarCalHTML(l,st){
+ const loc=appLang==="fr"?"fr-CA":"en-CA",now=new Date();
+ const days=solunarMonth(st.y,st.m),lead=days[0].date.getDay();
+ const midnight=new Date(now);midnight.setHours(0,0,0,0);
+ const isNow=st.y===now.getFullYear()&&st.m===now.getMonth();
+ const runs=solunarBestRuns(days,isNow?now.getDate():1);
+ const short=d=>days[d-1].date.toLocaleDateString(loc,{weekday:"short"}).replace(".","")+"\u00a0"+d;
+ const runTxt=runs.map(r=>r[0]===r[1]?short(r[0]):t("solCalRange").replace("{a}",short(r[0])).replace("{b}",short(r[1]))).join(", ");
+ const title=days[0].date.toLocaleDateString(loc,{month:"long",year:"numeric"});
+ const heads=[];for(let i=0;i<7;i++)heads.push(`<small aria-hidden="true">${new Date(2023,0,1+i,12).toLocaleDateString(loc,{weekday:"narrow"})}</small>`);
+ const cells=days.map(x=>{
+  const end=new Date(x.date);end.setHours(24,0,0,0);
+  const today=isNow&&x.d===now.getDate(),past=end<=midnight;
+  const label=[x.date.toLocaleDateString(loc,{weekday:"long",month:"long",day:"numeric"}),t(SOL_WORD[x.rating]),x.phase?t(x.phase.key):""].filter(Boolean).join(", ");
+  return `<button type="button" class="calDay r${x.rating}${past?" past":""}${today?" today":""}" data-solday="${x.d}" aria-pressed="${x.d===st.sel}"${today?' aria-current="date"':""} aria-label="${esc(label)}"><b>${x.d}</b><em>${"\u2605".repeat(x.rating)}</em>${x.phase?`<i>${x.phase.icon}</i>`:""}</button>`;
+ }).join("");
+ const sel=days[st.sel-1];
+ return `<div class="calHead"><button type="button" data-solmove="-1" aria-label="${t("solCalPrev")}">\u2039</button><strong aria-live="polite">${esc(title.charAt(0).toUpperCase()+title.slice(1))}</strong><button type="button" data-solmove="1" aria-label="${t("solCalNext")}">\u203a</button></div>
+  <p class="calBest">${runs.length?`<b>${t(isNow?"solCalLeft":"solCalBest")}</b> ${esc(runTxt)}`:t("solCalNoneLeft")}</p>
+  <div class="calGrid">${heads.join("")}${"<span></span>".repeat(lead)}${cells}</div>
+  <div class="calKey">${[1,2,3,4].map(r=>`<span><u class="r${r}"></u>${t(SOL_WORD[r])}</span>`).join("")}</div>
+  <div class="calPick">
+   <div class="solHead"><div><b class="solRate">${t(SOL_WORD[sel.rating])}</b>${solunarStars(sel.rating)}</div>
+   <div class="solWhen">${esc(sel.date.toLocaleDateString(loc,{weekday:"long",month:"long",day:"numeric"}))}</div></div>
+   ${solunarPeriods(solunarDay(l.lat,l.lon,sel.date),"solCalNone")}
+  </div>`;
+}
+function wireSolunar(l){
+ const btn=$("solMonthBtn"),cal=$("solCal"),week=$("solWeekWrap");
+ if(!btn||!cal||!week)return;
+ const now=new Date(),st={y:now.getFullYear(),m:now.getMonth(),sel:now.getDate()};
+ const draw=focus=>{cal.innerHTML=solunarCalHTML(l,st);if(focus){const e=cal.querySelector(focus);if(e)e.focus({preventScroll:true})}};
+ btn.onclick=()=>{
+  const open=cal.hidden;
+  if(open)draw();
+  cal.hidden=!open;week.hidden=open;
+  btn.setAttribute("aria-expanded",String(open));
+  btn.textContent=t(open?"solCalBack":"solCalOpen");
+  /* closing removes a tall block above the button: keep it in view */
+  if(!open)$("solunarBlock").scrollIntoView({block:"nearest"});
+ };
+ cal.onclick=ev=>{
+  const mv=ev.target.closest("[data-solmove]"),dy=ev.target.closest("[data-solday]");
+  if(mv){
+   const d=new Date(st.y,st.m+Number(mv.dataset.solmove),1,12),n=new Date();
+   st.y=d.getFullYear();st.m=d.getMonth();
+   /* today when it is this month, otherwise the month's first best day */
+   if(st.y===n.getFullYear()&&st.m===n.getMonth())st.sel=n.getDate();
+   else{const r=solunarBestRuns(solunarMonth(st.y,st.m),1);st.sel=r.length?r[0][0]:1}
+   draw(`[data-solmove="${mv.dataset.solmove}"]`);
+  }else if(dy){st.sel=Number(dy.dataset.solday);draw(`[data-solday="${st.sel}"]`)}
+ };
 }
 function solunarBlock(l){
  if(!l||typeof l.lat!=="number"||typeof l.lon!=="number")return "";
@@ -5319,7 +5424,6 @@ function solunarBlock(l){
  const s=solunarDay(l.lat,l.lon,now),sun=sunTimes(l.lat,l.lon,now),mp=moonPhase(now);
  const rating=solunarRating(now),bars=solunarBars(s,sun);
  const nowI=Math.min(47,Math.max(0,Math.floor((now.getTime()-s.start)/((s.end-s.start)/48))));
- const list=(arr,half)=>arr.length?arr.map(c=>`<b>${solunarSpan(c,half)}</b>`).join(""):`<b class="solNone">${t("solNone")}</b>`;
  const week=[];
  for(let k=0;k<7;k++){
   const d=new Date(s.start);d.setDate(d.getDate()+k);d.setHours(12,0,0,0);
@@ -5334,12 +5438,11 @@ function solunarBlock(l){
   </div>
   <div class="solBars" aria-hidden="true">${bars.map((v,i)=>`<i class="${i===nowI?"now":v>60?"hi":v>38?"mid":""}" style="height:${Math.max(6,v)}%"></i>`).join("")}</div>
   <div class="solAxis" aria-hidden="true"><span>${t("solAxis0")}</span><span>${t("solAxis6")}</span><span>${t("solAxis12")}</span><span>${t("solAxis18")}</span><span>${t("solAxis0")}</span></div>
-  <div class="solPeriods">
-   <div class="solBox"><small>${t("solMajor")}</small>${list(s.majors,SOL_MAJOR_HALF)}</div>
-   <div class="solBox"><small>${t("solMinor")}</small>${list(s.minors,SOL_MINOR_HALF)}</div>
-  </div>
-  <div class="solWeekTitle">${t("solNext7")}</div>
-  <div class="solWeek">${week.join("")}</div>
+  ${solunarPeriods(s,"solNone")}
+  <div id="solWeekWrap"><div class="solWeekTitle">${t("solNext7")}</div>
+  <div class="solWeek">${week.join("")}</div></div>
+  <div id="solCal" class="solCal" hidden></div>
+  <button type="button" id="solMonthBtn" class="calBtn" aria-expanded="false" aria-controls="solCal">${t("solCalOpen")}</button>
   <p class="microcopy solNote">${t("solNote")}</p>
  </div>`;
 }
@@ -5509,6 +5612,7 @@ let _reportAlertKey=null,_reportAlertPromise=null;
 async function wireReports(l){
  const sh=$("reportShare"); if(sh)sh.onclick=()=>shareLake(l);
  const tr=$("reportTrip");  if(tr)tr.onclick=()=>startTrip(l);
+ wireSolunar(l);
  const box=$("reportAlertBox"); if(!box)return;
  try{
   /* Only a settled success is worth reusing. Caching the promise before the
