@@ -260,6 +260,13 @@ const I18N={
   stocking:"Stocking",regulations:"Regulations",access:"Access",fishSpecies:"Fish Species",
   depth:"Depth",eatingAdvice:"Eating Advice",weather:"Weather",sportLimit:"Sport limit",
   conservationLimit:"Conservation limit",season:"Season",verify:"Verify Current Ontario Rule",
+  trackDenied:"Track needs your location. Turn on Location for Stocked Lakes in this device's Settings.",trackWaiting:"Still looking for your position. Try again with a clear view of the sky.",catchNoLoc:"Catch saved, without a location. Your position was not available.",
+  noLocDevice:"This device cannot share a location. Use the search box to find a lake by name.",yourLocation:"Your location",storageFull:"There is no room left to save on this device. Free up some space, or your last change may be lost.",
+  backupFailed:"The backup could not be saved. Try again, or free up some space on the device.",backupSaved:"Saved a backup of your trips, catches, saved lakes, spots and trails.",
+  restoreDone:"Restored your backup.",restoreBad:"That file is not a Stocked Lakes backup. Choose the .json file you exported.",
+  restoreAsk:"Replace what is on this device?",restoreBody:"The trips, saved lakes, spots, trails and parks on this device will be replaced by the ones in the backup. You cannot undo this.",
+  restoreHas:"In the backup: trips {t}, saved lakes {l}, spots {s}.",restoreHere:"On this device: trips {t}, saved lakes {l}, spots {s}.",restoreYes:"Replace with the backup",
+  dbLoadToast:"Ontario lake database didn't load. Reload the app.",stockNew:"{n} new stocking records.",stockChanged:"Ontario's records changed. Updated.",stockNone:"No new stocking records.",stockFail:"Couldn't reach Ontario's stocking service.",
   tdTitle:"Today",tdCalm:"No wind",tdChance:"{n} chance of rain or snow",tdSun:"Sun up, sun down",tdSolunar:"Solunar rating",tdNoAlert:"No weather alerts for this area",
   tdWeather:"Hourly and 7-day weather",tdTimes:"Fishing times",tdBest:"Best days",tdSky:"Sun and moon times",
   tdNow:"Now: {t}",tdNext:"Next: {t}",tdNextDay:"Next: {t}",tdNoneLeft:"None left today",tdTradition:"Solunar ratings follow the moon. They are a tradition, not a promise of fish.",
@@ -686,6 +693,13 @@ const I18N={
   stocking:"Ensemencement",regulations:"Règlements",access:"Accès",fishSpecies:"Espèces de poissons",
   depth:"Profondeur",eatingAdvice:"Conseils de consommation",weather:"Météo",sportLimit:"Limite sportive",
   conservationLimit:"Limite de conservation",season:"Saison",verify:"Vérifier le règlement actuel de l’Ontario",
+  trackDenied:"Suivi a besoin de votre position. Activez la localisation pour Stocked Lakes dans les R\u00e9glages de l\u2019appareil.",trackWaiting:"Recherche de votre position en cours. R\u00e9essayez l\u00e0 o\u00f9 le ciel est d\u00e9gag\u00e9.",catchNoLoc:"Prise enregistr\u00e9e, sans position. Votre position n\u2019\u00e9tait pas disponible.",
+  noLocDevice:"Cet appareil ne peut pas indiquer sa position. Cherchez un lac par son nom.",yourLocation:"Votre position",storageFull:"Il n\u2019y a plus de place sur cet appareil. Lib\u00e9rez de l\u2019espace, sinon votre dernier changement pourrait \u00eatre perdu.",
+  backupFailed:"La sauvegarde n\u2019a pas pu \u00eatre enregistr\u00e9e. R\u00e9essayez ou lib\u00e9rez de l\u2019espace sur l\u2019appareil.",backupSaved:"Sauvegarde de vos sorties, prises, lacs enregistr\u00e9s, lieux et parcours effectu\u00e9e.",
+  restoreDone:"Votre sauvegarde est restaur\u00e9e.",restoreBad:"Ce fichier n\u2019est pas une sauvegarde de Stocked Lakes. Choisissez le fichier .json que vous avez export\u00e9.",
+  restoreAsk:"Remplacer ce qui est sur cet appareil\u00a0?",restoreBody:"Les sorties, lacs enregistr\u00e9s, lieux, parcours et parcs de cet appareil seront remplac\u00e9s par ceux de la sauvegarde. Cette action est irr\u00e9versible.",
+  restoreHas:"Dans la sauvegarde\u00a0: sorties {t}, lacs enregistr\u00e9s {l}, lieux {s}.",restoreHere:"Sur cet appareil\u00a0: sorties {t}, lacs enregistr\u00e9s {l}, lieux {s}.",restoreYes:"Remplacer par la sauvegarde",
+  dbLoadToast:"La base de donn\u00e9es des lacs ne s\u2019est pas charg\u00e9e. Rechargez l\u2019application.",stockNew:"{n} nouveaux registres d\u2019ensemencement.",stockChanged:"Les registres de l\u2019Ontario ont chang\u00e9. Mis \u00e0 jour.",stockNone:"Aucun nouveau registre d\u2019ensemencement.",stockFail:"Impossible de joindre le service d\u2019ensemencement de l\u2019Ontario.",
   tdTitle:"Aujourd\u2019hui",tdCalm:"Pas de vent",tdChance:"{n} de probabilit\u00e9 de pluie ou de neige",tdSun:"Lever, coucher",tdSolunar:"Cote solunaire",tdNoAlert:"Aucune alerte m\u00e9t\u00e9o pour ce secteur",
   tdWeather:"M\u00e9t\u00e9o\u00a0: heures et 7 jours",tdTimes:"Heures de p\u00eache",tdBest:"Meilleurs jours",tdSky:"Heures du soleil et de la lune",
   tdNow:"En cours\u00a0: {t}",tdNext:"Prochaine\u00a0: {t}",tdNextDay:"Prochain\u00a0: {t}",tdNoneLeft:"Termin\u00e9 aujourd\u2019hui",tdTradition:"Les cotes solunaires suivent la lune. C\u2019est une tradition, pas une promesse de prises.",
@@ -899,7 +913,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8j";
+const APP_VERSION="v8k";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -925,7 +939,7 @@ let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false
    person's is thrown away by the next save. */
 function storedJSON(key,fallback){
  let raw=null;
- try{raw=localStorage.getItem(key)}catch(e){return fallback}
+ try{raw=storedRaw(key)}catch(e){return fallback}
  if(raw==null||raw==="")return fallback;
  try{
   const v=JSON.parse(raw);
@@ -935,6 +949,16 @@ function storedJSON(key,fallback){
   try{if(localStorage.getItem(key+"-damaged")==null)localStorage.setItem(key+"-damaged",raw)}catch(_){}
   return fallback;
  }
+}
+/* A full store makes setItem throw. That used to stop the save half way: the
+   Documents copy was skipped and nobody was told. What would not fit is held
+   here instead, still goes to the Documents file, and on the web, where there
+   is no such file, the person is told. */
+var unsavedStore={};
+function storedRaw(k){return k in unsavedStore?unsavedStore[k]:localStorage.getItem(k)}
+function storeSave(k,text){
+ try{localStorage.setItem(k,text);delete unsavedStore[k];return true}
+ catch(e){unsavedStore[k]=text;if(!nativeBridge("persistStore"))toast(t("storageFull"));return false}
 }
 let trips=storedJSON("osl-trips",[]),recentLakes=storedJSON("osl-recent",[]);
 let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(storedJSON("osl-favorites",[]));
@@ -1092,8 +1116,8 @@ try{savedTrails=JSON.parse(localStorage.getItem("osl-saved-trails")||"[]")||[]}c
 let shownTrailIds=[];
 try{shownTrailIds=JSON.parse(localStorage.getItem("osl-trails-shown")||"[]")||[]}catch(e){shownTrailIds=[]}
 const savedTrailLines={main:{},detail:{}};
-function persistSavedTrails(){try{localStorage.setItem("osl-saved-trails",JSON.stringify(savedTrails))}catch(e){}durableSoon()}
-function persistShown(){try{localStorage.setItem("osl-trails-shown",JSON.stringify(shownTrailIds))}catch(e){}durableSoon()}
+function persistSavedTrails(){storeSave("osl-saved-trails",JSON.stringify(savedTrails));durableSoon()}
+function persistShown(){storeSave("osl-trails-shown",JSON.stringify(shownTrailIds));durableSoon()}
 function drawSavedTrails(which,mapObj){
  if(!mapObj)return;
  Object.keys(savedTrailLines[which]).forEach(id=>{
@@ -1235,9 +1259,9 @@ function lakeKeyForSpots(l){
  }catch(e){}
 })();
 function getSpots(lk){return savedSpots[lk]||[]}
-function setSpots(lk,spots){savedSpots[lk]=spots;try{localStorage.setItem("osl-spots",JSON.stringify(savedSpots))}catch(e){}durableSoon()}
+function setSpots(lk,spots){savedSpots[lk]=spots;storeSave("osl-spots",JSON.stringify(savedSpots));durableSoon()}
 function getShownSpots(lk){return shownSpotIds[lk]||[]}
-function setShownSpots(lk,ids){shownSpotIds[lk]=ids;try{localStorage.setItem("osl-spots-shown",JSON.stringify(shownSpotIds))}catch(e){}durableSoon()}
+function setShownSpots(lk,ids){shownSpotIds[lk]=ids;storeSave("osl-spots-shown",JSON.stringify(shownSpotIds));durableSoon()}
 /* Icon library for spots: what Navionics calls symbols. Each is a compact
    SVG path drawn in the chosen colour, so a "blue fish" and a "red fish"
    are the same shape in different category colours. */
@@ -1326,7 +1350,6 @@ function spotLongPress(e){
  showSpotCreate(e.latlng.lat,e.latlng.lng);
 }
 function mapClickForSpot(e){if(!spotCreationMode||!currentLakeForSpots)return;setSpotCreation(false);showSpotCreate(e.latlng.lat,e.latlng.lng)}
-function escHtml(x){return String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 let spotPanelEl=null,tempSpotMarker=null,tempSpotMap=null;
 function defaultSpotName(){const d=new Date();return d.toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{month:"short",day:"numeric"})+" \u00b7 "+d.toLocaleTimeString(appLang==="fr"?"fr-CA":"en-CA",{hour:"numeric",minute:"2-digit"})}
 function clearTempSpot(){if(tempSpotMarker&&tempSpotMap){try{tempSpotMap.removeLayer(tempSpotMarker)}catch(e){}}tempSpotMarker=null;tempSpotMap=null}
@@ -1451,17 +1474,36 @@ function applyFix(lat,lon){
    detailMap.setView([lat,lon],detailMap.getZoom(),{animate:true,duration:0.3});
  }
 }
+/* In the app the position comes from iOS over the trackLocation bridge: the
+   web Geolocation API is not promised to a page on a custom scheme, and when
+   it failed the button said Track was on with no dot and no word why. */
+function trackError(denied){
+ if(!userTracking)return;
+ if(denied){stopTracking();toast(t("trackDenied"));return}
+ if(!lastFix&&!trackWarned){trackWarned=true;toast(t("trackWaiting"))}
+}
+let trackWarned=false;
 function startTracking(){
- userTracking=true;paintTrackButtons();
- if(!navigator.geolocation){userTracking=false;paintTrackButtons();return}
+ const native=nativeBridge("trackLocation");
+ if(!native&&!navigator.geolocation){toast(t("noLocDevice"));return}
+ userTracking=true;trackWarned=false;paintTrackButtons();
+ if(native){
+  window.__nativeTrackFix=r=>{
+   if(!userTracking||!r)return;
+   if(r.ok)applyFix(r.lat,r.lon);else trackError(r.reason==="denied");
+  };
+  native.postMessage({on:true});
+  return;
+ }
  locationWatchId=navigator.geolocation.watchPosition(
   pos=>applyFix(pos.coords.latitude,pos.coords.longitude),
-  err=>{console.warn("Location error:",err.message)},
+  err=>trackError(err.code===1),
   {enableHighAccuracy:true,maximumAge:0,timeout:10000}
  );
 }
 function stopTracking(){
  userTracking=false;paintTrackButtons();
+ const native=nativeBridge("trackLocation");if(native)native.postMessage({on:false});
  if(locationWatchId!==null){navigator.geolocation.clearWatch(locationWatchId);locationWatchId=null}
  lastFix=null;
  clearDot("main",map);clearDot("detail",detailMap);
@@ -2115,9 +2157,28 @@ function restoreLocation(){
  }catch(e){return false}
 }
 
+/* One position from iOS. Several parts of the app can be waiting at once, so
+   they queue and share the answer. quiet: never raises the permission prompt;
+   iOS answers "quiet" when permission has not been given, which only concerns
+   those who asked quietly. */
+let locWaiters=[];
+function nativeLocate(cb,quiet){
+ locWaiters.push({cb,quiet:!!quiet});
+ window.__nativeLocationResult=r=>{
+  const only=!!(r&&r.reason==="quiet"),now=locWaiters.filter(w=>!only||w.quiet);
+  locWaiters=locWaiters.filter(w=>only&&!w.quiet);
+  now.forEach(w=>w.cb(r||{ok:false}));
+ };
+ nativeBridge("requestLocation").postMessage({quiet:!!quiet});
+}
+
 /* If the browser already holds the permission, refresh silently. No prompt is
    raised here — a cold launch should never interrogate the user. */
 function refreshLocationQuietly(){
+ if(nativeBridge("requestLocation")){
+  nativeLocate(r=>{if(r.ok){userLoc=[r.lat,r.lon];rememberLocation(r.lat,r.lon);apply()}},true);
+  return;
+ }
  if(!navigator.geolocation)return;
  const go=()=>navigator.geolocation.getCurrentPosition(
    p=>{userLoc=[p.coords.latitude,p.coords.longitude];rememberLocation(userLoc[0],userLoc[1]);apply()},
@@ -2679,7 +2740,7 @@ async function load(){
   $("results").innerHTML=`<div class="error"><b>${t("dbLoadErrTitle")}</b><br>${t("dbLoadErrBody")}</div>`;
   $("count").textContent="Unavailable";
   ["statLakes","statRecords","statSpecies","statLatest"].forEach(id=>{const el=$(id);if(el)el.textContent="—"});
-  toast("Ontario lake database didn't load. Reload the app.");
+  toast(t("dbLoadToast"));
   hideSplash();   // the failure screen is the thing to show, not the artwork
  }
 }
@@ -2695,11 +2756,11 @@ async function refreshStockingFromAPI(){
   const added=fresh.length-rows.length;
   rows=fresh;
   afterStockingLoaded();
-  toast(added>0?`${num(added)} new stocking records.`
-       :added<0?"Ontario's records changed. Updated."
-       :"No new stocking records.");
+  toast(added>0?t("stockNew").replace("{n}",num(added))
+       :added<0?t("stockChanged")
+       :t("stockNone"));
  }catch(e){
-  toast("Couldn't reach Ontario's stocking service.");
+  toast(t("stockFail"));
  }finally{
   if(btn){btn.disabled=false;btn.textContent=t("checkStockings")}
  }
@@ -2887,7 +2948,7 @@ function paintParkStars(){
 function toggleFavPark(id){
  if(!id)return;
  favoriteParks.has(id)?favoriteParks.delete(id):favoriteParks.add(id);
- try{localStorage.setItem("osl-fav-parks",JSON.stringify([...favoriteParks]))}catch(e){}
+ storeSave("osl-fav-parks",JSON.stringify([...favoriteParks]));
  durableSoon();
  paintParkStars();
  if(currentView==="favorites")renderFavParks();
@@ -4210,7 +4271,7 @@ function emptyMessage(){
  }
  return t("emptyNoMatch");
 }
-function toggleFav(key){favoriteKeys.has(key)?favoriteKeys.delete(key):favoriteKeys.add(key);localStorage.setItem("osl-favorites",JSON.stringify([...favoriteKeys]));persistDurable();apply()}
+function toggleFav(key){favoriteKeys.has(key)?favoriteKeys.delete(key):favoriteKeys.add(key);storeSave("osl-favorites",JSON.stringify([...favoriteKeys]));persistDurable();apply()}
 
 function regulationUrl(l){return l.fmz?`${REGS_BASE}${l.fmz}`:"https://www.ontario.ca/document/ontario-fishing-regulations-summary"}
 
@@ -4602,7 +4663,7 @@ function detail(l){
  /* Re-renders of the same sheet (favouriting, advisories landing) must not
     inflate the count, so only a genuine change of lake is an "open". */
  if(l.key!==detailLakeKey)noteLakeSheetOpened();
- recentLakes=[l.key,...recentLakes.filter(k=>k!==l.key)].slice(0,10);localStorage.setItem("osl-recent",JSON.stringify(recentLakes));persistDurable();
+ recentLakes=[l.key,...recentLakes.filter(k=>k!==l.key)].slice(0,10);storeSave("osl-recent",JSON.stringify(recentLakes));persistDurable();
  const fav=favoriteKeys.has(l.key),history=l.records.map(r=>`<div class="historyrow"><div><b>${esc(r.Stocking_Year||"—")}</b><span>${esc(r.Species?speciesLabel(r.Species):t("speciesUnavailable"))}</span></div><div class="historyright"><b>${num(r.Number_of_Fish_Stocked)}</b><span>${esc(r.Developmental_Stage?stageLabel(r.Developmental_Stage):"")}</span></div></div>`).join("");
  $("detail").innerHTML=`<div class="detailhead"><div><h2>${esc(l.name)}</h2><div class="species">${esc(displaySpecies(l).slice(0,6).map(speciesLabel).join(" • "))}${displaySpecies(l).length>6?` <span class="more">+${displaySpecies(l).length-6}</span>`:""}</div></div><button class="bigstar ${fav?"saved":""}" id="detailFav">${fav?"★":"☆"}</button></div>
  ${whereLine(l)}
@@ -4676,7 +4737,7 @@ function openLakeSection(id){
   target.scrollIntoView({behavior:"smooth",block:"start"});
  });
 }
-function saveTrips(){localStorage.setItem("osl-trips",JSON.stringify(trips));persistDurable()}
+function saveTrips(){storeSave("osl-trips",JSON.stringify(trips));persistDurable()}
 
 /* Units. Measurements are stored canonically in centimetres and kilograms and
    converted only for display, so switching the setting reinterprets nothing —
@@ -4706,6 +4767,8 @@ function migrateTrips(){
   if(!Array.isArray(tr.checklist)){tr.checklist=defaultChecklist();touched=true}
  });
  if(touched)saveTrips();
+ /* the tidy-up above is not an edit by the person */
+ if(!durableReady)bootStore["osl-trips"]=storedRaw("osl-trips");
 }
 
 /* Default gear list. Items are stored by key, not by label, so the list still
@@ -5057,8 +5120,15 @@ function addCatch(id){
  };
  const gps=$("catchLocation");
  if(gps)try{localStorage.setItem("osl-catch-gps",gps.checked?"1":"0")}catch(_){}
- if(gps&&gps.checked&&navigator.geolocation)
-  navigator.geolocation.getCurrentPosition(p=>finish({lat:p.coords.latitude,lon:p.coords.longitude}),()=>finish(null),{timeout:8000});
+ const native=nativeBridge("requestLocation");
+ if(gps&&gps.checked&&native){
+  /* eight seconds, then the catch is saved without it: never lose the fish */
+  let done=false;
+  const once=loc=>{if(done)return;done=true;clearTimeout(timer);finish(loc);if(!loc)toast(t("catchNoLoc"))};
+  const timer=setTimeout(()=>once(null),8000);
+  nativeLocate(r=>once(r.ok?{lat:r.lat,lon:r.lon}:null));
+ }else if(gps&&gps.checked&&navigator.geolocation)
+  navigator.geolocation.getCurrentPosition(p=>finish({lat:p.coords.latitude,lon:p.coords.longitude}),()=>{finish(null);toast(t("catchNoLoc"))},{timeout:8000});
  else finish(null);
 }
 
@@ -5159,16 +5229,14 @@ function renderTrips(){
 
 function locate(after){
  const nativeLoc=nativeBridge("requestLocation");
- if(!nativeLoc&&!navigator.geolocation)return toast("This device cannot share a location. Use the search box to find a lake by name.");
+ if(!nativeLoc&&!navigator.geolocation)return toast(t("noLocDevice"));
  $("count").textContent=t("findingLocation");
 
  if(nativeLoc){
-  window.__nativeLocationResult=r=>{
-   window.__nativeLocationResult=null;
-   if(r&&r.ok){rememberLocation(r.lat,r.lon);return onLocated({coords:{latitude:r.lat,longitude:r.lon}})}
-   onLocateFailed(r&&r.reason==="denied");
-  };
-  nativeLoc.postMessage({});
+  nativeLocate(r=>{
+   if(r.ok)return onLocated({coords:{latitude:r.lat,longitude:r.lon}});
+   onLocateFailed(r.reason==="denied");
+  });
   return;
  }
 
@@ -5178,7 +5246,7 @@ function locate(after){
   userLoc=[p.coords.latitude,p.coords.longitude];rememberLocation(userLoc[0],userLoc[1]);
   if(mapAvailable){
    if(userMarker)map.removeLayer(userMarker);
-   userMarker=L.marker(userLoc).addTo(map).bindPopup("Your location");
+   userMarker=L.marker(userLoc).addTo(map).bindPopup(t("yourLocation"));
    map.setView(userLoc,8);
   }
   if(after)after();else apply();
@@ -6150,6 +6218,39 @@ const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked",
  "osl-fav-parks"];
 /* Keys whose value must parse as JSON. osl-review-asked is a plain flag. */
 const DURABLE_JSON_KEYS=DURABLE_KEYS.filter(k=>k!=="osl-review-asked");
+/* What was stored when the page opened. If the Documents copy then turns out
+   to be the newer one, only what the person changed in between is carried
+   over onto it. Stamping those early changes as "newest" instead would let an
+   emptied web store win over the good file. */
+const bootStore={};
+for(const k of DURABLE_KEYS){try{bootStore[k]=localStorage.getItem(k)}catch(e){}}
+function mergeEarly(was,now,kept){
+ const id=x=>x&&typeof x==="object"?(x.id!=null?"#"+x.id:JSON.stringify(x)):"="+x;
+ if(Array.isArray(now)){
+  was=Array.isArray(was)?was:[];kept=Array.isArray(kept)?kept:[];
+  const old=new Map(was.map(x=>[id(x),JSON.stringify(x)])),cur=new Set(now.map(id));
+  const fresh=now.filter(x=>old.get(id(x))!==JSON.stringify(x)),mine=new Set(fresh.map(id));
+  return fresh.concat(kept.filter(x=>!mine.has(id(x))&&!(old.has(id(x))&&!cur.has(id(x)))));
+ }
+ if(!now||typeof now!=="object")return now;
+ was=was||{};
+ const out=Object.assign({},kept);
+ for(const k of new Set(Object.keys(was).concat(Object.keys(now)))){
+  if(JSON.stringify(was[k])===JSON.stringify(now[k]))continue;
+  if(k in now)out[k]=mergeEarly(was[k],now[k],out[k]);else delete out[k];
+ }
+ return out;
+}
+function withEarlyEdits(k,fileText){
+ const was=bootStore[k],now=storedRaw(k);
+ if(now==null||now===was)return fileText;
+ if(DURABLE_JSON_KEYS.indexOf(k)<0)return now;
+ const read=x=>{try{return JSON.parse(x)}catch(e){return null}};
+ const n=read(now);if(n==null)return fileText;
+ let out=mergeEarly(read(was),n,read(fileText));
+ if(k==="osl-recent")out=out.slice(0,10);
+ return JSON.stringify(out);
+}
 function storedReadable(k){
  const raw=localStorage.getItem(k);
  if(raw==null)return true;
@@ -6181,11 +6282,12 @@ var durableReady=false;   /* var on purpose: readable (as undefined) even if a s
 function persistDurable(){
  if(!durableReady)return;
  const stamp=Date.now();
- try{localStorage.setItem(SAVED_AT_KEY,String(stamp))}catch(e){}
+ /* with something held back in unsavedStore, the file must stay the newer copy */
+ if(!Object.keys(unsavedStore).length)try{localStorage.setItem(SAVED_AT_KEY,String(stamp))}catch(e){}
  const br=nativeBridge("persistStore");
  if(!br)return;
  const data={};
- for(const k of DURABLE_KEYS){const v=localStorage.getItem(k);if(v!=null)data[k]=v}
+ for(const k of DURABLE_KEYS){const v=storedRaw(k);if(v!=null)data[k]=v}
  try{br.postMessage(JSON.stringify({savedAt:stamp,data}))}catch(e){}
 }
 
@@ -6210,13 +6312,13 @@ async function restoreDurable(){
    /* The file is only trusted for JSON keys if it parses: a damaged file
       must not replace readable data. */
    if(DURABLE_JSON_KEYS.indexOf(k)>=0){try{JSON.parse(file.data[k])}catch(e){continue}}
-   if(file.data[k]!==localStorage.getItem(k)){
-    try{localStorage.setItem(k,file.data[k]);changed=true}catch(e){}
-   }
+   const text=fileNewer?withEarlyEdits(k,file.data[k]):file.data[k];
+   if(text!==localStorage.getItem(k)){storeSave(k,text);changed=true}
   }
   if(changed){
    if(fileNewer){try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}}
    trips=storedJSON("osl-trips",[]);
+   migrateTrips();
    favoriteKeys=new Set(storedJSON("osl-favorites",[]));
    recentLakes=storedJSON("osl-recent",[]);
    reloadSpotsAndTrails();
@@ -6235,7 +6337,7 @@ async function restoreDurable(){
  return changed;
 }
 
-window.__nativeBackupFailed=()=>toast("The backup could not be saved. Try again, or free up some space on the device.");
+window.__nativeBackupFailed=()=>toast(t("backupFailed"));
 
 function exportMyData(){
  const payload={app:"Ontario Stocked Lakes",version:APP_VERSION,exported:new Date().toISOString(),
@@ -6262,14 +6364,40 @@ function exportMyData(){
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download=filename;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- toast("Saved a backup of your trips, catches, saved lakes, spots and trails.");
+ toast(t("backupSaved"));
 }
 
+/* A backup replaces what is on the device, so it asks first, with the counts
+   side by side. Nothing to lose on this device: nothing to ask. */
 function importMyData(file){
  const r=new FileReader();
  r.onload=()=>{
+  let d=null;
+  try{d=JSON.parse(r.result)}catch(e){}
+  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","favParks"].some(k=>d[k]&&typeof d[k]==="object"))return toast(t("restoreBad"));
+  const spotsIn=o=>Object.values(o&&typeof o==="object"?o:{}).reduce((n,x)=>n+(Array.isArray(x)?x.length:0),0);
+  const len=x=>Array.isArray(x)?x.length:0;
+  const here=[trips.length,favoriteKeys.size,spotsIn(savedSpots)];
+  if(!here.some(Boolean)&&!savedTrails.length&&!favoriteParks.size)return restoreMyData(d);
+  const line=(key,c)=>t(key).replace("{t}",num(c[0])).replace("{l}",num(c[1])).replace("{s}",num(c[2]));
+  askFirst(t("restoreAsk"),[t("restoreBody"),line("restoreHas",[len(d.trips),len(d.favorites),spotsIn(d.spots)]),line("restoreHere",here)],t("restoreYes"),()=>restoreMyData(d));
+ };
+ r.readAsText(file);
+}
+/* A question in the page itself: the app's web view shows no browser question box. */
+function askFirst(title,lines,yes,go){
+ const box=document.createElement("div");
+ box.className="onboarding askFirst";box.setAttribute("role","alertdialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label",title);
+ box.innerHTML=`<div class="onboardCard"><h2>${esc(title)}</h2>${lines.map(x=>`<p>${esc(x)}</p>`).join("")}<button type="button" class="askNo primaryModalAction">${t("cancel")}</button><button type="button" class="askYes">${esc(yes)}</button></div>`;
+ const back=document.activeElement,close=()=>{box.remove();if(back&&back.focus)back.focus({preventScroll:true})};
+ box.onclick=e=>{if(e.target===box||e.target.closest(".askNo"))close();else if(e.target.closest(".askYes")){close();go()}};
+ box.onkeydown=e=>{if(e.key==="Escape")close()};
+ document.body.appendChild(box);box.querySelector(".askNo").focus();
+}
+function restoreMyData(d){
+  const before={};
+  for(const k of DURABLE_KEYS)before[k]=storedRaw(k);
   try{
-   const d=JSON.parse(r.result);
    if(Array.isArray(d.trips))localStorage.setItem("osl-trips",JSON.stringify(d.trips));
    if(Array.isArray(d.favorites))localStorage.setItem("osl-favorites",JSON.stringify(d.favorites));
    if(Array.isArray(d.recent))localStorage.setItem("osl-recent",JSON.stringify(d.recent));
@@ -6283,6 +6411,7 @@ function importMyData(file){
    /* Saved parks: only when the backup carries them, so a backup made before
       v8c leaves the parks already saved on this phone alone. */
    if(Array.isArray(d.favParks))localStorage.setItem("osl-fav-parks",JSON.stringify(d.favParks.filter(x=>typeof x==="string")));
+   unsavedStore={};
    persistDurable();
    trips=storedJSON("osl-trips",[]);
    migrateTrips();
@@ -6290,10 +6419,12 @@ function importMyData(file){
    recentLakes=storedJSON("osl-recent",[]);
    reloadSpotsAndTrails();
    reloadFavParks();
-   apply();toast("Restored your backup.");
-  }catch(e){toast("That file is not a Stocked Lakes backup. Choose the .json file you exported.")}
- };
- r.readAsText(file);
+   apply();toast(t("restoreDone"));
+  }catch(e){
+   /* no room for it: put everything back rather than leave half of each */
+   for(const k of DURABLE_KEYS){try{if(before[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(_){}}
+   toast(t("storageFull"));
+  }
 }
 
 function helpMarkup(){
@@ -6426,7 +6557,7 @@ function openSettings(){
  const sl=$("setLocate");if(sl)sl.onclick=()=>{$("settingsSheet").classList.add("hidden");locate(apply)};
  const rs=$("refreshStocking");if(rs)rs.onclick=refreshStockingFromAPI;
  const ex=$("exportData");if(ex)ex.onclick=exportMyData;
- const im=$("importData");if(im)im.onchange=e=>{if(e.target.files[0])importMyData(e.target.files[0])};
+ const im=$("importData");if(im)im.onchange=e=>{const f=e.target.files[0];if(f)importMyData(f);e.target.value=""};
  const oh=$("openHelpFromSettings");if(oh)oh.onclick=()=>{$("settingsSheet").classList.add("hidden");openHelp()};
  $("settingsSheet").classList.remove("hidden");
 }
@@ -6435,7 +6566,7 @@ function openHelp(){
  const c=$("helpContent");if(c)c.innerHTML=helpMarkup();
  // Backup lives in Settings now; Help just points at it.
  const ex=$("exportData");if(ex)ex.onclick=exportMyData;
- const im=$("importData");if(im)im.onchange=e=>{if(e.target.files[0])importMyData(e.target.files[0])};
+ const im=$("importData");if(im)im.onchange=e=>{const f=e.target.files[0];if(f)importMyData(f);e.target.value=""};
  $("helpSheet").classList.remove("hidden");
 }
 function wireShell(){

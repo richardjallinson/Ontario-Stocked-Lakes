@@ -1736,3 +1736,10 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .tdFoot b{color:var(--ink)}
 .tdFoot a{color:var(--muted)}
 @media(max-width:350px){.tdBody{padding:10px 9px 12px}.tdBody .solWeek{gap:3px}.tdBody .solDay em{font-size:7.5px;letter-spacing:0}.tdFold>button{font-size:13px;gap:7px;padding:6px 9px}.tdFold>button em{font-size:11.5px}}
+
+/* A question before something is replaced (v8k) */
+.askFirst .onboardCard{text-align:left}
+.askFirst .onboardCard h2{margin:0 0 10px}
+.askFirst .onboardCard p{margin:0 0 10px;font-size:14px;line-height:1.45}
+.askFirst button{display:block;width:100%;min-height:46px;margin-top:10px;font-family:inherit;font-size:15px;font-weight:800;border-radius:12px}
+.askFirst .askYes{border:1px solid #B3261E;background:#fff;color:#B3261E}
