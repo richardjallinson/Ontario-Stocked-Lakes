@@ -260,7 +260,15 @@ const I18N={
   stocking:"Stocking",regulations:"Regulations",access:"Access",fishSpecies:"Fish Species",
   depth:"Depth",eatingAdvice:"Eating Advice",weather:"Weather",sportLimit:"Sport limit",
   conservationLimit:"Conservation limit",season:"Season",verify:"Verify Current Ontario Rule",
-  weatherTitle:"Weather & Fishing Conditions",refreshAlerts:"Refresh Alerts",
+  weatherTitle:"Weather & Fishing Conditions",
+  wxLoading:"Getting the Environment Canada forecast\u2026",wxUnavailable:"Forecast unavailable right now. It needs a signal the first time you open a lake.",
+  wxChecking:"Checking for a newer forecast. This one was saved {when}.",wxNoSignal:"Could not reach Environment Canada. This forecast was saved {when}, so it may have changed.",wxTodayAt:"today at {t}",
+  wxFrom:"Forecast for {town}, {km} km from this lake.",wxFar:"That is a long way off, so the lake may be different.",wxUpdated:"Updated {t}",
+  wxFeels:"Feels like {n}",wxForecastFor:"Forecast for {t}",wxWind:"Wind",wxGusts:"gusts {n}",wxCalm:"Calm",wxPrecip:"Rain or snow",wxChanceAt:"chance at {t}",
+  wxPressure:"Pressure",wxRising:"rising",wxFalling:"falling",wxSteady:"steady",wxNotMeasured:"not reported here",
+  wxNext24:"Next 24 hours",wxHours:"Hour by hour",wxHoursKey:"Swipe for more hours. Blue is the chance of rain or snow; the arrow shows where the wind is blowing, in km/h.",
+  wxNextDays:"Next days",wxToday:"Today",wxTonight:"Tonight",wxLikely:"likely",wxDaysKey:"High, low, chance of rain or snow (day or night), wind in km/h. A blank means Environment Canada gives no number for that day.",
+  wxRefresh:"Refresh weather",wxSource:"Data Source: Environment and Climate Change Canada.",wxNote:"Ontario Stocked Lakes does not claim to predict whether fish will bite. Weather is trip-planning information only.",
   noAlert:"No active Environment Canada alert was returned for the lake area.",
   language:"Language",english:"English",french:"Français",viewLake:"View Lake →",
   matchingStocked:"Matching fish stocked",mostRecent:"Most recent stocking",
@@ -411,7 +419,7 @@ const I18N={
   eatingGuide:"Guide to Eating Ontario Fish",eatingGuideSub:"Consumption advisories by waterbody",
   ecWeather:"Environment Canada weather",ecWeatherSub:"Forecasts and marine warnings",
   openData:"Ontario Open Data",openDataSub:"The datasets behind this app",
-  footerSources:"Fish stocking, regulations and advisory data: Government of Ontario. Weather alerts: Environment and Climate Change Canada.",
+  footerSources:"Fish stocking, regulations and advisory data: Government of Ontario. Weather and alerts: Environment and Climate Change Canada.",
   footerDisclaimer:"Not an official Government of Ontario application. Always confirm the current regulations before you fish.",
   noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",latestStocking:"Latest stocking",speciesUnavailable:"Species unavailable",
   exploreStocked:"Explore Ontario lakes",stockedNearMe:"Stocked lakes near me",recentWithin100:"Recently stocked within 100 km",
@@ -680,7 +688,15 @@ const I18N={
   stocking:"Ensemencement",regulations:"Règlements",access:"Accès",fishSpecies:"Espèces de poissons",
   depth:"Profondeur",eatingAdvice:"Conseils de consommation",weather:"Météo",sportLimit:"Limite sportive",
   conservationLimit:"Limite de conservation",season:"Saison",verify:"Vérifier le règlement actuel de l’Ontario",
-  weatherTitle:"Météo et conditions de pêche",refreshAlerts:"Actualiser les alertes",
+  weatherTitle:"Météo et conditions de pêche",
+  wxLoading:"Chargement des pr\u00e9visions d'Environnement Canada\u2026",wxUnavailable:"Pr\u00e9visions indisponibles pour le moment. Il faut un signal la premi\u00e8re fois que vous ouvrez un lac.",
+  wxChecking:"Recherche de pr\u00e9visions plus r\u00e9centes. Celles-ci ont \u00e9t\u00e9 enregistr\u00e9es {when}.",wxNoSignal:"Impossible de joindre Environnement Canada. Ces pr\u00e9visions ont \u00e9t\u00e9 enregistr\u00e9es {when} et peuvent avoir chang\u00e9.",wxTodayAt:"aujourd'hui \u00e0 {t}",
+  wxFrom:"Pr\u00e9visions pour {town}, \u00e0 {km}\u00a0km de ce lac.",wxFar:"C'est assez loin\u00a0: le temps au lac peut \u00eatre diff\u00e9rent.",wxUpdated:"Mise \u00e0 jour\u00a0: {t}",
+  wxFeels:"Ressenti {n}",wxForecastFor:"Pr\u00e9vision pour {t}",wxWind:"Vent",wxGusts:"rafales {n}",wxCalm:"Calme",wxPrecip:"Pluie ou neige",wxChanceAt:"probabilit\u00e9 \u00e0 {t}",
+  wxPressure:"Pression",wxRising:"\u00e0 la hausse",wxFalling:"\u00e0 la baisse",wxSteady:"stable",wxNotMeasured:"non mesur\u00e9e ici",
+  wxNext24:"Prochaines 24 heures",wxHours:"Heure par heure",wxHoursKey:"Faites glisser pour voir la suite. En bleu, la probabilit\u00e9 de pluie ou de neige; la fl\u00e8che montre o\u00f9 souffle le vent, en km/h.",
+  wxNextDays:"Prochains jours",wxToday:"Auj.",wxTonight:"Ce soir",wxLikely:"probable",wxDaysKey:"Maximum, minimum, probabilit\u00e9 de pluie ou de neige (jour ou nuit), vent en km/h. Un espace vide signifie qu'Environnement Canada ne donne pas de chiffre pour ce jour.",
+  wxRefresh:"Actualiser la m\u00e9t\u00e9o",wxSource:"Source des donn\u00e9es\u00a0: Environnement et Changement climatique Canada.",wxNote:"Ontario Stocked Lakes ne pr\u00e9tend pas pr\u00e9dire si le poisson mordra. La m\u00e9t\u00e9o sert seulement \u00e0 planifier une sortie.",
   noAlert:"Aucune alerte active d’Environnement Canada n’a été retournée pour le secteur du lac.",
   language:"Langue",english:"English",french:"Français",viewLake:"Voir le lac →",
   matchingStocked:"Poissons ensemencés correspondants",mostRecent:"Ensemencement le plus récent",
@@ -830,7 +846,7 @@ const I18N={
   eatingGuide:"Guide de consommation du poisson de l'Ontario",eatingGuideSub:"Avis de consommation par plan d'eau",
   ecWeather:"M\u00e9t\u00e9o d'Environnement Canada",ecWeatherSub:"Pr\u00e9visions et avertissements maritimes",
   openData:"Donn\u00e9es ouvertes de l'Ontario",openDataSub:"Les jeux de donn\u00e9es derri\u00e8re cette application",
-  footerSources:"Donn\u00e9es d'ensemencement, de r\u00e9glementation et d'avis de consommation\u00a0: gouvernement de l'Ontario. Alertes m\u00e9t\u00e9o\u00a0: Environnement et Changement climatique Canada.",
+  footerSources:"Donn\u00e9es d'ensemencement, de r\u00e9glementation et d'avis de consommation\u00a0: gouvernement de l'Ontario. M\u00e9t\u00e9o et alertes\u00a0: Environnement et Changement climatique Canada.",
   footerDisclaimer:"Application non officielle du gouvernement de l'Ontario. V\u00e9rifiez toujours les r\u00e8glements en vigueur avant de p\u00eacher.",
   noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",latestStocking:"Dernier ensemencement",speciesUnavailable:"Esp\u00e8ce non disponible",
   exploreStocked:"Explorer les lacs de l'Ontario",stockedNearMe:"Lacs ensemenc\u00e9s pr\u00e8s de moi",recentWithin100:"Ensemenc\u00e9s r\u00e9cemment dans un rayon de 100\u00a0km",
@@ -887,7 +903,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8h";
+const APP_VERSION="v8i";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -5184,12 +5200,199 @@ function lakeQuantityFor(l,sp,yr){
 function windDirection(deg){
  const dirs=["N","NE","E","SE","S","SW","W","NW"];return dirs[Math.round((Number(deg)||0)/45)%8];
 }
+/* ---- Hourly and daily weather (v8i) ------------------------------------
+   Environment Canada's town forecasts, from the same service as the alerts.
+   They are made for towns, not lakes, so the card always names the town and
+   how far off it is. Three rules:
+   - A town whose forecast has stopped updating is skipped for the next
+     nearest. On 30 Dec 2026 "Greater Sudbury" was still serving 9 December
+     (its twin "Sudbury" was current); showing that as today's weather would
+     be worse than showing nothing.
+   - Only what Environment Canada states is shown. No pressure forecast is
+     published, and days further out often carry no wind and no rain chance.
+   - The last forecast for a lake is kept on the phone for when there is no
+     signal, always with the time it was saved.
+   WX_TOWNS: id, latitude, longitude of every forecast town in or near
+   Ontario, so one small request (about 4 KB) is enough. */
+const ECCC_TOWN_API="https://api.weather.gc.ca/collections/citypageweather-realtime/items/";
+const ECCC_LICENCE_URL={en:"https://eccc-msc.github.io/open-data/licence/readme_en/",fr:"https://eccc-msc.github.io/open-data/licence/readme_fr/"};
+const WX_TOWNS="mb-27,54.95,-95.25;mb-27,54.95,-95.25;mb-39,55.87,-92.10;mb-56,57.00,-92.31;mb-56,57.00,-92.31;mb-59,53.86,-94.66;mb-63,54.67,-94.15;mb-64,56.35,-94.73;mb-8,49.74,-95.20;nu-29,56.54,-79.22;on-1,46.03,-78.48;on-100,48.41,-89.24;on-101,51.63,-85.94;on-102,45.06,-77.85;on-103,45.35,-80.03;on-104,51.02,-93.83;on-105,53.87,-92.17;on-106,44.90,-76.02;on-107,43.16,-79.25;on-108,48.72,-86.38;on-109,43.15,-79.39;on-11,42.43,-82.13;on-110,43.89,-81.31;on-111,50.30,-89.04;on-112,45.89,-77.27;on-113,51.28,-80.65;on-114,44.15,-79.86;on-115,44.30,-77.55;on-116,43.37,-80.98;on-117,43.90,-78.86;on-118,45.40,-75.69;on-119,43.90,-78.94;on-12,42.91,-78.92;on-120,51.47,-90.19;on-121,44.30,-78.33;on-122,45.31,-74.63;on-123,48.78,-87.10;on-124,53.52,-88.60;on-125,43.11,-79.07;on-126,44.11,-77.58;on-127,48.48,-81.34;on-128,43.63,-79.39;on-129,53.06,-93.33;on-13,44.61,-79.42;on-131,45.82,-77.11;on-131,45.82,-77.11;on-132,52.97,-87.37;on-133,45.49,-77.68;on-134,50.24,-90.71;on-135,50.10,-91.92;on-136,47.71,-79.82;on-137,42.98,-81.25;on-138,47.99,-84.77;on-139,46.32,-79.47;on-14,42.99,-79.25;on-140,43.92,-80.11;on-141,42.30,-81.89;on-142,49.42,-82.41;on-143,43.65,-79.38;on-144,45.92,-82.46;on-145,48.40,-89.62;on-146,45.97,-81.51;on-147,42.99,-82.38;on-148,48.76,-91.62;on-149,44.10,-78.95;on-15,43.13,-80.75;on-150,44.50,-80.22;on-151,44.38,-79.70;on-152,45.03,-74.73;on-153,49.60,-87.96;on-154,49.05,-90.47;on-155,45.09,-75.35;on-156,49.41,-91.66;on-157,45.25,-81.67;on-158,52.94,-89.30;on-159,48.61,-93.39;on-16,44.13,-81.15;on-160,43.74,-81.70;on-161,42.84,-80.30;on-162,46.52,-84.33;on-163,47.24,-84.64;on-164,52.92,-82.43;on-165,45.05,-78.51;on-166,49.41,-94.10;on-167,50.64,-93.24;on-168,44.36,-78.74;on-169,44.75,-79.88;on-17,42.87,-80.73;on-170,46.38,-82.66;on-171,55.99,-87.63;on-172,42.57,-81.68;on-173,52.21,-81.68;on-174,46.49,-81.00;on-18,42.96,-81.62;on-19,44.44,-81.39;on-21,46.19,-82.96;on-22,47.49,-79.72;on-23,42.05,-82.60;on-24,43.59,-79.66;on-25,44.06,-79.46;on-26,49.01,-88.27;on-27,44.02,-77.26;on-28,44.17,-81.63;on-29,45.58,-78.48;on-3,44.17,-77.38;on-30,44.76,-78.09;on-31,45.62,-79.40;on-32,43.87,-79.86;on-33,49.06,-81.02;on-34,48.79,-88.54;on-35,45.65,-79.85;on-36,44.17,-80.39;on-37,47.67,-81.73;on-38,44.92,-79.37;on-39,44.25,-76.95;on-4,43.69,-79.76;on-40,46.49,-81.00;on-41,49.80,-89.11;on-42,42.99,-79.85;on-43,44.65,-77.12;on-44,44.54,-78.74;on-45,47.60,-84.74;on-46,43.18,-81.90;on-47,43.17,-79.48;on-48,48.77,-92.62;on-49,44.08,-79.77;on-5,43.54,-80.24;on-50,42.78,-80.46;on-51,43.73,-80.95;on-53,45.38,-78.93;on-54,43.83,-79.11;on-54,43.83,-79.11;on-55,51.81,-93.99;on-56,45.11,-79.58;on-57,44.20,-77.58;on-59,43.87,-79.43;on-60,44.41,-81.37;on-61,44.78,-76.69;on-62,44.73,-81.27;on-63,44.41,-76.60;on-64,43.85,-79.54;on-65,46.41,-80.13;on-66,44.68,-76.40;on-67,48.59,-85.28;on-68,43.63,-79.95;on-69,44.24,-76.50;on-7,44.57,-80.93;on-70,49.72,-86.95;on-71,45.61,-74.60;on-72,49.78,-92.83;on-73,49.69,-83.66;on-74,45.02,-75.64;on-75,43.96,-78.16;on-76,48.15,-80.03;on-77,43.26,-79.87;on-78,49.22,-84.78;on-79,43.46,-79.69;on-8,44.60,-75.69;on-80,42.90,-79.25;on-81,43.40,-80.31;on-82,43.45,-80.49;on-83,46.10,-77.49;on-83,46.10,-77.49;on-84,44.08,-80.20;on-85,43.88,-79.26;on-86,43.15,-80.26;on-87,52.21,-87.89;on-88,45.33,-79.22;on-89,43.98,-80.74;on-9,45.05,-79.31;on-91,47.84,-83.40;on-92,44.90,-75.18;on-93,44.91,-79.37;on-94,42.29,-83.05;on-95,43.37,-79.81;on-96,49.77,-94.48;on-97,50.18,-86.71;on-98,42.78,-81.19;on-99,54.99,-85.43;qc-102,46.37,-75.98;qc-105,55.30,-77.74;qc-114,47.92,-74.62;qc-116,51.47,-78.76;qc-121,49.91,-74.37;qc-122,56.55,-76.55;qc-123,45.65,-74.08;qc-126,45.49,-75.66;qc-129,49.76,-77.62;qc-13,45.78,-74.00;qc-139,47.63,-79.31;qc-14,45.66,-74.34;qc-143,45.26,-74.13;qc-148,48.24,-79.02;qc-149,48.10,-77.79;qc-158,53.80,-77.61;qc-167,46.12,-74.60;qc-168,48.56,-78.11;qc-17,45.88,-75.05;qc-19,45.91,-77.07;qc-30,47.33,-77.00;qc-33,46.05,-74.28;qc-42,45.66,-75.64;qc-45,48.81,-79.20;qc-47,46.55,-75.50;qc-59,45.50,-75.80;qc-66,45.40,-74.04;qc-68,45.09,-74.18;qc-69,53.80,-77.61;qc-98,45.86,-74.07;qc-a2,45.48,-74.30;qc-b7,45.40,-74.14;qc-c3,45.90,-74.15;qc-c4,45.29,-74.04".split(";").map(x=>{const p=x.split(",");return {id:p[0],lat:+p[1],lon:+p[2]}});
+const WX_STORE="osl-weather",WX_KEEP=12,WX_FRESH=10*60000,WX_TRIES=5;
+const WX_HOUR=3600000;
+
+function wxNearest(lat,lon,n){
+ return WX_TOWNS.map(w=>({id:w.id,km:distance(lat,lon,w.lat,w.lon)})).sort((a,b)=>a.km-b.km).slice(0,n);
+}
+/* {en,fr} -> [en,fr], numbers and words alike */
+function wxPair(o){return o&&o.en!=null?[o.en,o.fr!=null?o.fr:o.en]:null}
+function wxNum(o){const v=o&&o.value?o.value.en:null;return v===null||v===undefined||v===""||!isFinite(v)?null:Number(v)}
+function wxWind(w){
+ if(!w)return null;
+ const s=wxNum(w.speed);if(s===null)return null;
+ const d=w.direction?wxPair(w.direction.value||w.direction):null,g=wxNum(w.gust);
+ return {s,d,g:g!==null&&g>s?g:null};
+}
+/* Chance of rain or snow in a written forecast: a percentage, "likely" when it
+   is forecast outright with no percentage, or null when none is mentioned. */
+function wxChance(text){
+ const s=String(text||""),nums=[...s.matchAll(/(\d+) percent/gi)].map(m=>Number(m[1]));
+ const sure=s.replace(/(\d+ percent )?(chance|risk) of [^.]*/gi,"").replace(/(blowing|drifting) snow/gi,"");
+ if(/\b(rain|showers?|snow|flurries|drizzle|thunderstorms?|thundershowers?|ice pellets|hail|squalls?)\b/i.test(sure))return "likely";
+ return nums.length?Math.max(...nums):null;
+}
+const WX_DAYS=["sunday","monday","tuesday","wednesday","thursday","friday","saturday"];
+/* Pairs each day with its night. Dates come from the weekday names, counted
+   from the day the forecast was issued. */
+function wxDays(periods,issued){
+ const rows=[];let last=null;
+ for(const p of periods||[]){
+  const name=String(((p.period||{}).value||{}).en||"").toLowerCase(),wd=WX_DAYS.indexOf(name.split(" ")[0]);
+  if(wd<0)continue;
+  const night=/night/.test(name);
+  const d=new Date(last||issued);d.setHours(12,0,0,0);
+  if(!last)while(d.getDay()!==wd&&issued-d<30*WX_HOUR)d.setDate(d.getDate()-1);
+  if(d.getDay()!==wd){d.setTime(last||issued);d.setHours(12,0,0,0);for(let i=0;i<7&&d.getDay()!==wd;i++)d.setDate(d.getDate()+1);}
+  last=d.getTime();
+  let row=rows.find(r=>r.at===last);
+  if(!row)rows.push(row={at:last,hi:null,lo:null,pop:null,wind:null,icon:null,text:null,nightOnly:true});
+  const temp=((p.temperatures||{}).temperature||[]).map(wxNum).find(x=>x!==null);
+  if(temp!==undefined)row[night?"lo":"hi"]=temp;
+  const c=wxChance((p.cloudPrecip||{}).en);
+  if(c==="likely"||row.pop==="likely")row.pop="likely";
+  else if(c!==null)row.pop=Math.max(row.pop||0,c);
+  if(!night||row.icon===null){
+   const ab=p.abbreviatedForecast||{};
+   row.icon=(ab.icon||{}).value??null;row.text=wxPair(ab.textSummary);
+   row.wind=((p.winds||{}).periods||[]).map(wxWind).filter(Boolean).reduce((a,b)=>!a||b.s>a.s?b:a,null);
+  }
+  if(!night)row.nightOnly=false;
+ }
+ return rows;
+}
+/* One town's reply, cut down to what the card shows. Null when the forecast
+   has stopped updating or carries no usable hours. */
+function wxParse(f,now){
+ const p=(f&&f.properties)||{},g=p.forecastGroup||{};
+ const issued=Date.parse((g.timestamp||{}).en||"");
+ const hours=((p.hourlyForecastGroup||{}).hourlyForecasts||[]).map(h=>({
+  at:Date.parse(h.timestamp),temp:wxNum(h.temperature),pop:wxNum(h.lop),wind:wxWind(h.wind),
+  icon:(h.iconCode||{}).value??null,text:wxPair(h.condition)
+ })).filter(h=>isFinite(h.at)&&h.temp!==null&&h.at>now-WX_HOUR).sort((a,b)=>a.at-b.at);
+ if(!isFinite(issued)||now-issued>24*WX_HOUR||hours.length<12)return null;
+ const c=p.currentConditions||{},seen=Date.parse((c.timestamp||{}).en||"");
+ let cur=null;
+ if(isFinite(seen)&&now-seen<3*WX_HOUR&&wxNum(c.temperature)!==null){
+  const temp=wxNum(c.temperature),wc=wxNum(c.windChill),hx=wxNum(c.humidex);
+  const pr=wxNum(c.pressure);
+  cur={at:seen,temp,feels:wc!==null&&temp<=5&&wc<temp?wc:hx!==null&&temp>=20&&hx>temp?hx:null,
+   wind:wxWind(c.wind),press:pr,trend:pr!==null?((c.pressure.tendency||{}).en||null):null,
+   icon:(c.iconCode||{}).value??null,text:wxPair(c.condition)};
+ }
+ return {town:wxPair(p.name)||["",""],issued,cur,hours,days:wxDays(g.forecasts,issued)};
+}
+
+function wxAll(){try{const j=JSON.parse(localStorage.getItem(WX_STORE)||"{}");return j&&typeof j==="object"&&!Array.isArray(j)?j:{}}catch(_){return {}}}
+function wxSaved(l){const w=wxAll()[l.key];return w&&Array.isArray(w.hours)&&Array.isArray(w.days)&&Array.isArray(w.town)?w:null}
+function wxSave(l,w){
+ try{
+  const all=wxAll();all[l.key]=w;
+  const keep=Object.keys(all).sort((a,b)=>all[b].got-all[a].got).slice(0,WX_KEEP);
+  localStorage.setItem(WX_STORE,JSON.stringify(Object.fromEntries(keep.map(k=>[k,all[k]]))));
+ }catch(_){/* storage full: the forecast still shows, it just is not kept */}
+}
+async function weatherForLake(l){
+ if(!l||l.lat==null||l.lon==null||!isFinite(l.lat)||!isFinite(l.lon))throw new Error("no coordinates");
+ for(const w of wxNearest(l.lat,l.lon,WX_TRIES)){
+  const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+  const timer=ctl?setTimeout(()=>ctl.abort(),10000):null;
+  try{
+   /* a failed connection leaves the loop: another town would fail as well */
+   const r=await fetch(ECCC_TOWN_API+w.id+"?f=json",ctl?{signal:ctl.signal}:undefined);
+   if(!r.ok){if(r.status===404)continue;throw new Error("weather HTTP "+r.status)}
+   const got=Date.now(),x=wxParse(await r.json(),got);
+   if(!x)continue;
+   x.km=Math.round(w.km);x.got=got;
+   wxSave(l,x);
+   return x;
+  } finally { if(timer)clearTimeout(timer); }
+ }
+ throw new Error("no current forecast nearby");
+}
+
+const WX_ICONS={0:"☀️",1:"🌤️",2:"⛅",3:"🌥️",4:"🌥️",5:"🌤️",6:"🌦️",7:"🌨️",8:"🌨️",9:"⛈️",10:"☁️",11:"🌧️",12:"🌧️",13:"🌧️",14:"🌧️",15:"🌨️",16:"🌨️",17:"🌨️",18:"🌨️",19:"⛈️",23:"🌫️",24:"🌫️",25:"🌨️",26:"❄️",27:"🌨️",28:"🌧️",30:"🌙",31:"🌙",32:"☁️",33:"☁️",34:"☁️",35:"☁️",36:"🌧️",37:"🌨️",38:"🌨️",39:"⛈️",40:"🌨️",41:"🌪️",42:"🌪️",43:"💨",44:"🌫️",45:"🌫️",46:"⛈️",47:"⛈️",48:"🌪️"};
+const WX_FROM={N:0,NNE:22.5,NE:45,ENE:67.5,E:90,ESE:112.5,SE:135,SSE:157.5,S:180,SSW:202.5,SW:225,WSW:247.5,W:270,WNW:292.5,NW:315,NNW:337.5};
+function wxLang(p){return p?p[appLang==="fr"?1:0]:""}
+function wxTemp(n){const r=Math.round(n)||0;return (r<0?"\u2212":"")+Math.abs(r)+"\u00b0"}
+function wxPct(n){return n+(appLang==="fr"?"\u00a0%":"%")}
+function wxPop(p){return p==="likely"?t("wxLikely"):p?wxPct(p):""}
+function wxClock(ms){return new Date(ms).toLocaleTimeString(appLang==="fr"?"fr-CA":"en-CA",{hour:"numeric",minute:"2-digit"})}
+function wxHour(ms){const h=new Date(ms).getHours();return appLang==="fr"?h+"\u00a0h":(h%12||12)+(h<12?" am":" pm")}
+function wxWhen(ms){
+ const d=new Date(ms),today=new Date().toDateString()===d.toDateString();
+ return today?t("wxTodayAt").replace("{t}",wxClock(ms))
+  :d.toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{weekday:"long",month:"long",day:"numeric"})+", "+wxClock(ms);
+}
+function wxArrow(w){
+ const a=w.d&&w.s>0?WX_FROM[w.d[0]]:undefined;
+ return a===undefined?"":`<i class="wxArrow" style="transform:rotate(${(a+180)%360}deg)" aria-hidden="true">\u2191</i> `;
+}
+function wxWindText(w){return !w?"\u2014":w.s<=0?t("wxCalm"):((w.d&&w.d[0]!=="VR"?wxLang(w.d)+" ":"")+w.s)}
+
+/* status: "live", "checking" (saved copy while a new one is fetched) or
+   "saved" (no answer from Environment Canada). */
+function weatherHtml(w,status){
+ const now=Date.now(),live=status==="live";
+ const hours=w.hours.filter(h=>h.at>now-WX_HOUR);
+ const midnight=new Date(now);midnight.setHours(0,0,0,0);
+ const days=w.days.filter(d=>d.at>=+midnight||(d.nightOnly&&now<d.at+18*WX_HOUR));
+ if(!hours.length&&!days.length)return "";
+ const from=`${t("wxFrom").replace("{town}",`<b>${esc(wxLang(w.town))}</b>`).replace("{km}",w.km)}${w.km>50?" "+t("wxFar"):""}`;
+ let top;
+ if(live&&hours.length){
+  const c=w.cur,h=hours[0],icon=c&&c.icon!==null?c.icon:h.icon,wind=c&&c.wind?c.wind:h.wind;
+  const trend=c&&c.trend?{rising:["\u2191","wxRising"],falling:["\u2193","wxFalling"],steady:["","wxSteady"]}[c.trend]:null;
+  top=`<div class="wxNow"><span class="wxIcon" aria-hidden="true">${WX_ICONS[icon]||""}</span><b>${wxTemp(c?c.temp:h.temp)}</b>
+   <div>${esc(wxLang(c&&c.text?c.text:h.text))}<small>${c?(c.feels!==null?t("wxFeels").replace("{n}",wxTemp(c.feels)):""):t("wxForecastFor").replace("{t}",wxHour(h.at))}</small></div></div>
+  <div class="reportCond">
+   <div><small>${t("wxWind")}</small><b>${esc(wxWindText(wind))}${wind&&wind.s>0?" km/h":""}</b>${wind&&wind.g?`<i>${t("wxGusts").replace("{n}",wind.g)}</i>`:""}</div>
+   <div><small>${t("wxPrecip")}</small><b>${h.pop===null?"\u2014":wxPct(h.pop)}</b><i>${t("wxChanceAt").replace("{t}",wxHour(h.at))}</i></div>
+   <div><small>${t("wxPressure")}</small><b>${c&&c.press!==null?c.press.toLocaleString(appLang==="fr"?"fr-CA":"en-CA",{minimumFractionDigits:1,maximumFractionDigits:1})+" kPa":"\u2014"}</b><i>${c&&c.press!==null?(trend?(trend[0]+" "+t(trend[1])).trim():""):t("wxNotMeasured")}</i></div>
+  </div>
+  <p class="wxFrom">${from} ${t("wxUpdated").replace("{t}",wxClock(w.got))}</p>`;
+ }else{
+  top=`<div class="wxSaved">${t(status==="checking"?"wxChecking":"wxNoSignal").replace("{when}",wxWhen(w.got))}</div><p class="wxFrom">${from}</p>`;
+ }
+ const strip=!hours.length?"":`<h4 class="wxHead">${t(live?"wxNext24":"wxHours")}</h4>
+  <div class="wxHours" tabindex="0" role="list" aria-label="${t(live?"wxNext24":"wxHours")}">${hours.map(h=>`<div role="listitem"><small>${wxHour(h.at)}</small><span class="wxIcon" role="img" aria-label="${esc(wxLang(h.text))}">${WX_ICONS[h.icon]||""}</span><b>${wxTemp(h.temp)}</b><span class="wxPop">${h.pop===null?"":wxPct(h.pop)}</span><span title="${esc(wxWindText(h.wind))}">${h.wind?wxArrow(h.wind)+h.wind.s:"\u2014"}</span></div>`).join("")}</div>
+  <p class="wxKey">${t("wxHoursKey")}</p>`;
+ const loc=appLang==="fr"?"fr-CA":"en-CA";
+ const table=!days.length?"":`<h4 class="wxHead">${t("wxNextDays")}</h4>
+  <div>${days.map(d=>{
+   const today=d.at>=+midnight&&d.at<+midnight+24*WX_HOUR;
+   const name=d.nightOnly&&(today||d.at<+midnight)?t("wxTonight"):today?t("wxToday"):new Date(d.at).toLocaleDateString(loc,{weekday:"short"});
+   return `<div class="wxDay"><b>${esc(name)}</b><span class="wxIcon" role="img" aria-label="${esc(wxLang(d.text))}">${WX_ICONS[d.icon]||""}</span><span>${d.hi!==null?`<b>${wxTemp(d.hi)}</b> `:""}${d.lo!==null?`<span class="wxLow">${wxTemp(d.lo)}</span>`:""}</span><span class="wxPop">${wxPop(d.pop)}</span><span class="wxDayWind">${d.wind?esc(wxWindText(d.wind)):""}</span></div>`}).join("")}</div>
+  <p class="wxKey">${t("wxDaysKey")}</p>`;
+ return top+strip+table;
+}
+
 function fishingConditionsCard(l){
  return `<div id="lake-weather" class="tabAnchor"></div><div class="infoCard weatherCard"><h3>🌤️ ${t("weatherTitle")}</h3>
- <p>Check current Environment Canada conditions and active weather alerts before heading out. Wind and storms can make lake conditions unsafe even when the fishing looks good.</p>
- <div id="weatherAlertBox"><span class="weatherLoading">Checking Environment Canada alerts…</span></div>
- <div class="weatherActions"><a target="_blank" rel="noopener" href="${ECCC_WEATHER_HOME}">Environment Canada Weather</a><button id="refreshAlerts">${t("refreshAlerts")}</button></div>
- <p class="microcopy">Ontario Stocked Lakes does not claim to predict whether fish will bite. Weather is trip-planning information only.</p></div>`;
+ <div id="weatherForecast"><span class="weatherLoading">${t("wxLoading")}</span></div>
+ <div id="weatherAlertBox"><span class="weatherLoading">${t("checkingAlerts")}</span></div>
+ <div class="weatherActions"><a target="_blank" rel="noopener" href="${ECCC_WEATHER_HOME}">${t("ecWeather")}</a><button id="refreshAlerts">${t("wxRefresh")}</button></div>
+ <p class="microcopy"><a target="_blank" rel="noopener" href="${ECCC_LICENCE_URL[appLang==="fr"?"fr":"en"]}">${t("wxSource")}</a> ${t("wxNote")}</p></div>`;
+}
+async function loadForecast(l,force){
+ const box=$("weatherForecast");if(!box)return;
+ const saved=wxSaved(l);
+ if(saved&&!force&&Date.now()-saved.got<WX_FRESH&&Date.now()>=saved.got){
+  const h=weatherHtml(saved,"live");if(h){box.innerHTML=h;return}
+ }
+ box.innerHTML=(saved&&weatherHtml(saved,"checking"))||`<span class="weatherLoading">${t("wxLoading")}</span>`;
+ let html="";
+ try{ html=weatherHtml(await weatherForLake(l),"live"); }
+ catch(err){ html=saved?weatherHtml(saved,"saved"):""; }
+ box.innerHTML=html||`<div class="weatherUnavailable">${t("wxUnavailable")}</div>`;
 }
 async function wireWeather(l){
  const box=$("weatherAlertBox");if(!box)return;
@@ -5204,7 +5407,8 @@ async function wireWeather(l){
   if(!alerts.length){box.innerHTML=`<div class="weatherOK">✓ ${t("noAlert")}</div>`;return}
   box.innerHTML=alerts.slice(0,5).map(f=>{const p=f.properties||{};return `<div class="weatherAlert"><b>⚠ ${esc(p.alert_name_en||p.alert_short_name_en||t("weatherAlert"))}</b><span>${esc(p.feature_name_en||p.province||t("lakeArea"))}</span>${p.alert_type?`<span>${esc(p.alert_type)}</span>`:""}</div>`}).join("");
  };
- await load();const b=$("refreshAlerts");if(b)b.onclick=load;
+ const b=$("refreshAlerts");if(b)b.onclick=()=>{load();loadForecast(l,true)};
+ loadForecast(l);await load();
 }
 
 /* ---- The lake report ----------------------------------------------------
