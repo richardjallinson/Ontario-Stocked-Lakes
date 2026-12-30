@@ -1591,6 +1591,39 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .pstar.bigstar{font-size:34px;flex:0 0 auto}
 .favParks:empty{display:none}
 .favParks{margin-bottom:6px}
+/* v8e: park map with the lake map's tabs and full-screen button. */
+.parkMapBlock{margin:12px 0}
+.parkMapBlock .detailMapHead{justify-content:flex-end;margin:0 0 8px}
+.parkMapBlock .parkMapWrap{margin:0;position:relative}
+.parkMapBlock.isFull{position:fixed;inset:0;z-index:5000;margin:0;background:#fff;display:flex;flex-direction:column}
+.parkMapBlock.isFull .detailMapHead{margin:0;padding:max(12px,env(safe-area-inset-top)) 12px 8px}
+.parkMapBlock.isFull .parkMapWrap{flex:1;min-height:0;margin:0;border:0;border-radius:0}
+.parkMapBlock.isFull #parkMap{height:100%}
+/* v8f: solunar forecast on the Reports card */
+.solunar .solHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.solunar .solRate{display:block;font-size:20px;color:var(--navy,#16263D)}
+.solStars{display:block;color:#C4941F;font-size:18px;letter-spacing:2px;line-height:1.2}
+.solStars i{font-style:normal;color:#CBD5E1}
+.solunar .solWhen{text-align:right;font-size:13px;color:#52637A;line-height:1.35}
+.solBars{display:flex;align-items:flex-end;gap:2px;height:84px;padding:0 1px}
+.solBars i{flex:1;border-radius:2px 2px 0 0;background:#B9CBD9}
+.solBars i.mid{background:#5E9A8F}.solBars i.hi{background:#1D5E55}.solBars i.now{background:#C4941F}
+.solAxis{display:flex;justify-content:space-between;font-size:11px;color:#6B7A8D;margin:4px 1px 10px}
+.solPeriods{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.solBox{background:#F1F5F9;border-radius:10px;padding:9px 10px;min-width:0}
+.solBox small{display:block;color:#52637A;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.solBox b{display:block;font-size:14px;margin-top:3px;white-space:nowrap}
+.solBox b.solNone{font-weight:600;color:#6B7A8D}
+.solWeekTitle{font-size:12px;font-weight:800;color:var(--green);margin:12px 0 6px}
+.solWeek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.solDay{text-align:center;background:#F1F5F9;border-radius:9px;padding:6px 0;min-width:0}
+.solDay.today{background:#E7F4C4}
+.solDay small{display:block;font-size:11px;color:#52637A;font-weight:700}
+.solDay b{display:block;font-size:14px}
+.solDay span{display:block;font-size:13px}
+.solDay em{display:block;font-style:normal;color:#C4941F;font-size:9px;letter-spacing:1px;min-height:11px}
+.solunar .solNote{margin-top:10px}
+@media (max-width:350px){.solPeriods{grid-template-columns:1fr}.solBox b{font-size:13.5px}}
 /* v8d: lake cards carry the arrow too. On the narrowest screens (Display
    Zoom, 320 wide) the row is tightened so the card does not grow sideways. */
 .results .record .topline>div:first-child{min-width:0}

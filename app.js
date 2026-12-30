@@ -22,6 +22,10 @@ const I18N={
   campNearTown:"Parks near {town}",campFromTown:"Distance from {town}",
   campLakesWithin:"Lakes within {n} km",
   myParks:"My Parks",campFavAria:"Save this park",
+  solTitle:"Solunar forecast today",solFair:"Fair",solGood:"Good",solVeryGood:"Very good",solBest:"Best",
+  solMajor:"Major periods",solMinor:"Minor periods",solNone:"None today",solNext7:"Next 7 days",
+  solStarsAria:"{n} of 4",solAxis0:"12 AM",solAxis6:"6 AM",solAxis12:"Noon",solAxis18:"6 PM",
+  solNote:"Solunar times follow the moon: overhead and underfoot (major), rising and setting (minor). Many anglers plan by them; they are a tradition, not a promise of fish. Worked out on your phone for this lake, so it works with no signal.",
   campHiddenFish:"{n} parks with no {species} stocked within {km} km since {year} are not shown.",
   campHiddenFishOne:"1 park with no {species} stocked within {km} km since {year} is not shown.",
   campNoParkFish:"No park has {species} stocked within {km} km since {year}. Try a wider distance or another fish.",
@@ -437,6 +441,10 @@ const I18N={
   campNearTown:"Parcs pr\u00e8s de {town}",campFromTown:"Distance de {town}",
   campLakesWithin:"Lacs \u00e0 moins de {n} km",
   myParks:"Mes parcs",campFavAria:"Enregistrer ce parc",
+  solTitle:"Pr\u00e9visions solunaires du jour",solFair:"Moyen",solGood:"Bon",solVeryGood:"Tr\u00e8s bon",solBest:"Excellent",
+  solMajor:"P\u00e9riodes majeures",solMinor:"P\u00e9riodes mineures",solNone:"Aucune aujourd\u2019hui",solNext7:"Les 7 prochains jours",
+  solStarsAria:"{n} sur 4",solAxis0:"0\u00a0h",solAxis6:"6\u00a0h",solAxis12:"Midi",solAxis18:"18\u00a0h",
+  solNote:"Les p\u00e9riodes solunaires suivent la lune\u00a0: au z\u00e9nith et \u00e0 l\u2019oppos\u00e9 (majeures), \u00e0 son lever et \u00e0 son coucher (mineures). Bien des p\u00eacheurs s\u2019y fient; c\u2019est une tradition, pas une promesse de prises. Calcul\u00e9es sur votre t\u00e9l\u00e9phone pour ce lac, donc disponibles sans signal.",
   campHiddenFish:"{n} parcs sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} ne sont pas affich\u00e9s.",
   campHiddenFishOne:"1 parc sans ensemencement de {species} \u00e0 moins de {km} km depuis {year} n\u2019est pas affich\u00e9.",
   campNoParkFish:"Aucun parc n\u2019a d\u2019ensemencement de {species} \u00e0 moins de {km} km depuis {year}. Essayez une distance plus grande ou un autre poisson.",
@@ -871,7 +879,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8d";
+const APP_VERSION="v8f";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2809,6 +2817,35 @@ let parks=[],parksLoaded=false,parksBuilt="";
 let exploreMode="lakes";            // "lakes" | "camping" -- which half of Explore is showing
 let campState={km:PARK_KM_DEFAULT,sort:"near",sp:"",open:null,q:""};
 let parkMap=null;
+/* v8e: the park map gets the lake map's Map/Topo tabs and full-screen button.
+   No Depth tab: depth contours belong to a lake, not to a park. The choice is
+   kept for the session only. Own class names (parkMapBlock, parkBaseSwitch,
+   parkMapExpand) because the lake sheet's handlers look their block up by
+   class and its sheet stays in the page while a park is open. */
+let parkBaseKey="map",parkBase=null,parkBounds=null;
+function applyParkBase(){
+ document.querySelectorAll(".parkBaseSwitch button").forEach(x=>x.classList.toggle("on",x.dataset.pbase===parkBaseKey));
+ if(!parkMap)return;
+ if(parkBase){try{parkMap.removeLayer(parkBase)}catch(e){}parkBase=null}
+ parkBase=makeBaseLayer(BASEMAPS[parkBaseKey]||BASEMAPS.map);
+ parkBase.addTo(parkMap);
+ parkBase.bringToBack&&parkBase.bringToBack();
+}
+function setParkBasemap(key){
+ parkBaseKey=(key==="topo")?"topo":"map";
+ applyParkBase();
+}
+function setParkFull(on){
+ const block=document.querySelector(".parkMapBlock"),btn=document.querySelector(".parkMapExpand");
+ if(!block||!btn)return;
+ block.classList.toggle("isFull",on);
+ btn.innerHTML=on?COLLAPSE_ICON:EXPAND_ICON;
+ btn.setAttribute("aria-label",on?t("closeMap"):t("expandMap"));
+ if(parkMap)setTimeout(()=>{try{parkMap.invalidateSize();if(parkBounds)parkMap.fitBounds(parkBounds,{padding:[8,8]})}catch(e){}},80);
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape"&&document.querySelector(".parkMapBlock.isFull"))setParkFull(false);
+});
 
 /* Saved parks (v8c). The same idea as a saved lake: a star, nothing more.
    Kept under its own key and, like saved lakes, copied to the Documents file
@@ -2944,6 +2981,7 @@ function campFootnote(){
 }
 function destroyParkMap(){
  if(parkMap){try{parkMap.remove()}catch(e){}parkMap=null}
+ parkBase=null;parkBounds=null;
 }
 
 /* Where Camping measures from. The SAME point the lake search uses: a town
@@ -3080,7 +3118,7 @@ function renderPark(p){
  el.innerHTML=`<button type="button" class="campBack" id="campBack">‹ ${t("campAllParks")}</button>
  <div class="detailhead parkHead"><div><h2>${esc(parkFullName(p))}</h2>${parkAreaLine(p)?`<div class="species">${esc(parkAreaLine(p))}</div>`:""}</div>${parkStar(p.id,true)}</div>
  <div class="detailgrid"><div><small>${t("campStockedWithin").replace("{km}",km)}</small><b>${num(near.length)}</b></div>${away?`<div><small>${townOrigin?esc(t("campFromTown").replace("{town}",townOrigin.name)):t("campFromYou")}</small><b>${esc(away)}</b></div>`:""}<div><small>${t("campYears")}</small><b>${rc.cutoff}–${rc.cutoff+PARK_RECENT_YEARS-1}</b></div>${parkFeesCurrent()?`<div><small>${t("campFeeLabel")}</small><b>${campMoney(PARK_FEES.low)}–${campMoney(PARK_FEES.high)}</b></div>`:""}</div>
- ${mapAvailable?`<div class="parkMapWrap"><div id="parkMap" role="img" aria-label="${esc(parkFullName(p))}"></div></div>`:""}
+ ${mapAvailable?`<div class="parkMapBlock"><div class="detailMapHead"><div class="baseSwitch parkBaseSwitch" role="group" aria-label="Basemap"><button type="button" data-pbase="map">${t("baseMap")}</button><button type="button" data-pbase="topo">${t("baseTopo")}</button></div></div><div class="parkMapWrap"><div id="parkMap" role="img" aria-label="${esc(parkFullName(p))}"></div><button type="button" class="mapExpand parkMapExpand" aria-label="${t("expandMap")}">${EXPAND_ICON}</button></div></div>`:""}
  <div class="actionstack parkActions">
   <a class="secondaryAction" target="_blank" rel="noopener" href="${esc(p.url||ONTARIO_PARKS_HOME)}">${t(p.url?"campBook":"campBookHome")}</a>
   <a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}">${t("campDirections")}</a>
@@ -3101,7 +3139,8 @@ function renderPark(p){
       report its bounds on a map that has no view yet. */
    const bounds=L.latLng(p.lat,p.lon).toBounds(km*2000);
    parkMap.fitBounds(bounds,{padding:[8,8]});
-   makeBaseLayer(BASEMAPS.map).addTo(parkMap);
+   parkBounds=bounds;
+   applyParkBase();
    L.circle([p.lat,p.lon],{radius:km*1000,color:"#13263C",weight:1.5,dashArray:"5 6",fillOpacity:.04,interactive:false}).addTo(parkMap);
    near.forEach(x=>{
     L.circleMarker([x.l.lat,x.l.lon],{radius:7,color:"#13263C",weight:2,fillColor:"#C4941F",fillOpacity:.92}).addTo(parkMap)
@@ -5173,6 +5212,138 @@ async function wireWeather(l){
    calendar year -- nothing more precise is available, and inventing
    precision here would be the one lie that discredits the rest. */
 
+/* ---- Solunar forecast (v8f) -------------------------------------------
+   The traditional solunar table: two "major" periods centred on the moon
+   being overhead and underfoot, two "minor" periods centred on moonrise and
+   moonset, and a day rating that peaks at new and full moon. Everything is
+   worked out on the phone from the lake's own position, so it needs no
+   signal and no outside service.
+   It is shown as what it is, a tradition many anglers plan by, with a note
+   that says so. The rest of this card stays factual (see noBiteClaim).
+   Moon position: the main terms of the lunar series (after Meeus). Checked
+   against a full ephemeris over a year at three Ontario locations: rise,
+   set and transit agree to within a few minutes, far finer than a one- or
+   two-hour window needs. */
+const SOL_STEP=2*60000;            /* sampling step for the moon's height */
+const SOL_H0=0.125;                /* moon's centre at rise/set, degrees */
+const SOL_MAJOR_HALF=60*60000, SOL_MINOR_HALF=30*60000;
+/* Height of the moon above the horizon and its hour angle (0 = due south,
+   overhead; 180 = underfoot), both in degrees. */
+function moonPosition(ms,lat,lon){
+ const rad=Math.PI/180,e=rad*23.4397;
+ const d=ms/86400000+2440587.5-2451545;
+ const M=rad*(134.963+13.064993*d),F=rad*(93.272+13.229350*d);
+ const D=rad*(297.850+12.190749*d),S=rad*(357.529+0.98560028*d);
+ /* the largest terms of the lunar theory; leaving out evection and the
+    variation alone would put the moon up to 2 degrees (8 minutes) out */
+ const l=rad*(218.316+13.176396*d+6.289*Math.sin(M)+1.274*Math.sin(2*D-M)+0.658*Math.sin(2*D)
+   +0.214*Math.sin(2*M)-0.186*Math.sin(S)-0.114*Math.sin(2*F)+0.059*Math.sin(2*D-2*M)
+   +0.057*Math.sin(2*D-S-M)+0.053*Math.sin(2*D+M)+0.046*Math.sin(2*D-S)-0.041*Math.sin(S-M)
+   -0.035*Math.sin(D)-0.030*Math.sin(S+M));
+ const b=rad*(5.128*Math.sin(F)+0.281*Math.sin(M+F)+0.278*Math.sin(M-F)+0.173*Math.sin(2*D-F)
+   +0.055*Math.sin(2*D-M+F)+0.046*Math.sin(2*D-M-F)+0.033*Math.sin(2*D+F));
+ const ra=Math.atan2(Math.sin(l)*Math.cos(e)-Math.tan(b)*Math.sin(e),Math.cos(l));
+ const dec=Math.asin(Math.sin(b)*Math.cos(e)+Math.cos(b)*Math.sin(e)*Math.sin(l));
+ const phi=rad*lat,H=rad*(280.46061837+360.98564736629*d)+rad*lon-ra;
+ return {alt:Math.asin(Math.sin(phi)*Math.sin(dec)+Math.cos(phi)*Math.cos(dec)*Math.cos(H))/rad,
+         sinH:Math.sin(H),cosH:Math.cos(H)};
+}
+function moonAltitude(ms,lat,lon){return moonPosition(ms,lat,lon).alt}
+/* The moon's four events for one local day. Looks three hours either side of
+   the day so a period that straddles midnight still shows on the chart. */
+function solunarDay(lat,lon,date){
+ const day=new Date(date||new Date());day.setHours(0,0,0,0);
+ const next=new Date(day);next.setDate(next.getDate()+1);
+ const start=day.getTime(),end=next.getTime();
+ const t0=start-3*3600000,t1=end+3*3600000;
+ const rise=[],set=[],up=[],down=[];
+ /* where a value crosses zero between two samples, by straight line */
+ const cross=(tm,v0,v1)=>Math.round(tm-SOL_STEP+SOL_STEP*(v0/(v0-v1)));
+ let p=null;
+ for(let tm=t0;tm<=t1;tm+=SOL_STEP){
+  const q=moonPosition(tm,lat,lon);
+  if(p){
+   const a0=p.alt-SOL_H0,a1=q.alt-SOL_H0;
+   if(a0<0&&a1>=0)rise.push(cross(tm,a0,a1));
+   if(a0>=0&&a1<0)set.push(cross(tm,a0,a1));
+   /* crossing the meridian: sin(H) changes sign; cos(H) says which side */
+   if(p.sinH<0&&q.sinH>=0&&q.cosH>0)up.push(cross(tm,p.sinH,q.sinH));
+   if(p.sinH>0&&q.sinH<=0&&q.cosH<0)down.push(cross(tm,p.sinH,q.sinH));
+  }
+  p=q;
+ }
+ const inDay=x=>x>=start&&x<end,asc=(a,b)=>a-b;
+ const majorsAll=up.concat(down).sort(asc),minorsAll=rise.concat(set).sort(asc);
+ return {start,end,majorsAll,minorsAll,majors:majorsAll.filter(inDay),minors:minorsAll.filter(inDay)};
+}
+/* 1 to 4. The traditional rule: strongest within about a day of new or full
+   moon, tapering to the quarters. */
+function solunarRating(date){
+ const d=new Date(date||new Date());d.setHours(12,0,0,0);
+ const f=moonPhase(d).frac,off=Math.min(f,Math.abs(f-0.5),1-f);
+ return off<0.035?4:off<0.085?3:off<0.15?2:1;
+}
+/* 48 bars across the day, 0-100. A low base, a rise around each period and a
+   smaller one at dawn and dusk. A picture of the table, not a measurement. */
+function solunarBars(s,sun){
+ const w=(s.end-s.start)/48,bump=(tm,c,width,h)=>h*Math.exp(-Math.pow((tm-c)/width,2));
+ const out=[];
+ for(let i=0;i<48;i++){
+  const tm=s.start+(i+0.5)*w;let v=18;
+  s.majorsAll.forEach(c=>v+=bump(tm,c,70*60000,62));
+  s.minorsAll.forEach(c=>v+=bump(tm,c,40*60000,40));
+  if(sun){v+=bump(tm,sun.rise.getTime(),45*60000,22);v+=bump(tm,sun.set.getTime(),45*60000,22)}
+  out.push(Math.min(100,Math.round(v)));
+ }
+ return out;
+}
+function solunarClock(ms){
+ const d=new Date(ms),h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");
+ if(appLang==="fr")return {txt:h+"\u00a0h\u00a0"+m,mer:""};
+ return {txt:(h%12||12)+":"+m,mer:h<12?"am":"pm"};
+}
+/* "4:38 – 6:38 am", "11:02 am – 12:02 pm", "4 h 38 – 6 h 38": short enough to
+   stay on one line in a half-width box. */
+function solunarSpan(centre,half){
+ const a=solunarClock(centre-half),b=solunarClock(centre+half);
+ if(!b.mer)return a.txt+" \u2013 "+b.txt;
+ return (a.mer===b.mer?a.txt:a.txt+"\u00a0"+a.mer)+" \u2013 "+b.txt+"\u00a0"+b.mer;
+}
+const SOL_WORD=["","solFair","solGood","solVeryGood","solBest"];
+function solunarStars(n){
+ return `<span class="solStars" role="img" aria-label="${t("solStarsAria").replace("{n}",n)}">${"\u2605".repeat(n)}<i>${"\u2605".repeat(4-n)}</i></span>`;
+}
+function solunarBlock(l){
+ if(!l||typeof l.lat!=="number"||typeof l.lon!=="number")return "";
+ const now=new Date(),loc=appLang==="fr"?"fr-CA":"en-CA";
+ const s=solunarDay(l.lat,l.lon,now),sun=sunTimes(l.lat,l.lon,now),mp=moonPhase(now);
+ const rating=solunarRating(now),bars=solunarBars(s,sun);
+ const nowI=Math.min(47,Math.max(0,Math.floor((now.getTime()-s.start)/((s.end-s.start)/48))));
+ const list=(arr,half)=>arr.length?arr.map(c=>`<b>${solunarSpan(c,half)}</b>`).join(""):`<b class="solNone">${t("solNone")}</b>`;
+ const week=[];
+ for(let k=0;k<7;k++){
+  const d=new Date(s.start);d.setDate(d.getDate()+k);d.setHours(12,0,0,0);
+  const r=solunarRating(d);
+  week.push(`<div class="solDay${k===0?" today":""}"><small>${esc(d.toLocaleDateString(loc,{weekday:"short"}).replace(".",""))}</small><b>${d.getDate()}</b><span aria-hidden="true">${moonPhase(d).icon}</span><em aria-label="${t(SOL_WORD[r])}">${"\u2605".repeat(r)}</em></div>`);
+ }
+ return `<div class="reportBlock solunar" id="solunarBlock">
+  <h4>${t("solTitle")}</h4>
+  <div class="solHead">
+   <div><b class="solRate">${t(SOL_WORD[rating])}</b>${solunarStars(rating)}</div>
+   <div class="solWhen">${mp.icon} ${t(mp.key)}<br>${esc(now.toLocaleDateString(loc,{weekday:"long",month:"long",day:"numeric"}))}</div>
+  </div>
+  <div class="solBars" aria-hidden="true">${bars.map((v,i)=>`<i class="${i===nowI?"now":v>60?"hi":v>38?"mid":""}" style="height:${Math.max(6,v)}%"></i>`).join("")}</div>
+  <div class="solAxis" aria-hidden="true"><span>${t("solAxis0")}</span><span>${t("solAxis6")}</span><span>${t("solAxis12")}</span><span>${t("solAxis18")}</span><span>${t("solAxis0")}</span></div>
+  <div class="solPeriods">
+   <div class="solBox"><small>${t("solMajor")}</small>${list(s.majors,SOL_MAJOR_HALF)}</div>
+   <div class="solBox"><small>${t("solMinor")}</small>${list(s.minors,SOL_MINOR_HALF)}</div>
+  </div>
+  <div class="solWeekTitle">${t("solNext7")}</div>
+  <div class="solWeek">${week.join("")}</div>
+  <p class="microcopy solNote">${t("solNote")}</p>
+ </div>`;
+}
+
 /* Sunrise and sunset, NOAA solar position, computed locally so the card
    still fills in with no signal. Returns local Date objects, or null above
    the arctic circle where the sun may not rise or set at all. */
@@ -5323,7 +5494,7 @@ function lakeReportsCard(l){
  <div class="infoCard reportCard">
   <h3>\u{1F4CB} ${t("reportsTitle")}</h3>
   <p class="microcopy">${t("reportsSub")}</p>
-  ${outlook}${windowBlock}${conditions}${find}
+  ${outlook}${windowBlock}${conditions}${solunarBlock(l)}${find}
   <div class="reportCta">
    <button type="button" id="reportShare" class="reportShare">${t("shareLake")}</button>
    <button type="button" id="reportTrip" class="reportTrip">${t("logCatchHere")}</button>
@@ -5491,6 +5662,10 @@ document.addEventListener("click",e=>{
  if(mb)setExploreMode(mb.dataset.mode);
  const fp=e.target.closest("[data-favpark]");
  if(fp){toggleFavPark(fp.dataset.favpark);return}
+ const pb=e.target.closest(".parkBaseSwitch button");
+ if(pb){setParkBasemap(pb.dataset.pbase);return}
+ const px=e.target.closest(".parkMapExpand");
+ if(px){setParkFull(!px.closest(".parkMapBlock").classList.contains("isFull"));return}
  const op=e.target.closest("[data-openpark]");
  if(op)openParkFromLake(op.dataset.openpark);
  /* The lake sheet's Map/Topo/Depth tabs. Delegated because detail() rebuilds
