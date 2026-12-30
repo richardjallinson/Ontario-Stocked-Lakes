@@ -1682,3 +1682,34 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .parkActions{margin:0 0 14px}
 .parkActions .directions{display:block;text-align:center;text-decoration:none;color:#fff;padding:13px;border-radius:11px;font-weight:800;font-size:14px}
 .accessrow button.parkOpen{border:0;background:var(--green);color:#fff;padding:8px 9px;border-radius:9px;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+
+/* Hourly and daily weather (v8i) */
+.wxNow{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.wxNow .wxIcon{font-size:40px;line-height:1}
+.wxNow>b{font-size:34px;line-height:1;color:var(--ink)}
+.wxNow div{font-size:14px;line-height:1.35;color:var(--ink);min-width:0}
+.wxNow small{display:block;color:var(--muted);font-size:12px}
+.weatherCard .reportCond div{background:#EDF3F8}
+.infoCard .wxFrom{font-size:12px;line-height:1.4;margin:9px 0 0}
+.wxFrom b{color:var(--ink)}
+.wxSaved{background:#fff4df;border:1px solid #dfbd72;border-radius:10px;padding:10px;font-size:13px;line-height:1.4;color:var(--ink)}
+.wxHead{font-size:13px;font-weight:800;color:var(--green);margin:14px 0 6px}
+.wxHours{display:flex;gap:5px;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-right:-15px;padding:0 15px 4px 0}
+.wxHours>div{flex:0 0 58px;text-align:center;background:#EDF3F8;border-radius:10px;padding:8px 0;font-size:12px;line-height:1.5;color:var(--ink)}
+.wxHours small{color:var(--muted);font-size:11px;font-weight:700}
+.wxHours span,.wxHours b{display:block}
+.wxHours .wxIcon{font-size:20px;line-height:1.4}
+.wxHours b{font-size:15px}
+.wxPop{color:#1F6391;font-weight:700}
+.wxArrow{display:inline-block;font-style:normal;font-weight:800;color:var(--muted)}
+.infoCard .wxKey{font-size:11.5px;margin:7px 0 0}
+.wxDay{display:grid;grid-template-columns:58px 30px 1fr 60px 54px;align-items:center;font-size:13px;color:var(--ink);border-top:1px solid var(--line);padding:8px 0}
+.wxDay:first-child{border-top:0}
+.wxDay .wxIcon{font-size:18px}
+.wxLow{color:var(--muted);margin-left:4px}
+.wxDay>span{white-space:nowrap}
+.wxDayWind{text-align:right}
+@media(max-width:350px){.wxDay{font-size:12px;grid-template-columns:48px 25px 1fr 50px 46px}}
+.weatherCard .microcopy a{color:#1D5E55}
+#weatherAlertBox{margin-top:12px}
+.weatherCard .microcopy{margin-top:10px}
