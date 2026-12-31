@@ -140,7 +140,7 @@ awkwardly under the licence below.
 
 ## Licence
 
-Copyright © 2026 Richard J Allinson. All rights reserved. This source is
+Copyright © 2026 Richard J Allinson and Trevor Allinson. All rights reserved. This source is
 published to be read, not reused: see [LICENSE](LICENSE) for the terms. The
 bundled government, OpenStreetMap and GeoNames data stays under its own
 licences, above, and nothing here restricts your rights in that material.
