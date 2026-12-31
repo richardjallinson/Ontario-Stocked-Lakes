@@ -915,7 +915,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8l";
+const APP_VERSION="v8m";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -6630,16 +6630,34 @@ function persistDurable(){
    in-memory structures the top of this file already built from localStorage.
    Returns true when anything changed so the caller can re-render. */
 async function restoreDurable(){
- let file=null;
+ let file=null,fileSeen=false;
  try{
   const r=await fetch("__storage/osl-user.json",{cache:"no-store"});
-  if(r.ok)file=await r.json();
+  if(r.ok){
+   /* a file that exists but will not parse must not be overwritten by the
+      write at the end of this function */
+   fileSeen=true;
+   file=await r.json();
+  }
  }catch(e){ /* the plain web: nothing at that path, and nothing to do */ }
+ /* The app keeps the file from before the last save as osl-user.bak.json.
+    It is used when the main file is missing, will not parse, or holds
+    nothing at all while the copy does. */
+ let recovered=false;
+ const holds=f=>!!(f&&f.data&&typeof f.data==="object"&&Object.keys(f.data).some(k=>typeof f.data[k]==="string"));
+ if(nativeBridge("persistStore")&&!holds(file)){
+  try{
+   const r=await fetch("__storage/osl-user.bak.json",{cache:"no-store"});
+   if(r.ok){const b=await r.json();if(holds(b)){file=b;recovered=true}}
+  }catch(e){}
+ }
  const localAt=Number(localStorage.getItem(SAVED_AT_KEY)||0);
  let changed=false;
  /* The Documents copy wins when it is newer -- and, key by key, when the web
     copy of that key can no longer be read at all. */
- const fileNewer=!!(file&&file.data&&Number(file.savedAt||0)>localAt);
+ /* A recovered copy is older than the stamp of the save that went wrong, so
+    it also wins when the phone holds nothing of its own. */
+ const fileNewer=!!(file&&file.data&&(Number(file.savedAt||0)>localAt||(recovered&&DURABLE_JSON_KEYS.every(k=>storedRaw(k)==null))));
  if(file&&file.data){
   for(const k of DURABLE_KEYS){
    if(!fileNewer&&!(DURABLE_JSON_KEYS.indexOf(k)>=0&&!storedReadable(k)))continue;
@@ -6663,9 +6681,10 @@ async function restoreDurable(){
  }
  // First run after this update, or a fresh install restored from an iCloud
  // device backup: make sure the Documents file exists from here on. On the
- // web this is only the stamp write.
+ // web this is only the stamp write. Skipped when a file was there but
+ // unreadable, so a damaged copy is never replaced with an empty one.
  durableReady=true;
- persistDurable();
+ if(!(fileSeen&&!file))persistDurable();
  // The web fallback can at least ask Safari not to evict. Best effort;
  // browsers that do not support it ignore it.
  if(!nativeBridge("persistStore")&&navigator.storage&&navigator.storage.persist)
