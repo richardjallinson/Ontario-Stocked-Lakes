@@ -308,6 +308,7 @@ const I18N={
   fishOnlineSub:"Government lake information",fishOnlineSub2:"Government lake information and maps",
   lakesNearYou:"Lakes near you",sortedByDrive:"Sorted by how far you'd have to drive.",within:"Within",
   myLakesSub:"Lakes and parks you've saved. Tap \u2606 on any lake or park to keep it here.",filterSavedPh:"Filter your saved lakes",
+  planTitle:"Plan a trip",planChange:"Change trip",planSub:"Pick your dates and how far you’ll go.",planFrom:"Leaving from",planFromPh:"Type a town",planFromMe:"My location, or type a town",planGotMe:"Using your location.",planNoLoc:"Could not get your location. Type a town instead.",planStart:"First day",planEnd:"Last day",planFar:"How far",planFish:"Fish",planLaunchTick:"Boat launch close by",planCampTick:"Camping close by",planGo:"Find lakes",planWait:"Still loading the lakes. Try again in a moment.",planPast:"Those dates have passed. Pick new ones.",planOrder:"The last day is before the first day.",planLong:"A trip can be up to {n} days.",planNoTown:"No town called “{q}” was found. Check the spelling.",planRange:"{a} to {b}",planRangeMonth:"{m} {a} to {b}",planNear:", near {town}",planNearMe:", near you",planBest:"Best fishing days on your trip",planMoon:"Stars follow the moon. They are a tradition, not a promise of fish.",planLakes:"Lakes for this trip",planLakeOne:"lake",planLakeMany:"lakes",planOfTown:"{d} of {town}",planOfMe:"{d} of you",planStocked:"{n} stocked in {y}",planLaunch:"Boat launch",planLaunchKm:"Boat launch {d} away",planNoLaunch:"No boat launch listed within {n} km",planNoCamp:"No camping listed within {n} km",planSee:"See lake",planAddLake:"Add to trip",planIn:"In my trip",planFull:"A trip can hold up to {n} lakes.",planNone:"No stocked lakes fit. Try a longer distance, another fish, or untick a box.",planMore:"Show {n} more lakes",planLines:"Distances are straight lines. The road is longer. “Close by” means a launch within {a} km or camping within {b} km. That launch may be on a different water, so check before you go.",planAway:"Also in your trip (tap to take out)",planSaveOne:"Save trip (1 lake)",planSaveN:"Save trip ({n} lakes)",planSaved:"Trip saved.",planNext:"My next trip",planNextMany:"My next trips",planInDays:"In {n} days",planTomorrow:"Tomorrow",planNow:"On now",planOpenPlan:"Open this plan",planWx:"Weather",planWxLater:"Shows up about {n} days before you go",planWxLoading:"Getting the forecast…",planWxNotYet:"The forecast does not reach your dates yet",planWxNone:"No forecast right now. It needs a signal.",planWxSaved:"Saved {when}.",planWxRest:"Later days show up as the date gets closer.",planWxSource:"Data Source: Environment and Climate Change Canada.",planFromLake:"{d} from the lake",planBooking:"Booking",planRules:"Fishing rules, Zone {z}",planSeason:"Check that the season is open on your dates",planOpen:"Open",planStartTrip:"Start Fishing Trip",planOpenTrip:"Open my fishing trip",planBring:"What to bring",planBringSub:"Your checklist",planOf:"{a} of {b}",planSoon:"On {d}, a green “Start Fishing Trip” button shows here.",planSend:"Send to a friend",planOffline:"Saved on your phone, so you can open it at the lake with no signal.",planDelete:"Delete plan",planDelAsk:"Delete this plan?",planDeleted:"Plan deleted.",planAnother:"Plan another trip",planPastTitle:"Past plans",planAgain:"Use again",planTextTitle:"Fishing trip:",
   tripsCatches:"Trips & catches",logbookSub:"Your logbook, stored on this device.",
   findFishHead:"\uD83D\uDD0E Find Fish",findFishSub:"Find which lakes hold a species, near you.",
   modeAny:"Anywhere the fish are",modeStocked:"Stocked lakes only",
@@ -741,6 +742,7 @@ const I18N={
   fishOnlineSub:"Renseignements gouvernementaux sur les lacs",fishOnlineSub2:"Renseignements et cartes du gouvernement",
   lakesNearYou:"Lacs pr\u00e8s de vous",sortedByDrive:"Tri\u00e9s selon la distance \u00e0 parcourir.",within:"Dans un rayon de",
   myLakesSub:"Vos lacs et parcs enregistr\u00e9s. Touchez \u2606 sur un lac ou un parc pour l'ajouter ici.",filterSavedPh:"Filtrer vos lacs enregistr\u00e9s",
+  planTitle:"Planifier une sortie",planChange:"Modifier la sortie",planSub:"Choisissez vos dates et la distance.",planFrom:"Point de départ",planFromPh:"Entrez une ville",planFromMe:"Ma position, ou une ville",planGotMe:"Votre position est utilisée.",planNoLoc:"Position introuvable. Entrez plutôt une ville.",planStart:"Premier jour",planEnd:"Dernier jour",planFar:"Distance",planFish:"Poisson",planLaunchTick:"Rampe de mise à l’eau à proximité",planCampTick:"Camping à proximité",planGo:"Trouver des lacs",planWait:"Chargement des lacs en cours. Réessayez dans un instant.",planPast:"Ces dates sont passées. Choisissez-en d’autres.",planOrder:"Le dernier jour est avant le premier.",planLong:"Une sortie peut durer jusqu’à {n} jours.",planNoTown:"Aucune ville nommée « {q} ». Vérifiez l’orthographe.",planRange:"{a} au {b}",planRangeMonth:"{a} au {b} {m}",planNear:", près de {town}",planNearMe:", près de vous",planBest:"Meilleurs jours de pêche de votre sortie",planMoon:"Les étoiles suivent la lune. C’est une tradition, pas une promesse de poisson.",planLakes:"Lacs pour cette sortie",planLakeOne:"lac",planLakeMany:"lacs",planOfTown:"{d} de {town}",planOfMe:"{d} de vous",planStocked:"{n} ensemencés en {y}",planLaunch:"Rampe de mise à l’eau",planLaunchKm:"Rampe de mise à l’eau à {d}",planNoLaunch:"Aucune rampe répertoriée à moins de {n} km",planNoCamp:"Aucun camping répertorié à moins de {n} km",planSee:"Voir le lac",planAddLake:"Ajouter",planIn:"Dans ma sortie",planFull:"Une sortie peut compter jusqu’à {n} lacs.",planNone:"Aucun lac ensemencé ne correspond. Essayez une plus grande distance, un autre poisson, ou décochez une case.",planMore:"Afficher {n} autres lacs",planLines:"Les distances sont à vol d’oiseau. La route est plus longue. « À proximité » : une rampe à moins de {a} km ou un camping à moins de {b} km. Cette rampe peut être sur un autre plan d’eau : vérifiez avant de partir.",planAway:"Aussi dans votre sortie (touchez pour retirer)",planSaveOne:"Enregistrer la sortie (1 lac)",planSaveN:"Enregistrer la sortie ({n} lacs)",planSaved:"Sortie enregistrée.",planNext:"Ma prochaine sortie",planNextMany:"Mes prochaines sorties",planInDays:"Dans {n} jours",planTomorrow:"Demain",planNow:"En cours",planOpenPlan:"Ouvrir ce plan",planWx:"Météo",planWxLater:"S’affiche environ {n} jours avant le départ",planWxLoading:"Chargement des prévisions…",planWxNotYet:"Les prévisions ne couvrent pas encore vos dates",planWxNone:"Pas de prévisions pour l’instant. Il faut du réseau.",planWxSaved:"Enregistré : {when}.",planWxRest:"Les jours suivants s’afficheront à l’approche de la date.",planWxSource:"Source des données : Environnement et Changement climatique Canada.",planFromLake:"À {d} du lac",planBooking:"Réserver",planRules:"Règlements de pêche, zone {z}",planSeason:"Vérifiez que la saison est ouverte à vos dates",planOpen:"Ouvrir",planStartTrip:"Démarrer une sortie",planOpenTrip:"Ouvrir ma sortie de pêche",planBring:"Quoi apporter",planBringSub:"Votre liste",planOf:"{a} sur {b}",planSoon:"Le {d}, un bouton vert « Démarrer une sortie » s’affichera ici.",planSend:"Envoyer à un ami",planOffline:"Enregistré sur votre téléphone : vous pouvez l’ouvrir au lac sans réseau.",planDelete:"Supprimer le plan",planDelAsk:"Supprimer ce plan?",planDeleted:"Plan supprimé.",planAnother:"Planifier une autre sortie",planPastTitle:"Plans passés",planAgain:"Réutiliser",planTextTitle:"Sortie de pêche :",
   tripsCatches:"Sorties et prises",logbookSub:"Votre carnet, conserv\u00e9 sur cet appareil.",
   findFishHead:"\uD83D\uDD0E Trouver du poisson",findFishSub:"Trouvez les lacs o\u00f9 vit une esp\u00e8ce, pr\u00e8s de vous.",
   modeAny:"Partout o\u00f9 vit le poisson",modeStocked:"Lacs ensemenc\u00e9s seulement",
@@ -913,7 +915,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8k";
+const APP_VERSION="v8l";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -960,6 +962,7 @@ function storeSave(k,text){
  try{localStorage.setItem(k,text);delete unsavedStore[k];return true}
  catch(e){unsavedStore[k]=text;if(!nativeBridge("persistStore"))toast(t("storageFull"));return false}
 }
+let plans=[];
 let trips=storedJSON("osl-trips",[]),recentLakes=storedJSON("osl-recent",[]);
 let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(storedJSON("osl-favorites",[]));
 const $=id=>document.getElementById(id);
@@ -3304,6 +3307,7 @@ async function loadTripData(){
  }catch(e){ /* not built; the Camping view says so and lake sheets carry no parks card */ }
  if(currentView==="explore"&&exploreMode==="camping")renderCamping();
  if(currentView==="favorites")renderFavParks();
+ if(currentView==="trips")renderTrips();
 }
 
 /* ---------------------------------------------------------------------------
@@ -4780,7 +4784,7 @@ function defaultChecklist(){return CHECKLIST_KEYS.map((k,i)=>({id:i+1,key:k,done
 function checklistLabel(item){return item.key?t("chk_"+item.key):(item.label||"")}
 
 function tripLake(tr){return lakes.find(l=>l.key===tr.lakeKey)}
-function startTrip(l){
+function startTrip(l,list){
  /* Tapping "Start a fishing trip" twice on the same lake used to make two
     trips, and nothing on the lake sheet showed one was already running — so
     a stray tap left an empty duplicate in the logbook forever. If a trip for
@@ -4788,7 +4792,7 @@ function startTrip(l){
  const open=trips.find(x=>!x.ended&&x.lakeKey===l.key);
  if(open){$("sheet").classList.add("hidden");openTrip(open.id);toast(t("tripAlreadyOpen"));return}
  const trip={id:Date.now(),lakeKey:l.key,lakeName:l.name,lat:l.lat,lon:l.lon,fmz:l.fmz||null,
-  started:new Date().toISOString(),ended:null,catches:[],notes:"",checklist:defaultChecklist()};
+  started:new Date().toISOString(),ended:null,catches:[],notes:"",checklist:list?list.map(i=>Object.assign({},i)):defaultChecklist()};
  trips.unshift(trip);saveTrips();$("sheet").classList.add("hidden");openTrip(trip.id);
 }
 
@@ -5191,7 +5195,333 @@ function maybeAskForReview(){
  setTimeout(()=>{ try{ bridge.postMessage({}); }catch(e){} },1200);
 }
 
+/* ---- Plan a trip (v8l) -------------------------------------------------
+   Dates, a starting point and a distance in; stocked lakes out, each with the
+   nearest launch and somewhere to camp. A saved plan sits on the Trips tab
+   and becomes an ordinary fishing trip on the day.
+   Everything is worked out on the phone from the bundled files; only the
+   forecast needs a signal. Distances are straight lines, like the rest of the
+   app. "My location" is remembered as just that: the coordinates themselves
+   are never written into a plan, so they are not in a backup either. */
+const PLAN_KM=[25,50,100,200],PLAN_LAUNCH_KM=2,PLAN_CAMP_KM=20,PLAN_MAX_DAYS=14,PLAN_MAX_LAKES=5,PLAN_PAGE=10,PLAN_WX_DAYS=6;
+const PLAN_CHEVRON=CAMP_CHEVRON;
+let planForm=null,planStep="form",planFound=null,planShown=PLAN_PAGE,planFormOpen=false,planChkOpen=null,planCardOpen=null;
+function planISO(d){const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+/* Noon, so a clock change never moves a day. */
+function planDate(s){const a=String(s).split("-").map(Number);return new Date(a[0],a[1]-1,a[2],12)}
+function planAdd(s,n){const d=planDate(s);d.setDate(d.getDate()+n);return planISO(d)}
+function planGap(a,b){return Math.round((planDate(b)-planDate(a))/86400000)}
+function planValid(p){
+ const day=s=>typeof s==="string"&&/^\d{4}-\d\d-\d\d$/.test(s)&&planISO(planDate(s))===s;
+ return !!(p&&typeof p==="object"&&p.id!=null&&day(p.start)&&day(p.end)&&p.start<=p.end&&planGap(p.start,p.end)<PLAN_MAX_DAYS&&Array.isArray(p.lakes)&&p.lakes.length&&p.lakes.every(x=>x&&typeof x==="object"&&x.key!=null));
+}
+function readPlans(){
+ return storedJSON("osl-plans",[]).filter(planValid).map(p=>Object.assign(p,{from:typeof p.from==="string"?p.from:"",checklist:Array.isArray(p.checklist)?p.checklist.filter(i=>i&&typeof i==="object"):defaultChecklist()}));
+}
+function savePlans(){storeSave("osl-plans",JSON.stringify(plans));persistDurable()}
+function planLocale(){return appLang==="fr"?"fr-CA":"en-CA"}
+function planRange(a,b,year){
+ const x=planDate(a),y=planDate(b),yr=year?{year:"numeric"}:{},f=(d,o)=>d.toLocaleDateString(planLocale(),o);
+ if(a===b)return f(x,Object.assign({weekday:"short",month:"short",day:"numeric"},yr));
+ if(x.getMonth()===y.getMonth()&&x.getFullYear()===y.getFullYear()){
+  const m=f(x,{month:"short"}),tail=year?(appLang==="fr"?" ":", ")+y.getFullYear():"";
+  return t("planRangeMonth").replace("{m}",m).replace("{a}",x.getDate()).replace("{b}",y.getDate())+tail;
+ }
+ const first=f(x,Object.assign({month:"short",day:"numeric"},x.getFullYear()!==y.getFullYear()?yr:{}));
+ return t("planRange").replace("{a}",first).replace("{b}",f(y,Object.assign({month:"short",day:"numeric"},yr)));
+}
+function planStars(a,b){
+ let out="";
+ for(let s=a;s<=b;s=planAdd(s,1)){
+  const d=planDate(s),n=solunarRating(d);
+  out+=`<div class="planDay${n===4?" top":""}"><small>${esc(d.toLocaleDateString(planLocale(),{weekday:"short"}))}</small><b>${d.getDate()}</b>${solunarStars(n)}</div>`;
+ }
+ return `<div class="planDays">${out}</div>`;
+}
+/* Friday to Sunday, the next one that has not started. */
+function planNewForm(){
+ const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((5-d.getDay()+7)%7||7));
+ const start=planISO(d);
+ return {id:null,from:"",start,end:planAdd(start,2),km:50,sp:"",launch:false,camp:false,picks:[]};
+}
+function planCentre(f){
+ if(!f.from)return userLoc;
+ const p=placeByName(f.from);return p?[p.lat,p.lon]:null;
+}
+function planNearest(list,lat,lon,km,keep){
+ const dLat=km/111+0.02,dLon=km/(111*Math.cos(rad(lat)))+0.02;let best=null;
+ for(const x of list){
+  if(Math.abs(x.lat-lat)>dLat||Math.abs(x.lon-lon)>dLon||(keep&&!keep(x)))continue;
+  const d=distance(lat,lon,x.lat,x.lon);
+  if(d<=km&&(!best||d<best.km))best={x,km:d};
+ }
+ return best;
+}
+function planLaunch(l){return planNearest(accessPoints,l.lat,l.lon,PLAN_LAUNCH_KM,a=>a.t==="Boat Launch")}
+function planPark(l){return planNearest(parks,l.lat,l.lon,PLAN_CAMP_KM)}
+function planCampground(l){return planNearest(nearbyStays,l.lat,l.lon,PLAN_CAMP_KM,s=>s.kind==="Campground"||s.kind==="RV / trailer park")}
+function planLaunchName(a){return a.n&&a.n!=="Fishing access"&&a.n!==t("accPoint")?a.n:t("planLaunch")}
+function planFind(f,c){
+ const rc=recentlyStocked(),out=[];
+ for(const l of rc.list){
+  const km=distance(c[0],c[1],l.lat,l.lon);
+  if(km>f.km)continue;
+  const spp=recentSpeciesOf(l,rc.cutoff);
+  if(f.sp&&!spp.includes(f.sp))continue;
+  const launch=planLaunch(l);if(f.launch&&!launch)continue;
+  const park=planPark(l),camp=park?null:planCampground(l);if(f.camp&&!park&&!camp)continue;
+  const mine=l.records.filter(r=>!f.sp||r.Species===f.sp),year=Math.max(...mine.map(r=>Number(r.Stocking_Year)||0));
+  const fish=mine.filter(r=>Number(r.Stocking_Year)===year).reduce((n,r)=>n+(Number(r.Number_of_Fish_Stocked)||0),0);
+  out.push({l,km,dir:bearingLabel(c[0],c[1],l.lat,l.lon),spp:f.sp?[f.sp]:spp,year,fish,launch,park,camp});
+ }
+ return out.sort((a,b)=>a.km-b.km);
+}
+function planMapsUrl(x){return `https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}`}
+
+plans=readPlans();
+
+/* ---- the form ---- */
+function planFormMarkup(){
+ const f=planForm,today=planISO(new Date()),sp=lakes.length?campSpeciesChoices():[];
+ return `<section class="hero planHero" id="planHero"><h2>${t(f.id?"planChange":"planTitle")}</h2><p>${t("planSub")}</p>
+  <label class="planField" for="planFrom"><span>${t("planFrom")}</span></label>
+  <div class="planFromRow"><input type="search" id="planFrom" list="planTowns" enterkeyhint="done" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${t(userLoc?"planFromMe":"planFromPh")}" value="${esc(f.from)}"><button type="button" id="planMe">${t("myLocation")}</button></div>
+  <datalist id="planTowns"></datalist>
+  <div class="planTwo">
+   <label class="planField"><span>${t("planStart")}</span><input type="date" id="planStart" min="${f.start<today?f.start:today}" value="${f.start}"></label>
+   <label class="planField"><span>${t("planEnd")}</span><input type="date" id="planEnd" min="${f.start}" max="${planAdd(f.start,PLAN_MAX_DAYS-1)}" value="${f.end}"></label>
+   <label class="planField"><span>${t("planFar")}</span><select id="planKm">${PLAN_KM.map(k=>`<option value="${k}"${k===f.km?" selected":""}>${k} km</option>`).join("")}</select></label>
+   <label class="planField"><span>${t("planFish")}</span><select id="planSp"><option value="">${t("allSpecies")}</option>${sp.map(s=>`<option value="${esc(s)}"${s===f.sp?" selected":""}>${esc(speciesLabel(s))}</option>`).join("")}</select></label>
+  </div>
+  <label class="planTick"><input type="checkbox" id="planLaunchBox"${f.launch?" checked":""}><span>${t("planLaunchTick")}</span></label>
+  <label class="planTick"><input type="checkbox" id="planCampBox"${f.camp?" checked":""}><span>${t("planCampTick")}</span></label>
+  <button type="button" class="planGo" id="planGo">${t("planGo")}</button>
+  ${f.id||plans.length?`<button type="button" class="planCancel" id="planCancel">${t("cancel")}</button>`:""}
+ </section>`;
+}
+function wirePlanForm(){
+ const f=planForm,from=$("planFrom");
+ from.oninput=()=>{
+  f.from=from.value.trim();
+  const q=normName(from.value);
+  $("planTowns").innerHTML=q.length<2?"":gazetteer.filter(p=>normName(p.name).startsWith(q)).sort((a,b)=>(b.pop||0)-(a.pop||0)).slice(0,6).map(p=>`<option value="${esc(p.name)}"></option>`).join("");
+ };
+ from.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();from.blur()}};
+ $("planMe").onclick=()=>planLocate(()=>{f.from="";renderTrips();toast(t("planGotMe"))});
+ /* An emptied date box goes back to the date it held. */
+ $("planStart").onchange=e=>{
+  const v=e.target.value;if(!v){e.target.value=f.start;return}
+  const len=planGap(f.start,f.end);f.start=v;f.end=planAdd(v,len);
+  $("planEnd").min=v;$("planEnd").max=planAdd(v,PLAN_MAX_DAYS-1);$("planEnd").value=f.end;
+ };
+ $("planEnd").onchange=e=>{if(!e.target.value){e.target.value=f.end;return}f.end=e.target.value};
+ $("planKm").onchange=e=>{f.km=Number(e.target.value)};
+ $("planSp").onchange=e=>{f.sp=e.target.value};
+ $("planLaunchBox").onchange=e=>{f.launch=e.target.checked};
+ $("planCampBox").onchange=e=>{f.camp=e.target.checked};
+ $("planGo").onclick=planSearch;
+ const c=$("planCancel");if(c)c.onclick=()=>{planForm=null;planFormOpen=false;renderTrips();window.scrollTo({top:0})};
+}
+/* The app's own way of finding the person; only the answer to "no position"
+   differs, because the planner can take a town instead. */
+function planLocate(done){
+ if(!nativeBridge("requestLocation")&&!navigator.geolocation)return toast(t("planNoLoc"));
+ locate(done,()=>{renderTrips();toast(t("planNoLoc"))});
+}
+function planSearch(){
+ const f=planForm;
+ if(!lakes.length||!accessLoaded||!parksLoaded||!nearbyLoaded)return toast(t("planWait"));
+ if(f.end<planISO(new Date()))return toast(t("planPast"));
+ if(f.end<f.start)return toast(t("planOrder"));
+ if(planGap(f.start,f.end)>=PLAN_MAX_DAYS)return toast(t("planLong").replace("{n}",PLAN_MAX_DAYS));
+ if(!f.from&&!userLoc)return planLocate(()=>planSearch());
+ const c=planCentre(f);
+ if(!c)return toast(t("planNoTown").replace("{q}",f.from));
+ if(f.from)f.from=placeByName(f.from).name;
+ planFound=planFind(f,c);planShown=PLAN_PAGE;planStep="lakes";
+ renderTrips();window.scrollTo({top:0});
+}
+
+/* ---- the lakes that fit ---- */
+function planLakeRow(x){
+ const on=planForm.picks.some(p=>p.key===x.l.key),from=planForm.from;
+ const spp=x.spp.slice(0,3).map(s=>esc(speciesLabel(s))).join(" • ")+(x.spp.length>3?` <span class="more">+${x.spp.length-3}</span>`:"");
+ const camp=x.park?[parkFullName(x.park.x),x.park.km]:x.camp?[x.camp.x.name,x.camp.km]:null;
+ return `<article class="record planLake"><div class="topline"><div><h4>${esc(x.l.name)}</h4><div class="species">${spp}</div></div><span class="pill">${x.year}</span></div>
+  <div class="planFacts"><span>📍 ${esc((from?t("planOfTown").replace("{town}",from):t("planOfMe")).replace("{d}",kmLabel(x.km)+" "+x.dir))}</span>
+  ${x.fish?`<span>🐟 ${t("planStocked").replace("{n}",num(x.fish)).replace("{y}",x.year)}</span>`:""}
+  <span>🚤 ${x.launch?t("planLaunchKm").replace("{d}",kmLabel(x.launch.km)):t("planNoLaunch").replace("{n}",PLAN_LAUNCH_KM)}</span>
+  <span>🏕️ ${camp?esc(camp[0])+", "+kmLabel(camp[1]):t("planNoCamp").replace("{n}",PLAN_CAMP_KM)}</span></div>
+  <div class="planBtns"><button type="button" class="planLight" data-plansee="${esc(x.l.key)}">${t("planSee")}</button><button type="button" class="${on?"planOn":"planGreen"}" aria-pressed="${on}" data-planpick="${esc(x.l.key)}">${on?"✓ "+t("planIn"):t("planAddLake")}</button></div></article>`;
+}
+function planResultsMarkup(){
+ const f=planForm,list=planFound,n=f.picks.length;
+ /* picked in an earlier search and not in this one: still on the trip, so still shown */
+ const away=f.picks.filter(p=>!list.some(x=>x.l.key===p.key));
+ const where=(f.from?t("planNear").replace("{town}",f.from):t("planNearMe"));
+ return `<button type="button" class="campBack" id="planBack">‹ ${t("planChange")}</button>
+ <h2 class="planH">${esc(planRange(f.start,f.end)+where)}</h2>
+ <p class="planNote">${t("planBest")}</p>${planStars(f.start,f.end)}<p class="planNote">${t("planMoon")}</p>
+ <div class="sectiontitle"><h3>${t("planLakes")}</h3><span>${num(list.length)} ${t(list.length===1?"planLakeOne":"planLakeMany")}</span></div>
+ <div class="results">${list.slice(0,planShown).map(planLakeRow).join("")||`<div class="record empty">${t("planNone")}</div>`}</div>
+ ${list.length>planShown?`<button type="button" class="planLight wide" id="planMore">${t("planMore").replace("{n}",Math.min(PLAN_PAGE,list.length-planShown))}</button>`:""}
+ <p class="planNote">${t("planLines").replace("{a}",PLAN_LAUNCH_KM).replace("{b}",PLAN_CAMP_KM)}</p>
+ ${away.length?`<div class="planAway"><p class="planNote">${t("planAway")}</p>${away.map(p=>`<button type="button" class="planOn" data-plandrop="${esc(p.key)}">${esc(p.name)} ×</button>`).join("")}</div>`:""}
+ ${n?`<div class="planBar"><button type="button" class="planGo" id="planSave">${t(n===1?"planSaveOne":"planSaveN").replace("{n}",n)}</button></div>`:""}`;
+}
+function wirePlanResults(){
+ const f=planForm,el=$("planView");
+ $("planBack").onclick=()=>{planStep="form";planFormOpen=true;renderTrips();window.scrollTo({top:0})};
+ const m=$("planMore");if(m)m.onclick=()=>{planShown+=PLAN_PAGE;renderTrips()};
+ el.querySelectorAll("[data-plansee]").forEach(b=>b.onclick=()=>{const l=lakeByKey(b.dataset.plansee);if(l)detail(l)});
+ el.querySelectorAll("[data-planpick]").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.planpick,at=f.picks.findIndex(p=>String(p.key)===k);
+  if(at>=0)f.picks.splice(at,1);
+  else{
+   if(f.picks.length>=PLAN_MAX_LAKES)return toast(t("planFull").replace("{n}",PLAN_MAX_LAKES));
+   const l=lakeByKey(k);f.picks.push({key:l.key,name:l.name});
+  }
+  renderTrips();
+  const again=[...el.querySelectorAll("[data-planpick]")].find(x=>x.dataset.planpick===k);if(again)again.focus({preventScroll:true});
+ });
+ el.querySelectorAll("[data-plandrop]").forEach(b=>b.onclick=()=>{f.picks=f.picks.filter(p=>String(p.key)!==b.dataset.plandrop);renderTrips()});
+ const s=$("planSave");if(s)s.onclick=()=>{
+  const old=plans.find(p=>p.id===f.id);
+  const p={id:old?old.id:Date.now(),from:f.from,start:f.start,end:f.end,km:f.km,sp:f.sp,launch:f.launch,camp:f.camp,
+   lakes:f.picks.slice(),checklist:old?old.checklist:defaultChecklist()};
+  plans=plans.filter(x=>x!==old).concat(p);savePlans();
+  planForm=null;planStep="form";planFound=null;planFormOpen=false;planCardOpen=p.id;
+  renderTrips();window.scrollTo({top:0});toast(t("planSaved"));
+ };
+}
+
+/* ---- a saved plan ---- */
+function planRow(icon,title,sub,act){return `<div class="planRow"><div>${icon} <b>${title}</b>${sub?`<small>${sub}</small>`:""}</div>${act||""}</div>`}
+function planLink(url,label,about){return `<a target="_blank" rel="noopener" href="${esc(url)}" aria-label="${esc(label+": "+about)}">${esc(label)}</a>`}
+function planLakeBlock(p,x,today){
+ const l=lakeByKey(x.key);
+ if(!l)return `<div class="planLakeBlock"><h4>${esc(x.name||"")}</h4></div>`;
+ const a=accessLoaded?planLaunch(l):null,k=parksLoaded?planPark(l):null,c=nearbyLoaded?planCampground(l):null;
+ const open=trips.find(tr=>!tr.ended&&tr.lakeKey===l.key),dir=t("lakeCampDirections");
+ return `<div class="planLakeBlock"><button type="button" class="planLakeName" data-plansee="${esc(l.key)}"><b>${esc(l.name)}</b>${PLAN_CHEVRON}</button>
+  ${a?planRow("🚤",esc(planLaunchName(a.x)),[t("planLaunchKm").replace("{d}",kmLabel(a.km))].concat(accessFacts(a.x)).join(" • "),planLink(planMapsUrl(a.x),dir,planLaunchName(a.x))):""}
+  ${k?planRow("🏕️",esc(parkFullName(k.x)),t("planFromLake").replace("{d}",kmLabel(k.km)),planLink(k.x.url||ONTARIO_PARKS_HOME,t("planBooking"),parkFullName(k.x))):""}
+  ${c?planRow("⛺",esc(c.x.name),t("planFromLake").replace("{d}",kmLabel(c.km)),planLink(planMapsUrl(c.x),dir,c.x.name)):""}
+  ${l.fmz?planRow("📖",t("planRules").replace("{z}",esc(l.fmz)),t("planSeason"),planLink(REGS_BASE+l.fmz,t("planOpen"),t("planRules").replace("{z}",l.fmz))):""}
+  ${today>=p.start&&today<=p.end?`<button type="button" class="planGo" data-planstart="${p.id}" data-lake="${esc(l.key)}">${t(open?"planOpenTrip":"planStartTrip")}</button>`:""}</div>`;
+}
+function planChecklist(p){
+ const list=p.checklist,on=planChkOpen===p.id;
+ return `<div class="planRow"><div>🎒 <b>${t("planBring")}</b><small>${t("planBringSub")}</small></div><button type="button" data-planchk="${p.id}" aria-expanded="${on}">${t("planOf").replace("{a}",list.filter(i=>i.done).length).replace("{b}",list.length)}</button></div>
+ ${on?`<div class="checklist">${list.map(i=>`<label class="checkItem${i.done?" done":""}"><input type="checkbox" data-plantick="${p.id}" data-item="${i.id}"${i.done?" checked":""}><span>${esc(checklistLabel(i))}</span></label>`).join("")}</div>
+ <div class="formrow addItemRow"><input id="planItem" placeholder="${t("addItemPh")}" aria-label="${t("addItemPh")}"><button type="button" id="planItemAdd" class="secondaryAction">${t("addItem")}</button></div>`:""}`;
+}
+function planCard(p,today){
+ const wait=planGap(today,p.start),names=p.lakes.map(x=>esc(x.name||"")).join(" • ");
+ const when=wait>1?t("planInDays").replace("{n}",num(wait)):wait===1?t("planTomorrow"):t("planNow");
+ const head=`<div class="topline"><div><h4>${esc(planRange(p.start,p.end,true))}</h4><div class="species">${names}</div></div><span class="pill">${when}</span></div>`;
+ if(planCardOpen!==p.id)return `<article class="record planCard shut">${head}<button type="button" class="planLight wide" data-planopen="${p.id}">${t("planOpenPlan")}</button></article>`;
+ return `<article class="record planCard">${head}${planStars(p.start,p.end)}<p class="planNote">${t("planMoon")}</p>
+  <div class="planWx" data-planwx="${p.id}">${planRow("🌤️",t("planWx"),wait>PLAN_WX_DAYS?t("planWxLater").replace("{n}",PLAN_WX_DAYS):t("planWxLoading"))}</div>
+  ${p.lakes.map(x=>planLakeBlock(p,x,today)).join("")}
+  ${planChecklist(p)}
+  ${wait>0?`<p class="planSoon">${t("planSoon").replace("{d}",esc(planDate(p.start).toLocaleDateString(planLocale(),{month:"long",day:"numeric"})))}</p>`:""}
+  <div class="planBtns"><button type="button" class="planLight" data-planedit="${p.id}">${t("planChange")}</button><button type="button" class="planLight" data-plansend="${p.id}">${t("planSend")}</button></div>
+  <p class="planNote">${t("planOffline")}</p>
+  <button type="button" class="deleteTripCard" data-plandel="${p.id}">${t("planDelete")}</button></article>`;
+}
+function planPastCard(p){
+ return `<article class="record planCard shut"><div class="topline"><div><h4>${esc(planRange(p.start,p.end,true))}</h4><div class="species">${p.lakes.map(x=>esc(x.name||"")).join(" • ")}</div></div></div>
+ <div class="planBtns"><button type="button" class="planLight" data-planagain="${p.id}">${t("planAgain")}</button><button type="button" class="planLight" data-plandel="${p.id}">${t("delete")}</button></div></article>`;
+}
+/* The trip's own days out of the forecast for its first lake. The saved copy
+   shows first, so it is there without a signal too. */
+function planWeatherMarkup(p,w,saved){
+ const now=new Date();now.setHours(0,0,0,0);
+ const days=w.days.filter(d=>{const s=planISO(new Date(d.at));return s>=p.start&&s<=p.end&&d.at>=+now});
+ if(!days.length)return planRow("🌤️",t("planWx"),t("planWxNotYet"));
+ const all=planGap(planISO(now)>p.start?planISO(now):p.start,p.end)+1;
+ return `<div class="planRow"><div>🌤️ <b>${t("planWx")}</b><small>${t("wxFrom").replace("{town}",`<b>${esc(wxLang(w.town))}</b>`).replace("{km}",w.km)}${saved?" "+t("planWxSaved").replace("{when}",esc(wxWhen(w.got))):""}</small></div></div>
+ ${days.map(d=>`<div class="wxDay"><b>${esc(new Date(d.at).toLocaleDateString(planLocale(),{weekday:"short"}))}</b><span class="wxIcon" role="img" aria-label="${esc(wxLang(d.text))}">${WX_ICONS[d.icon]||""}</span><span>${d.hi!==null?`<b>${wxTemp(d.hi)}</b> `:""}${d.lo!==null?`<span class="wxLow">${wxTemp(d.lo)}</span>`:""}</span><span class="wxPop">${wxPop(d.pop)}</span><span class="wxDayWind">${d.wind?esc(d.wind.s+" km/h"):""}</span></div>`).join("")}
+ <p class="planNote">${days.length<all?t("planWxRest")+" ":""}${t("planWxSource")}</p>`;
+}
+function wirePlanWeather(p){
+ const today=planISO(new Date());
+ if(planGap(today,p.start)>PLAN_WX_DAYS)return;
+ const l=lakeByKey(p.lakes[0].key);if(!l)return;
+ const put=h=>{const el=document.querySelector(`[data-planwx="${p.id}"]`);if(el)el.innerHTML=h};
+ const kept=wxSaved(l),fresh=kept&&Date.now()-kept.got<WX_FRESH;
+ if(kept)put(planWeatherMarkup(p,kept,!fresh));
+ if(fresh)return;
+ if(p._wx&&Date.now()-p._wx<60000){if(!kept)put(planRow("🌤️",t("planWx"),t("planWxNone")));return}
+ Object.defineProperty(p,"_wx",{value:Date.now(),writable:true,configurable:true,enumerable:false});
+ weatherForLake(l).then(w=>put(planWeatherMarkup(p,w,false))).catch(()=>{if(!kept)put(planRow("🌤️",t("planWx"),t("planWxNone")))});
+}
+function planText(p){
+ const out=[t("planTextTitle")+" "+planRange(p.start,p.end,true)];
+ p.lakes.forEach(x=>{
+  const l=lakeByKey(x.key);out.push("",x.name||"");if(!l)return;
+  const a=planLaunch(l),k=planPark(l);
+  if(a)out.push(planLaunchName(a.x)+": "+planMapsUrl(a.x));
+  if(k)out.push(parkFullName(k.x)+", "+kmLabel(k.km));
+  out.push(lakeShareUrl(l));
+ });
+ return out.join("\n");
+}
+async function sharePlan(p){
+ const text=planText(p),native=nativeBridge("shareText");
+ if(native){try{native.postMessage({text});return}catch(e){}}
+ try{if(navigator.share){await navigator.share({text});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(text);toast(t("shareCopied"))}catch(e){toast(t("shareFail"))}
+}
+/* A plan put back in the form. again: a new plan with fresh dates. */
+function planEdit(p,again){
+ const f=planNewForm();
+ Object.assign(f,{from:p.from,km:PLAN_KM.includes(p.km)?p.km:50,sp:p.sp||"",launch:!!p.launch,camp:!!p.camp,picks:p.lakes.slice()});
+ if(!again)Object.assign(f,{id:p.id,start:p.start,end:p.end});
+ planForm=f;planFormOpen=true;planStep="form";renderTrips();window.scrollTo({top:0});
+}
+function wirePlanCards(root){
+ const on=(k,fn)=>root.querySelectorAll(`[data-plan${k}]`).forEach(b=>{const p=plans.find(x=>String(x.id)===b.dataset["plan"+k]);if(p)b.onclick=()=>fn(p,b)});
+ on("open",p=>{planCardOpen=p.id;renderTrips()});
+ on("edit",p=>planEdit(p));on("again",p=>planEdit(p,true));on("send",p=>sharePlan(p));
+ on("chk",p=>{planChkOpen=planChkOpen===p.id?null:p.id;renderTrips()});
+ on("del",p=>askFirst(t("planDelAsk"),[planRange(p.start,p.end,true)],t("delete"),()=>{plans=plans.filter(x=>x!==p);savePlans();renderTrips();toast(t("planDeleted"))}));
+ on("start",(p,b)=>{const l=lakeByKey(b.dataset.lake);if(!l)return;startTrip(l,p.checklist);renderTrips()});
+ root.querySelectorAll("[data-plansee]").forEach(b=>b.onclick=()=>{const l=lakeByKey(b.dataset.plansee);if(l)detail(l)});
+ root.querySelectorAll("[data-plantick]").forEach(b=>b.onchange=()=>{
+  const p=plans.find(x=>String(x.id)===b.dataset.plantick),i=p&&p.checklist.find(x=>String(x.id)===b.dataset.item);
+  if(!i)return;
+  i.done=b.checked;savePlans();b.closest(".checkItem").classList.toggle("done",i.done);
+  const n=root.querySelector(`[data-planchk="${p.id}"]`);if(n)n.textContent=t("planOf").replace("{a}",p.checklist.filter(x=>x.done).length).replace("{b}",p.checklist.length);
+ });
+ const add=$("planItemAdd"),inp=$("planItem");
+ if(add){
+  const go=()=>{const label=inp.value.trim(),p=plans.find(x=>x.id===planChkOpen);if(!label||!p)return;
+   p.checklist.push({id:p.checklist.reduce((m,i)=>Math.max(m,Number(i.id)||0),0)+1,label,done:false});savePlans();renderTrips()};
+  add.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}};
+ }
+}
+function renderPlans(){
+ const el=$("planView"),past=$("planPast"),today=planISO(new Date());
+ document.body.classList.toggle("planPicking",planStep==="lakes");
+ if(planStep==="lakes"){past.innerHTML="";el.innerHTML=planResultsMarkup();return wirePlanResults()}
+ /* A redraw caused by data landing must not take the keyboard away. */
+ if(el.contains(document.activeElement)&&document.activeElement.matches("#planFrom,#planItem,input[type=date]")&&document.activeElement.value)return;
+ const next=plans.filter(p=>p.end>=today).sort((a,b)=>a.start.localeCompare(b.start)||a.id-b.id),old=plans.filter(p=>p.end<today).sort((a,b)=>b.start.localeCompare(a.start));
+ if(next.length&&!next.some(p=>p.id===planCardOpen))planCardOpen=next[0].id;
+ const form=planFormOpen||!next.length;
+ if(form&&!planForm)planForm=planNewForm();
+ el.innerHTML=(form?planFormMarkup():"")+(next.length&&!(form&&planForm.id)?`<div class="sectiontitle"><h3>${t(next.length===1?"planNext":"planNextMany")}</h3></div><div class="results">${next.map(p=>planCard(p,today)).join("")}</div>${form?"":`<button type="button" class="planLight wide" id="planAnother">${t("planAnother")}</button>`}`:"");
+ past.innerHTML=old.length?`<div class="sectiontitle"><h3>${t("planPastTitle")}</h3><span>${old.length}</span></div><div class="results">${old.map(planPastCard).join("")}</div>`:"";
+ if(form)wirePlanForm();
+ wirePlanCards(el);wirePlanCards(past);
+ const an=$("planAnother");if(an)an.onclick=()=>{planForm=planNewForm();planFormOpen=true;renderTrips();window.scrollTo({top:0})};
+ const shown=next.find(p=>p.id===planCardOpen);if(shown&&!(form&&planForm.id))wirePlanWeather(shown);
+}
+
 function renderTrips(){
+ renderPlans();
  $("listTitle").textContent=t("myFishingTrips");$("count").textContent=`${trips.length} ${t("tripsCount")}`;markerLayer.clearLayers();
  $("results").innerHTML=trips.length?trips.map(tr=>{
   const done=(tr.checklist||[]).filter(i=>i.done).length,total=(tr.checklist||[]).length;
@@ -5227,7 +5557,7 @@ function renderTrips(){
  });
 }
 
-function locate(after){
+function locate(after,failed){
  const nativeLoc=nativeBridge("requestLocation");
  if(!nativeLoc&&!navigator.geolocation)return toast(t("noLocDevice"));
  $("count").textContent=t("findingLocation");
@@ -5252,6 +5582,8 @@ function locate(after){
   if(after)after();else apply();
  }
  function onLocateFailed(denied){
+  /* a caller with its own answer to "no position" gets to give it */
+  if(failed)return failed(denied);
   // Falling back rather than dead-ending. apply() ignores the distance filter
   // when there is no position, so this runs the search province-wide instead
   // of leaving the person looking at a stale screen and a toast.
@@ -5995,6 +6327,7 @@ function setView(v){
     body.campMode is what hides the lake half -- see styles.css. */
  const camp=v==="explore"&&exploreMode==="camping";
  document.body.classList.toggle("campMode",camp);
+ if(v!=="trips")document.body.classList.remove("planPicking");
  /* "filtering" compacts the lake panel while a lake search is active. It
     must not carry over and hide the Camping panel's heading; render() sets
     it again as soon as the lake half is redrawn. */
@@ -6214,6 +6547,8 @@ const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked",
     so a storage purge or a move to a new phone kept the trips and lost every
     mark on the water. */
  "osl-spots","osl-spots-shown","osl-saved-trails","osl-trails-shown",
+ /* v8l: planned trips. */
+ "osl-plans",
  /* v8c: parks starred in Camping. */
  "osl-fav-parks"];
 /* Keys whose value must parse as JSON. osl-review-asked is a plain flag. */
@@ -6323,6 +6658,7 @@ async function restoreDurable(){
    recentLakes=storedJSON("osl-recent",[]);
    reloadSpotsAndTrails();
    reloadFavParks();
+   plans=readPlans();
   }
  }
  // First run after this update, or a fresh install restored from an iCloud
@@ -6348,6 +6684,7 @@ function exportMyData(){
   spotsShown:storedJSON("osl-spots-shown",{}),
   trails:storedJSON("osl-saved-trails",[]),
   trailsShown:storedJSON("osl-trails-shown",[]),
+  plans:storedJSON("osl-plans",[]),
   favParks:storedJSON("osl-fav-parks",[])};
  const json=JSON.stringify(payload,null,2);
  const filename="ontario-stocked-lakes-backup.json";
@@ -6374,11 +6711,11 @@ function importMyData(file){
  r.onload=()=>{
   let d=null;
   try{d=JSON.parse(r.result)}catch(e){}
-  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","favParks"].some(k=>d[k]&&typeof d[k]==="object"))return toast(t("restoreBad"));
+  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","favParks","plans"].some(k=>d[k]&&typeof d[k]==="object"))return toast(t("restoreBad"));
   const spotsIn=o=>Object.values(o&&typeof o==="object"?o:{}).reduce((n,x)=>n+(Array.isArray(x)?x.length:0),0);
   const len=x=>Array.isArray(x)?x.length:0;
   const here=[trips.length,favoriteKeys.size,spotsIn(savedSpots)];
-  if(!here.some(Boolean)&&!savedTrails.length&&!favoriteParks.size)return restoreMyData(d);
+  if(!here.some(Boolean)&&!savedTrails.length&&!favoriteParks.size&&!plans.length)return restoreMyData(d);
   const line=(key,c)=>t(key).replace("{t}",num(c[0])).replace("{l}",num(c[1])).replace("{s}",num(c[2]));
   askFirst(t("restoreAsk"),[t("restoreBody"),line("restoreHas",[len(d.trips),len(d.favorites),spotsIn(d.spots)]),line("restoreHere",here)],t("restoreYes"),()=>restoreMyData(d));
  };
@@ -6411,6 +6748,8 @@ function restoreMyData(d){
    /* Saved parks: only when the backup carries them, so a backup made before
       v8c leaves the parks already saved on this phone alone. */
    if(Array.isArray(d.favParks))localStorage.setItem("osl-fav-parks",JSON.stringify(d.favParks.filter(x=>typeof x==="string")));
+   /* Plans: a backup made before v8l leaves the ones on this phone alone. */
+   if(Array.isArray(d.plans))localStorage.setItem("osl-plans",JSON.stringify(d.plans.filter(planValid)));
    unsavedStore={};
    persistDurable();
    trips=storedJSON("osl-trips",[]);
@@ -6419,6 +6758,7 @@ function restoreMyData(d){
    recentLakes=storedJSON("osl-recent",[]);
    reloadSpotsAndTrails();
    reloadFavParks();
+   plans=readPlans();planForm=null;planStep="form";planFound=null;planFormOpen=false;
    apply();toast(t("restoreDone"));
   }catch(e){
    /* no room for it: put everything back rather than leave half of each */
