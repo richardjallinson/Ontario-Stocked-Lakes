@@ -309,6 +309,7 @@ const I18N={
   lakesNearYou:"Lakes near you",sortedByDrive:"Sorted by how far you'd have to drive.",within:"Within",
   myLakesSub:"Lakes and parks you've saved. Tap \u2606 on any lake or park to keep it here.",filterSavedPh:"Filter your saved lakes",
   planTitle:"Plan a trip",planChange:"Change trip",planSub:"Pick your dates and how far you’ll go.",planFrom:"Leaving from",planFromPh:"Type a town",planFromMe:"My location, or type a town",planGotMe:"Using your location.",planNoLoc:"Could not get your location. Type a town instead.",planStart:"First day",planEnd:"Last day",planFar:"How far",planFish:"Fish",planLaunchTick:"Boat launch close by",planCampTick:"Camping close by",planGo:"Find lakes",planWait:"Still loading the lakes. Try again in a moment.",planPast:"Those dates have passed. Pick new ones.",planOrder:"The last day is before the first day.",planLong:"A trip can be up to {n} days.",planNoTown:"No town called “{q}” was found. Check the spelling.",planRange:"{a} to {b}",planRangeMonth:"{m} {a} to {b}",planNear:", near {town}",planNearMe:", near you",planBest:"Best fishing days on your trip",planMoon:"Stars follow the moon. They are a tradition, not a promise of fish.",planLakes:"Lakes for this trip",planLakeOne:"lake",planLakeMany:"lakes",planOfTown:"{d} of {town}",planOfMe:"{d} of you",planStocked:"{n} stocked in {y}",planLaunch:"Boat launch",planLaunchKm:"Boat launch {d} away",planNoLaunch:"No boat launch listed within {n} km",planNoCamp:"No camping listed within {n} km",planSee:"See lake",planAddLake:"Add to trip",planIn:"In my trip",planFull:"A trip can hold up to {n} lakes.",planNone:"No stocked lakes fit. Try a longer distance, another fish, or untick a box.",planMore:"Show {n} more lakes",planLines:"Distances are straight lines. The road is longer. “Close by” means a launch within {a} km or camping within {b} km. That launch may be on a different water, so check before you go.",planAway:"Also in your trip (tap to take out)",planSaveOne:"Save trip (1 lake)",planSaveN:"Save trip ({n} lakes)",planSaved:"Trip saved.",planNext:"My next trip",planNextMany:"My next trips",planInDays:"In {n} days",planTomorrow:"Tomorrow",planNow:"On now",planOpenPlan:"Open this plan",planWx:"Weather",planWxLater:"Shows up about {n} days before you go",planWxLoading:"Getting the forecast…",planWxNotYet:"The forecast does not reach your dates yet",planWxNone:"No forecast right now. It needs a signal.",planWxSaved:"Saved {when}.",planWxRest:"Later days show up as the date gets closer.",planWxSource:"Data Source: Environment and Climate Change Canada.",planFromLake:"{d} from the lake",planBooking:"Booking",planRules:"Fishing rules, Zone {z}",planSeason:"Check that the season is open on your dates",planOpen:"Open",planStartTrip:"Start Fishing Trip",planOpenTrip:"Open my fishing trip",planBring:"What to bring",planBringSub:"Your checklist",planOf:"{a} of {b}",planSoon:"On {d}, a green “Start Fishing Trip” button shows here.",planSend:"Send to a friend",planOffline:"Saved on your phone, so you can open it at the lake with no signal.",planDelete:"Delete plan",planDelAsk:"Delete this plan?",planDeleted:"Plan deleted.",planAnother:"Plan another trip",planPastTitle:"Past plans",planAgain:"Use again",planTextTitle:"Fishing trip:",
+  photoAdd:"Add photo",photoAddForm:"📷 Add a photo",photoChange:"Change photo",photoRemove:"Remove photo",photoRemoveSure:"Tap again to remove the photo",photoRemoved:"Photo removed.",photoShare:"Share picture",photoFriend:"What a friend sees",photoLake:"Show the lake name",photoLakeNote:"Off unless you turn it on, so your spot stays yours. Photos stay on your phone.",photoDone:"Close",photoSaved:"Photo saved.",photoSaveFail:"The photo could not be saved. Your catch is safe.",photoBad:"The app could not read that picture. Try another one.",photoGone:"This photo is not on this device.",photoAlt:"Photo of your {fish}",photoChosen:"The photo you picked",photoDownloaded:"Picture saved to your downloads.",photoShareFail:"Could not share the picture.",
   tripsCatches:"Trips & catches",logbookSub:"Your logbook, stored on this device.",
   findFishHead:"\uD83D\uDD0E Find Fish",findFishSub:"Find which lakes hold a species, near you.",
   modeAny:"Anywhere the fish are",modeStocked:"Stocked lakes only",
@@ -742,6 +743,7 @@ const I18N={
   lakesNearYou:"Lacs pr\u00e8s de vous",sortedByDrive:"Tri\u00e9s selon la distance \u00e0 parcourir.",within:"Dans un rayon de",
   myLakesSub:"Vos lacs et parcs enregistr\u00e9s. Touchez \u2606 sur un lac ou un parc pour l'ajouter ici.",filterSavedPh:"Filtrer vos lacs enregistr\u00e9s",
   planTitle:"Planifier une sortie",planChange:"Modifier la sortie",planSub:"Choisissez vos dates et la distance.",planFrom:"Point de départ",planFromPh:"Entrez une ville",planFromMe:"Ma position, ou une ville",planGotMe:"Votre position est utilisée.",planNoLoc:"Position introuvable. Entrez plutôt une ville.",planStart:"Premier jour",planEnd:"Dernier jour",planFar:"Distance",planFish:"Poisson",planLaunchTick:"Rampe de mise à l’eau à proximité",planCampTick:"Camping à proximité",planGo:"Trouver des lacs",planWait:"Chargement des lacs en cours. Réessayez dans un instant.",planPast:"Ces dates sont passées. Choisissez-en d’autres.",planOrder:"Le dernier jour est avant le premier.",planLong:"Une sortie peut durer jusqu’à {n} jours.",planNoTown:"Aucune ville nommée « {q} ». Vérifiez l’orthographe.",planRange:"{a} au {b}",planRangeMonth:"{a} au {b} {m}",planNear:", près de {town}",planNearMe:", près de vous",planBest:"Meilleurs jours de pêche de votre sortie",planMoon:"Les étoiles suivent la lune. C’est une tradition, pas une promesse de poisson.",planLakes:"Lacs pour cette sortie",planLakeOne:"lac",planLakeMany:"lacs",planOfTown:"{d} de {town}",planOfMe:"{d} de vous",planStocked:"{n} ensemencés en {y}",planLaunch:"Rampe de mise à l’eau",planLaunchKm:"Rampe de mise à l’eau à {d}",planNoLaunch:"Aucune rampe répertoriée à moins de {n} km",planNoCamp:"Aucun camping répertorié à moins de {n} km",planSee:"Voir le lac",planAddLake:"Ajouter",planIn:"Dans ma sortie",planFull:"Une sortie peut compter jusqu’à {n} lacs.",planNone:"Aucun lac ensemencé ne correspond. Essayez une plus grande distance, un autre poisson, ou décochez une case.",planMore:"Afficher {n} autres lacs",planLines:"Les distances sont à vol d’oiseau. La route est plus longue. « À proximité » : une rampe à moins de {a} km ou un camping à moins de {b} km. Cette rampe peut être sur un autre plan d’eau : vérifiez avant de partir.",planAway:"Aussi dans votre sortie (touchez pour retirer)",planSaveOne:"Enregistrer la sortie (1 lac)",planSaveN:"Enregistrer la sortie ({n} lacs)",planSaved:"Sortie enregistrée.",planNext:"Ma prochaine sortie",planNextMany:"Mes prochaines sorties",planInDays:"Dans {n} jours",planTomorrow:"Demain",planNow:"En cours",planOpenPlan:"Ouvrir ce plan",planWx:"Météo",planWxLater:"S’affiche environ {n} jours avant le départ",planWxLoading:"Chargement des prévisions…",planWxNotYet:"Les prévisions ne couvrent pas encore vos dates",planWxNone:"Pas de prévisions pour l’instant. Il faut du réseau.",planWxSaved:"Enregistré : {when}.",planWxRest:"Les jours suivants s’afficheront à l’approche de la date.",planWxSource:"Source des données : Environnement et Changement climatique Canada.",planFromLake:"À {d} du lac",planBooking:"Réserver",planRules:"Règlements de pêche, zone {z}",planSeason:"Vérifiez que la saison est ouverte à vos dates",planOpen:"Ouvrir",planStartTrip:"Démarrer une sortie",planOpenTrip:"Ouvrir ma sortie de pêche",planBring:"Quoi apporter",planBringSub:"Votre liste",planOf:"{a} sur {b}",planSoon:"Le {d}, un bouton vert « Démarrer une sortie » s’affichera ici.",planSend:"Envoyer à un ami",planOffline:"Enregistré sur votre téléphone : vous pouvez l’ouvrir au lac sans réseau.",planDelete:"Supprimer le plan",planDelAsk:"Supprimer ce plan?",planDeleted:"Plan supprimé.",planAnother:"Planifier une autre sortie",planPastTitle:"Plans passés",planAgain:"Réutiliser",planTextTitle:"Sortie de pêche :",
+  photoAdd:"Ajouter une photo",photoAddForm:"📷 Ajouter une photo",photoChange:"Changer la photo",photoRemove:"Retirer la photo",photoRemoveSure:"Touchez encore pour retirer la photo",photoRemoved:"Photo retirée.",photoShare:"Partager l’image",photoFriend:"Ce que voit un ami",photoLake:"Afficher le nom du lac",photoLakeNote:"Désactivé à moins que vous l’activiez : votre coin reste le vôtre. Les photos restent sur votre téléphone.",photoDone:"Fermer",photoSaved:"Photo enregistrée.",photoSaveFail:"La photo n’a pas pu être enregistrée. Votre prise est intacte.",photoBad:"L’application n’a pas pu lire cette image. Essayez-en une autre.",photoGone:"Cette photo n’est pas sur cet appareil.",photoAlt:"Photo de votre prise : {fish}",photoChosen:"La photo choisie",photoDownloaded:"Image enregistrée dans vos téléchargements.",photoShareFail:"Impossible de partager l’image.",
   tripsCatches:"Sorties et prises",logbookSub:"Votre carnet, conserv\u00e9 sur cet appareil.",
   findFishHead:"\uD83D\uDD0E Trouver du poisson",findFishSub:"Trouvez les lacs o\u00f9 vit une esp\u00e8ce, pr\u00e8s de vous.",
   modeAny:"Partout o\u00f9 vit le poisson",modeStocked:"Lacs ensemenc\u00e9s seulement",
@@ -913,7 +915,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8n";
+const APP_VERSION="v8o";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -4794,6 +4796,269 @@ function startTrip(l,list){
  trips.unshift(trip);saveTrips();$("sheet").classList.add("hidden");openTrip(trip.id);
 }
 
+/* ---- Catch photos (v8n) ------------------------------------------------
+   One picture per catch. It is made smaller on the phone, which also drops
+   the position the camera wrote into the file, and it is kept where the
+   logbook is kept: a file in the app's Documents folder (see PhotoStore in
+   StorageBridge.swift), or the browser's own store on the website. A catch
+   holds only the photo's id, so the logbook itself stays small. */
+const PHOTO_MAX=1280,PHOTO_Q=0.8,PHOTO_ID=/^[a-z0-9]{4,40}$/,PHOTO_BRAND="Ontario Stocked Lakes";
+const photoUrls=new Map(),photoWaiters={};
+let photoDbP=null,photoPending=null;
+function photoNewId(){return "p"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function photoDb(){
+ return photoDbP||(photoDbP=new Promise((res,rej)=>{
+  const r=indexedDB.open("osl-photos",1);
+  r.onupgradeneeded=()=>r.result.createObjectStore("photos");
+  r.onsuccess=()=>res(r.result);r.onerror=()=>{photoDbP=null;rej(r.error)};
+ }));
+}
+function photoIdb(mode,fn){
+ return photoDb().then(db=>new Promise((res,rej)=>{
+  const tx=db.transaction("photos",mode),rq=fn(tx.objectStore("photos"));
+  tx.oncomplete=()=>res(rq&&rq.result);tx.onerror=tx.onabort=()=>rej(tx.error);
+ }));
+}
+function photoB64(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(r.error);r.readAsDataURL(blob)})}
+function photoFromB64(b64){const s=atob(b64),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);return new Blob([a],{type:"image/jpeg"})}
+function photoForgetUrl(id){const u=photoUrls.get(id);if(u){URL.revokeObjectURL(u);photoUrls.delete(id)}}
+/* iOS answers a save here; no answer in 15 seconds counts as not saved. */
+window.__nativePhotoSaved=(id,ok)=>{const w=photoWaiters[id];if(w){delete photoWaiters[id];w(!!ok)}};
+window.__nativeShareFailed=()=>toast(t("photoShareFail"));
+async function photoPut(id,blob){
+ if(!PHOTO_ID.test(id))throw new Error("photo id");
+ const br=nativeBridge("photoStore");
+ if(br){
+  const data=await photoB64(blob);
+  const ok=await new Promise(res=>{
+   photoWaiters[id]=res;
+   setTimeout(()=>{if(photoWaiters[id]){delete photoWaiters[id];res(false)}},15000);
+   br.postMessage({op:"save",id,data});
+  });
+  if(!ok)throw new Error("photo not saved");
+ }else await photoIdb("readwrite",s=>s.put(blob,id));
+ photoForgetUrl(id);
+}
+async function photoGet(id){
+ if(!PHOTO_ID.test(String(id)))return null;
+ try{
+  if(nativeBridge("photoStore")){
+   const r=await fetch("__storage/photos/"+id+".jpg",{cache:"no-store"});
+   return r.ok?new Blob([await r.arrayBuffer()],{type:"image/jpeg"}):null;
+  }
+  return (await photoIdb("readonly",s=>s.get(id)))||null;
+ }catch(e){return null}
+}
+function photoDel(id){
+ if(!PHOTO_ID.test(String(id)))return;
+ photoForgetUrl(id);
+ const br=nativeBridge("photoStore");
+ if(br){try{br.postMessage({op:"delete",id})}catch(e){}}
+ else photoIdb("readwrite",s=>s.delete(id)).catch(()=>{});
+}
+function photoForget(list){(list||[]).forEach(c=>{if(c&&c.photo)photoDel(c.photo)})}
+async function photoUrl(id){
+ if(photoUrls.has(id))return photoUrls.get(id);
+ const b=await photoGet(id);if(!b)return "";
+ if(!photoUrls.has(id))photoUrls.set(id,URL.createObjectURL(b));
+ return photoUrls.get(id);
+}
+function photoFill(root){
+ root.querySelectorAll("img[data-photo]").forEach(async img=>{
+  const u=await photoUrl(img.dataset.photo);
+  if(u)img.src=u;else{const box=img.closest(".catchPhoto");if(box)box.classList.add("missing")}
+ });
+}
+function photoLoad(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>rej(new Error("image"));i.src=src})}
+function photoCanvasBlob(c){return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("canvas")),"image/jpeg",PHOTO_Q))}
+async function photoShrink(file){
+ const src=URL.createObjectURL(file);
+ try{
+  const img=await photoLoad(src),k=Math.min(1,PHOTO_MAX/Math.max(img.naturalWidth,img.naturalHeight));
+  const c=document.createElement("canvas");
+  c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  return await photoCanvasBlob(c);
+ }finally{URL.revokeObjectURL(src)}
+}
+/* The phone's own sheet: take a photo or pick one. Nothing happens on Cancel. */
+function photoPick(){
+ return new Promise(res=>{
+  let inp=$("photoPick");
+  if(!inp){
+   inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.id="photoPick";inp.className="photoPick";
+   inp.tabIndex=-1;inp.setAttribute("aria-hidden","true");document.body.appendChild(inp);
+  }
+  inp.value="";
+  inp.onchange=()=>{const f=inp.files&&inp.files[0];res(f||null)};
+  inp.click();
+ });
+}
+async function photoChoose(){
+ const f=await photoPick();if(!f)return null;
+ try{return await photoShrink(f)}catch(e){toast(t("photoBad"));return null}
+}
+function photoPendingClear(){if(photoPending){URL.revokeObjectURL(photoPending.url);photoPending=null}}
+
+/* ---- on a catch ---- */
+function catchPhotoMarkup(c){
+ const has=!!c.photo&&PHOTO_ID.test(String(c.photo));
+ return `${has?`<button type="button" class="catchPhoto" data-sharephoto="${esc(c.id)}" aria-label="${t("photoShare")}"><img data-photo="${esc(c.photo)}" alt="${esc(t("photoAlt").replace("{fish}",speciesLabel(c.species)))}"><span class="photoGone">${t("photoGone")}</span></button>`:""}
+  <div class="catchSpotRow"><button type="button" class="catchSpotBtn" data-addphoto="${esc(c.id)}">${t(has?"photoChange":"photoAdd")}</button>${has?`<button type="button" class="catchSpotBtn" data-sharephoto="${esc(c.id)}">${t("photoShare")}</button>`:""}</div>`;
+}
+function catchFormPhoto(tr){
+ const p=photoPending&&photoPending.trip===tr.id?photoPending:null;
+ return `<div class="formPhoto">${p?`<img src="${esc(p.url)}" alt="${t("photoChosen")}">`:""}<button type="button" id="formPhotoBtn" class="formPhotoBtn">${t(p?"photoChange":"photoAddForm")}</button>${p?`<button type="button" id="formPhotoDrop" class="formPhotoBtn">${t("photoRemove")}</button>`:""}</div>`;
+}
+/* Redraw the trip, keeping whatever is half typed in the catch form. */
+function photoRedraw(trip){
+ if(tripTabFor!==trip.id||tripTab!=="catches"||$("tripSheet").classList.contains("hidden"))return;
+ const ids=["catchSpecies","catchSpeciesOther","catchSize","catchWeight","catchDisposition","catchNotes"],keep={};
+ ids.forEach(i=>{const e=$(i);if(e)keep[i]=e.value});
+ openTrip(trip.id);
+ ids.forEach(i=>{const e=$(i);if(e&&keep[i]!=null)e.value=keep[i]});
+ const sel=$("catchSpecies"),other=$("catchSpeciesOther");
+ if(sel&&other)other.classList.toggle("hidden",sel.value!=="__other");
+}
+function wireFormPhoto(trip){
+ const draw=()=>{const box=document.querySelector("#tripDetail .formPhoto");if(box){box.outerHTML=catchFormPhoto(trip);wireFormPhoto(trip)}};
+ const add=$("formPhotoBtn"),drop=$("formPhotoDrop");
+ if(add)add.onclick=async()=>{
+  const blob=await photoChoose();if(!blob)return;
+  photoPendingClear();photoPending={trip:trip.id,blob,url:URL.createObjectURL(blob)};draw();
+ };
+ if(drop)drop.onclick=()=>{photoPendingClear();draw()};
+}
+/* The fish is saved first and the photo joins it: a photo that will not
+   save must never cost the catch. */
+function catchPhotoAfterAdd(trip,c){
+ const p=photoPending;if(!p||p.trip!==trip.id)return;
+ photoPending=null;
+ const id=photoNewId();
+ photoPut(id,p.blob).then(()=>{
+  if(trip.catches.includes(c)){c.photo=id;saveTrips()}else photoDel(id);
+ },()=>toast(t("photoSaveFail"))).then(()=>{URL.revokeObjectURL(p.url);photoRedraw(trip)});
+}
+function wireCatchPhotos(trip){
+ const root=$("tripDetail"),find=id=>trip.catches.find(x=>String(x.id)===id);
+ photoFill(root);
+ root.querySelectorAll("[data-addphoto]").forEach(b=>b.onclick=async()=>{
+  const c=find(b.dataset.addphoto);if(!c)return;
+  const blob=await photoChoose();if(!blob)return;
+  const id=photoNewId(),old=c.photo;
+  try{await photoPut(id,blob)}catch(e){return toast(t("photoSaveFail"))}
+  if(!trip.catches.includes(c))return photoDel(id);
+  c.photo=id;saveTrips();if(old)photoDel(old);
+  photoRedraw(trip);toast(t("photoSaved"));
+ });
+ root.querySelectorAll("[data-sharephoto]").forEach(b=>b.onclick=()=>{const c=find(b.dataset.sharephoto);if(c)photoShareOpen(trip,c)});
+ wireFormPhoto(trip);
+}
+
+/* ---- the picture a friend gets ---- */
+function photoTitle(c){const len=lenOut(c.lenCm);return speciesLabel(c.species)+(len!=null?", "+num1(len)+" "+lenUnit():"")}
+function photoSub(trip,c,withLake){
+ const d=new Date(c.time).toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA",{year:"numeric",month:"long",day:"numeric"});
+ return withLake&&trip.lakeName?d+" \u2022 "+trip.lakeName:d;
+}
+/* The photo over a navy band: fish and length, the date, the app's name.
+   The lake is named only when asked for. */
+async function photoCard(trip,c,withLake){
+ const blob=await photoGet(c.photo);if(!blob)return null;
+ const src=URL.createObjectURL(blob);
+ try{
+  const img=await photoLoad(src),W=1080,band=262,ph=Math.round(Math.min(W*img.naturalHeight/img.naturalWidth,1350));
+  const cv=document.createElement("canvas");cv.width=W;cv.height=ph+band;
+  const g=cv.getContext("2d"),sh=Math.min(img.naturalHeight,img.naturalWidth*ph/W);
+  g.drawImage(img,0,(img.naturalHeight-sh)/2,img.naturalWidth,sh,0,0,W,ph);
+  g.fillStyle="#13263C";g.fillRect(0,ph,W,band);
+  const sans="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
+  const line=(text,y,weight,family,size,color)=>{
+   let s=size;g.font=`${weight} ${s}px ${family}`;
+   while(g.measureText(text).width>W-96&&s>22){s-=2;g.font=`${weight} ${s}px ${family}`}
+   g.fillStyle=color;g.fillText(text,48,y);
+  };
+  line(photoTitle(c),ph+88,700,"'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif",58,"#fff");
+  line(photoSub(trip,c,withLake),ph+148,500,sans,36,"#C6D8E8");
+  line(PHOTO_BRAND,ph+214,800,sans,36,"#8AD720");
+  return await photoCanvasBlob(cv);
+ }catch(e){return null}
+ finally{URL.revokeObjectURL(src)}
+}
+async function photoSend(blob){
+ const name="catch.jpg",br=nativeBridge("shareImage");
+ if(br){try{br.postMessage({filename:name,data:await photoB64(blob)});return}catch(e){}}
+ try{
+  const file=new File([blob],name,{type:"image/jpeg"});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file]});return}
+ }catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(t("photoDownloaded"));
+}
+function photoShareOpen(trip,c){
+ const box=document.createElement("div");
+ box.className="onboarding photoShare";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.setAttribute("aria-label",t("photoFriend"));
+ box.innerHTML=`<div class="onboardCard"><h2>${t("photoFriend")}</h2>
+  <div class="photoPrev"><img alt="${esc(photoTitle(c))}"><p>${t("photoGone")}</p></div>
+  <label class="photoLake"><input type="checkbox" id="photoLakeBox"><span>${t("photoLake")}</span></label>
+  <p class="planNote">${t("photoLakeNote")}</p>
+  <button type="button" class="planGo" id="photoSend" disabled>${t("photoShare")}</button>
+  <button type="button" class="planLight wide" id="photoClose">${t("photoDone")}</button>
+  <button type="button" class="photoRemove" id="photoRemove">${t("photoRemove")}</button></div>`;
+ const q=s=>box.querySelector(s),back=document.activeElement;
+ let cur=null,url="",turn=0,armed=false;
+ const close=()=>{if(url)URL.revokeObjectURL(url);box.remove();if(back&&back.isConnected&&back.focus)back.focus({preventScroll:true})};
+ const draw=async()=>{
+  const mine=++turn,b=await photoCard(trip,c,q("#photoLakeBox").checked);
+  if(mine!==turn||!box.isConnected)return;
+  if(url)URL.revokeObjectURL(url);
+  cur=b;url=b?URL.createObjectURL(b):"";
+  q(".photoPrev").classList.toggle("missing",!b);
+  if(b)q(".photoPrev img").src=url;
+  q("#photoSend").disabled=!b;
+ };
+ q("#photoLakeBox").onchange=draw;
+ q("#photoSend").onclick=()=>{if(cur)photoSend(cur)};
+ q("#photoClose").onclick=close;
+ q("#photoRemove").onclick=()=>{
+  if(!armed){armed=true;q("#photoRemove").textContent=t("photoRemoveSure");return}
+  photoDel(c.photo);delete c.photo;saveTrips();close();photoRedraw(trip);toast(t("photoRemoved"));
+ };
+ box.onclick=e=>{if(e.target===box)close()};
+ box.onkeydown=e=>{if(e.key==="Escape")close()};
+ document.body.appendChild(box);q("#photoClose").focus();draw();
+}
+
+/* ---- in the backup ---- */
+function photoIdsInUse(){
+ const s=new Set();
+ trips.forEach(tr=>(tr.catches||[]).forEach(c=>{if(c&&c.photo&&PHOTO_ID.test(String(c.photo)))s.add(String(c.photo))}));
+ return [...s];
+}
+async function photosForBackup(){
+ const out={};
+ for(const id of photoIdsInUse()){const b=await photoGet(id);if(b)try{out[id]=await photoB64(b)}catch(e){}}
+ return out;
+}
+/* After a restore the logbook is the backup's, so its photos are put back
+   and any that no catch points at any more are removed. This is the only
+   place photos are removed in bulk. */
+async function photosAfterRestore(d){
+ const got=d&&d.photos&&typeof d.photos==="object"&&!Array.isArray(d.photos)?d.photos:{};
+ for(const id of Object.keys(got)){
+  if(!PHOTO_ID.test(id)||typeof got[id]!=="string")continue;
+  try{await photoPut(id,photoFromB64(got[id]))}catch(e){}
+ }
+ const keep=photoIdsInUse(),br=nativeBridge("photoStore");
+ if(br){try{br.postMessage({op:"prune",keep})}catch(e){}}
+ else try{
+  const keys=await photoIdb("readonly",s=>s.getAllKeys());
+  for(const k of keys)if(!keep.includes(String(k)))await photoIdb("readwrite",s=>s.delete(k));
+ }catch(e){}
+ [...photoUrls.keys()].forEach(photoForgetUrl);
+ const open=trips.find(x=>x.id===tripTabFor);if(open)photoRedraw(open);
+}
+
 /* Which tab the trip sheet opens on. Reset per trip rather than kept globally:
    opening a different trip should start at its catches. */
 let tripTab="catches", tripTabFor=null;
@@ -4809,6 +5074,7 @@ let confirmTripId=null;
 function clearCatchState(){editingCatchId=null;confirmDeleteId=null}
 
 function deleteTrip(id){
+ photoForget((trips.find(x=>x.id===id)||{}).catches);
  trips=trips.filter(x=>x.id!==id);
  saveTrips();
  confirmTripId=null;
@@ -4906,7 +5172,7 @@ function catchRowMarkup(c,active,trip){
   ${c.disposition==="Kept"?`<span>🍽️ ${t("checkEatingAdvice")}</span>`:""}
   ${confirming?`<div class="confirmRow"><span class="confirmAsk">${t("deleteCatchAsk")}</span>
     <button data-confirmdel="${esc(c.id)}" class="dangerBtn" style="width:auto;height:auto;border:1px solid #E4B6B0;background:#C0392B;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#fff;white-space:nowrap;line-height:1.2">${t("delete")}</button>
-    <button data-canceldel="${esc(c.id)}" class="secondaryAction" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#13263C;white-space:nowrap;line-height:1.2">${t("cancel")}</button></div>`:""}</div>
+    <button data-canceldel="${esc(c.id)}" class="secondaryAction" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#13263C;white-space:nowrap;line-height:1.2">${t("cancel")}</button></div>`:""}${catchPhotoMarkup(c)}</div>
   ${c.location&&trip?`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-viewcatch="${esc(c.id)}">${t("viewOnMap")}</button>${catchSpotMarkup(c,trip)}</div>`:`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><span class="catchNoLoc" style="display:inline;font-size:11.5px;color:#5B6B7C;margin:0">${t("noCatchLocation")}</span></div>`}
   ${active&&!confirming?`<div class="rowActions">
    <button data-editcatch="${esc(c.id)}" aria-label="${t("editCatch")}" title="${t("editCatch")}">✎</button>
@@ -4948,6 +5214,7 @@ function catchFormMarkup(tr){
   </select>
   <textarea id="catchNotes" placeholder="${t("catchNotesPh")}">${esc(editing&&editing.notes?editing.notes:"")}</textarea>
   ${editing?"":`<label class="checkline"><input id="catchLocation" type="checkbox"${localStorage.getItem("osl-catch-gps")==="0"?"":" checked"}> ${t("saveCatchLocation")}</label>`}
+  ${editing?"":catchFormPhoto(tr)}
   <button id="addCatch">${editing?t("saveCatch"):t("addCatch")}</button>
  </div>`;
 }
@@ -5036,6 +5303,7 @@ function openTrip(id){
   });
   document.querySelectorAll("[data-canceldel]").forEach(b=>b.onclick=()=>{confirmDeleteId=null;openTrip(id)});
   document.querySelectorAll("[data-confirmdel]").forEach(b=>b.onclick=()=>{
+   photoForget(trip.catches.filter(c=>c.id===Number(b.dataset.confirmdel)));
    trip.catches=trip.catches.filter(c=>c.id!==Number(b.dataset.confirmdel));
    confirmDeleteId=null;saveTrips();openTrip(id);toast(t("catchDeleted"));
   });
@@ -5056,6 +5324,7 @@ function openTrip(id){
    if(sel.value==="__other")other.focus();
   };
   const ac=$("addCatch");if(ac)ac.onclick=()=>addCatch(id);
+  wireCatchPhotos(trip);
  }else if(tab==="checklist"){
   document.querySelectorAll("[data-chk]").forEach(b=>b.onchange=()=>{
    const item=trip.checklist.find(i=>i.id===Number(b.dataset.chk));
@@ -5117,7 +5386,7 @@ function addCatch(id){
  const finish=(loc)=>{
   trip.catches.unshift({id:Date.now(),species,lenCm,wtKg,disposition,notes,
    time:new Date().toISOString(),location:loc});
-  saveTrips();openTrip(id);
+  saveTrips();catchPhotoAfterAdd(trip,trip.catches[0]);openTrip(id);
   maybeAskForReview();
  };
  const gps=$("catchLocation");
@@ -6692,7 +6961,9 @@ async function restoreDurable(){
 
 window.__nativeBackupFailed=()=>toast(t("backupFailed"));
 
-function exportMyData(){
+async function exportMyData(){
+ /* photos first: they are read from where they are kept */
+ const photos=await photosForBackup();
  const payload={app:"Ontario Stocked Lakes",version:APP_VERSION,exported:new Date().toISOString(),
   trips:storedJSON("osl-trips",[]),
   favorites:storedJSON("osl-favorites",[]),
@@ -6703,6 +6974,7 @@ function exportMyData(){
   trailsShown:storedJSON("osl-trails-shown",[]),
   plans:storedJSON("osl-plans",[]),
   favParks:storedJSON("osl-fav-parks",[])};
+ if(Object.keys(photos).length)payload.photos=photos;
  const json=JSON.stringify(payload,null,2);
  const filename="ontario-stocked-lakes-backup.json";
 
@@ -6799,6 +7071,7 @@ function restoreMyData(d){
    /* memory first; the Documents file is written only once that has worked */
    reload();
    persistDurable();
+   photosAfterRestore(d);
    apply();toast(t("restoreDone"));
   }catch(e){
    /* put everything back, in storage and in memory, rather than leave half of each */

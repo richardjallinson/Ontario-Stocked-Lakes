@@ -1787,3 +1787,24 @@ body.planPicking .viewhead[data-show="trips"],body.planPicking .sectiontitle[dat
 .planAway{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}.planAway p{flex:1 0 100%;margin:4px 2px 0}
 .planLakeName .campChev{margin:0;flex:none}
 @media(max-width:350px){.planWx .wxDay{font-size:11.5px;grid-template-columns:44px 24px 1fr 58px 46px}}
+
+/* Catch photos (v8n) */
+.photoPick{position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.catchrow button.catchPhoto{display:block;width:100%;height:auto;border:0;border-radius:12px;padding:0;margin:8px 0 2px;background:#DCE9F4;overflow:hidden;cursor:pointer}
+.catchPhoto img{display:block;width:100%;max-height:300px;object-fit:cover}
+.catchPhoto img:not([src]){height:120px;visibility:hidden}
+.catchrow .catchPhoto .photoGone{display:none;margin:0;padding:16px 12px;font-size:12.5px;text-align:center}
+.catchPhoto.missing img{display:none}.catchrow .catchPhoto.missing .photoGone{display:block}
+.catchform .formPhoto{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.formPhoto img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
+.catchform button.formPhotoBtn{flex:1 1 auto;min-height:44px;border:1px solid #B4C6D6;border-radius:10px;background:#fff;color:var(--green);padding:8px 12px;font:inherit;font-size:14px;font-weight:800}
+.photoShare .onboardCard{max-height:calc(100vh - 36px);overflow-y:auto;padding:18px;text-align:left}
+.photoShare h2{margin:0 0 10px;font-size:20px}
+.photoPrev{border-radius:14px;overflow:hidden;background:#13263C;min-height:150px}
+.photoPrev img{display:block;width:100%}.photoPrev img:not([src]){visibility:hidden}
+.photoPrev p{display:none;margin:0;padding:60px 16px;color:#C6D8E8;font-size:14px;text-align:center}
+.photoPrev.missing img{display:none}.photoPrev.missing p{display:block}
+.photoLake{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:8px;font-size:15px;font-weight:700;cursor:pointer}
+.photoLake input{width:23px;height:23px;margin:0;flex:none;accent-color:var(--accent-dark)}
+.photoShare .planGo:disabled{opacity:.5}
+.photoRemove{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:#8a2927;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
