@@ -1701,7 +1701,7 @@ body.campMode [data-show~="explore"]:not(.modeSwitch):not(#campingView){display:
 .wxLow{color:var(--muted);margin-left:4px}
 .wxDay>span{white-space:nowrap}
 .wxDayWind{text-align:right}
-@media(max-width:350px){.wxDay{font-size:12px;grid-template-columns:48px 25px 1fr 50px 46px}}
+@media(max-width:350px){.wxDay{font-size:12px;grid-template-columns:48px 25px 1fr 50px 46px}.wxDay .wxPop{font-size:11px}}
 
 /* The Today card (v8j) */
 .todayCard{margin:10px 0 14px;padding:14px 14px 12px}

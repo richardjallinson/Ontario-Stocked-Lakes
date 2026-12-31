@@ -354,7 +354,6 @@ const I18N={
   saveSpot:"Save spot",
   spotsFull:"Spot list is full (50)",
   noSpots:"No spots yet. Tap + New Spot to mark the map centre, or press and hold anywhere on the map.",
-  cancel:"Cancel",
   trailsTitle:"Trails",
   currentTrail:"Current trail",
   saveTrail:"Save trail",
@@ -427,7 +426,7 @@ const I18N={
   openData:"Ontario Open Data",openDataSub:"The datasets behind this app",
   footerSources:"Fish stocking, regulations and advisory data: Government of Ontario. Weather and alerts: Environment and Climate Change Canada.",
   footerDisclaimer:"Not an official Government of Ontario application. Always confirm the current regulations before you fish.",
-  noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",latestStocking:"Latest stocking",speciesUnavailable:"Species unavailable",
+  noSpeciesRecorded:"No species recorded",notStocked:"Not stocked",speciesUnavailable:"Species unavailable",
   exploreStocked:"Explore Ontario lakes",stockedNearMe:"Stocked lakes near me",recentWithin100:"Recently stocked within 100 km",
   myFishingTrips:"My Fishing Trips",tripsCount:"trips",
   settings:"Settings",helpAbout:"Help and about",withinKm:"Within {n} km",
@@ -787,7 +786,6 @@ const I18N={
   spotsFull:"Liste pleine (50)",
   noSpots:"Aucun lieu pour l'instant. Appuyez sur + Nouveau lieu pour marquer le centre de la carte, ou maintenez votre doigt sur la carte.",
   tapMapForSpot:"Touchez la carte pour marquer un lieu.",
-  cancel:"Annuler",
   trailsTitle:"Trac\u00e9s",
   currentTrail:"Trac\u00e9 en cours",
   saveTrail:"Enregistrer le trac\u00e9",
@@ -860,7 +858,7 @@ const I18N={
   openData:"Donn\u00e9es ouvertes de l'Ontario",openDataSub:"Les jeux de donn\u00e9es derri\u00e8re cette application",
   footerSources:"Donn\u00e9es d'ensemencement, de r\u00e9glementation et d'avis de consommation\u00a0: gouvernement de l'Ontario. M\u00e9t\u00e9o et alertes\u00a0: Environnement et Changement climatique Canada.",
   footerDisclaimer:"Application non officielle du gouvernement de l'Ontario. V\u00e9rifiez toujours les r\u00e8glements en vigueur avant de p\u00eacher.",
-  noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",latestStocking:"Dernier ensemencement",speciesUnavailable:"Esp\u00e8ce non disponible",
+  noSpeciesRecorded:"Aucune esp\u00e8ce r\u00e9pertori\u00e9e",notStocked:"Non ensemenc\u00e9",speciesUnavailable:"Esp\u00e8ce non disponible",
   exploreStocked:"Explorer les lacs de l'Ontario",stockedNearMe:"Lacs ensemenc\u00e9s pr\u00e8s de moi",recentWithin100:"Ensemenc\u00e9s r\u00e9cemment dans un rayon de 100\u00a0km",
   myFishingTrips:"Mes sorties de p\u00eache",tripsCount:"sorties",
   settings:"Param\u00e8tres",helpAbout:"Aide et \u00e0 propos",withinKm:"Dans un rayon de {n}\u00a0km",
@@ -915,7 +913,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8l";
+const APP_VERSION="v8n";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -4844,7 +4842,7 @@ function catchSpotMarkup(c,trip){
  const lk=String(trip.lakeKey||"");
  const existing=c.spotId&&getSpots(lk).some(x=>x.id===c.spotId);
  if(existing)return `<span class="catchSpotDone" style="display:inline;font-size:12px;font-weight:800;color:#27AE60;margin:0">${t("catchMarked")}</span>`;
- return `<button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-spotfromcatch="${c.id}" data-triplake="${esc(lk)}">${t("saveCatchAsSpot")}</button>`;
+ return `<button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-spotfromcatch="${esc(c.id)}" data-triplake="${esc(lk)}">${t("saveCatchAsSpot")}</button>`;
 }
 function viewCatchOnMap(tripId,catchId){
  const trip=trips.find(x=>String(x.id)===String(tripId));if(!trip)return;
@@ -4907,12 +4905,12 @@ function catchRowMarkup(c,active,trip){
   ${c.edited?`<span class="catchNote">${t("editedMark")}</span>`:""}
   ${c.disposition==="Kept"?`<span>🍽️ ${t("checkEatingAdvice")}</span>`:""}
   ${confirming?`<div class="confirmRow"><span class="confirmAsk">${t("deleteCatchAsk")}</span>
-    <button data-confirmdel="${c.id}" class="dangerBtn" style="width:auto;height:auto;border:1px solid #E4B6B0;background:#C0392B;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#fff;white-space:nowrap;line-height:1.2">${t("delete")}</button>
-    <button data-canceldel="${c.id}" class="secondaryAction" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#13263C;white-space:nowrap;line-height:1.2">${t("cancel")}</button></div>`:""}</div>
-  ${c.location&&trip?`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-viewcatch="${c.id}">${t("viewOnMap")}</button>${catchSpotMarkup(c,trip)}</div>`:`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><span class="catchNoLoc" style="display:inline;font-size:11.5px;color:#5B6B7C;margin:0">${t("noCatchLocation")}</span></div>`}
+    <button data-confirmdel="${esc(c.id)}" class="dangerBtn" style="width:auto;height:auto;border:1px solid #E4B6B0;background:#C0392B;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#fff;white-space:nowrap;line-height:1.2">${t("delete")}</button>
+    <button data-canceldel="${esc(c.id)}" class="secondaryAction" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:7px 14px;font:inherit;font-weight:800;font-size:13px;color:#13263C;white-space:nowrap;line-height:1.2">${t("cancel")}</button></div>`:""}</div>
+  ${c.location&&trip?`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><button type="button" class="catchSpotBtn" style="width:auto;height:auto;border:1px solid #CBD5E0;background:#fff;border-radius:9px;padding:6px 11px;font:inherit;font-weight:800;font-size:12px;color:#13263C;white-space:nowrap;line-height:1.2;display:inline-block" data-viewcatch="${esc(c.id)}">${t("viewOnMap")}</button>${catchSpotMarkup(c,trip)}</div>`:`<div class="catchSpotRow" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:7px"><span class="catchNoLoc" style="display:inline;font-size:11.5px;color:#5B6B7C;margin:0">${t("noCatchLocation")}</span></div>`}
   ${active&&!confirming?`<div class="rowActions">
-   <button data-editcatch="${c.id}" aria-label="${t("editCatch")}" title="${t("editCatch")}">✎</button>
-   <button data-delcatch="${c.id}" aria-label="${t("deleteCatch")}" title="${t("deleteCatch")}">×</button>
+   <button data-editcatch="${esc(c.id)}" aria-label="${t("editCatch")}" title="${t("editCatch")}">✎</button>
+   <button data-delcatch="${esc(c.id)}" aria-label="${t("deleteCatch")}" title="${t("deleteCatch")}">×</button>
   </div>`:""}</div>`;
 }
 
@@ -4965,9 +4963,9 @@ function checklistMarkup(tr){
  return `<div class="checklistHead"><h3>${t("checklist")}</h3><span class="pill">${done}/${list.length}</span></div>
  <p class="setNote">${t("checklistNote")}</p>
  <div class="checklist">${list.map(i=>`<label class="checkItem${i.done?" done":""}">
-   <input type="checkbox" data-chk="${i.id}"${i.done?" checked":""}${locked?" disabled":""}>
+   <input type="checkbox" data-chk="${esc(i.id)}"${i.done?" checked":""}${locked?" disabled":""}>
    <span>${esc(checklistLabel(i))}</span>
-   ${i.key||locked?"":`<button data-delchk="${i.id}" aria-label="${t("removeItem")}">×</button>`}
+   ${i.key||locked?"":`<button data-delchk="${esc(i.id)}" aria-label="${t("removeItem")}">×</button>`}
   </label>`).join("")}</div>
  ${locked?`<p class="setNote">${t("checklistLocked")}</p>`:`<div class="formrow addItemRow">
   <input id="newChkItem" placeholder="${t("addItemPh")}" aria-label="${t("addItemPh")}">
@@ -5189,7 +5187,7 @@ function maybeAskForReview(){
  const earnedByCatches=catches>=3;
  const earnedByReading=sheets>=REVIEW_SHEETS_NEEDED&&days>=REVIEW_DAYS_NEEDED;
  if(!earnedByCatches&&!earnedByReading)return;
- try{ localStorage.setItem("osl-review-asked","1"); }catch(e){}
+ try{ localStorage.setItem("osl-review-asked","1");durableSoon(); }catch(e){}
  /* Let whatever triggered it finish rendering first: the prompt should land
     on a settled screen, not on top of a half-drawn sheet. */
  setTimeout(()=>{ try{ bridge.postMessage({}); }catch(e){} },1200);
@@ -5408,31 +5406,31 @@ function planLakeBlock(p,x,today){
   ${k?planRow("🏕️",esc(parkFullName(k.x)),t("planFromLake").replace("{d}",kmLabel(k.km)),planLink(k.x.url||ONTARIO_PARKS_HOME,t("planBooking"),parkFullName(k.x))):""}
   ${c?planRow("⛺",esc(c.x.name),t("planFromLake").replace("{d}",kmLabel(c.km)),planLink(planMapsUrl(c.x),dir,c.x.name)):""}
   ${l.fmz?planRow("📖",t("planRules").replace("{z}",esc(l.fmz)),t("planSeason"),planLink(REGS_BASE+l.fmz,t("planOpen"),t("planRules").replace("{z}",l.fmz))):""}
-  ${today>=p.start&&today<=p.end?`<button type="button" class="planGo" data-planstart="${p.id}" data-lake="${esc(l.key)}">${t(open?"planOpenTrip":"planStartTrip")}</button>`:""}</div>`;
+  ${today>=p.start&&today<=p.end?`<button type="button" class="planGo" data-planstart="${esc(p.id)}" data-lake="${esc(l.key)}">${t(open?"planOpenTrip":"planStartTrip")}</button>`:""}</div>`;
 }
 function planChecklist(p){
  const list=p.checklist,on=planChkOpen===p.id;
- return `<div class="planRow"><div>🎒 <b>${t("planBring")}</b><small>${t("planBringSub")}</small></div><button type="button" data-planchk="${p.id}" aria-expanded="${on}">${t("planOf").replace("{a}",list.filter(i=>i.done).length).replace("{b}",list.length)}</button></div>
- ${on?`<div class="checklist">${list.map(i=>`<label class="checkItem${i.done?" done":""}"><input type="checkbox" data-plantick="${p.id}" data-item="${i.id}"${i.done?" checked":""}><span>${esc(checklistLabel(i))}</span></label>`).join("")}</div>
+ return `<div class="planRow"><div>🎒 <b>${t("planBring")}</b><small>${t("planBringSub")}</small></div><button type="button" data-planchk="${esc(p.id)}" aria-expanded="${on}">${t("planOf").replace("{a}",list.filter(i=>i.done).length).replace("{b}",list.length)}</button></div>
+ ${on?`<div class="checklist">${list.map(i=>`<label class="checkItem${i.done?" done":""}"><input type="checkbox" data-plantick="${esc(p.id)}" data-item="${esc(i.id)}"${i.done?" checked":""}><span>${esc(checklistLabel(i))}</span></label>`).join("")}</div>
  <div class="formrow addItemRow"><input id="planItem" placeholder="${t("addItemPh")}" aria-label="${t("addItemPh")}"><button type="button" id="planItemAdd" class="secondaryAction">${t("addItem")}</button></div>`:""}`;
 }
 function planCard(p,today){
  const wait=planGap(today,p.start),names=p.lakes.map(x=>esc(x.name||"")).join(" • ");
  const when=wait>1?t("planInDays").replace("{n}",num(wait)):wait===1?t("planTomorrow"):t("planNow");
  const head=`<div class="topline"><div><h4>${esc(planRange(p.start,p.end,true))}</h4><div class="species">${names}</div></div><span class="pill">${when}</span></div>`;
- if(planCardOpen!==p.id)return `<article class="record planCard shut">${head}<button type="button" class="planLight wide" data-planopen="${p.id}">${t("planOpenPlan")}</button></article>`;
+ if(planCardOpen!==p.id)return `<article class="record planCard shut">${head}<button type="button" class="planLight wide" data-planopen="${esc(p.id)}">${t("planOpenPlan")}</button></article>`;
  return `<article class="record planCard">${head}${planStars(p.start,p.end)}<p class="planNote">${t("planMoon")}</p>
-  <div class="planWx" data-planwx="${p.id}">${planRow("🌤️",t("planWx"),wait>PLAN_WX_DAYS?t("planWxLater").replace("{n}",PLAN_WX_DAYS):t("planWxLoading"))}</div>
+  <div class="planWx" data-planwx="${esc(p.id)}">${planRow("🌤️",t("planWx"),wait>PLAN_WX_DAYS?t("planWxLater").replace("{n}",PLAN_WX_DAYS):t("planWxLoading"))}</div>
   ${p.lakes.map(x=>planLakeBlock(p,x,today)).join("")}
   ${planChecklist(p)}
   ${wait>0?`<p class="planSoon">${t("planSoon").replace("{d}",esc(planDate(p.start).toLocaleDateString(planLocale(),{month:"long",day:"numeric"})))}</p>`:""}
-  <div class="planBtns"><button type="button" class="planLight" data-planedit="${p.id}">${t("planChange")}</button><button type="button" class="planLight" data-plansend="${p.id}">${t("planSend")}</button></div>
+  <div class="planBtns"><button type="button" class="planLight" data-planedit="${esc(p.id)}">${t("planChange")}</button><button type="button" class="planLight" data-plansend="${esc(p.id)}">${t("planSend")}</button></div>
   <p class="planNote">${t("planOffline")}</p>
-  <button type="button" class="deleteTripCard" data-plandel="${p.id}">${t("planDelete")}</button></article>`;
+  <button type="button" class="deleteTripCard" data-plandel="${esc(p.id)}">${t("planDelete")}</button></article>`;
 }
 function planPastCard(p){
  return `<article class="record planCard shut"><div class="topline"><div><h4>${esc(planRange(p.start,p.end,true))}</h4><div class="species">${p.lakes.map(x=>esc(x.name||"")).join(" • ")}</div></div></div>
- <div class="planBtns"><button type="button" class="planLight" data-planagain="${p.id}">${t("planAgain")}</button><button type="button" class="planLight" data-plandel="${p.id}">${t("delete")}</button></div></article>`;
+ <div class="planBtns"><button type="button" class="planLight" data-planagain="${esc(p.id)}">${t("planAgain")}</button><button type="button" class="planLight" data-plandel="${esc(p.id)}">${t("delete")}</button></div></article>`;
 }
 /* The trip's own days out of the forecast for its first lake. The saved copy
    shows first, so it is there without a signal too. */
@@ -5449,7 +5447,7 @@ function wirePlanWeather(p){
  const today=planISO(new Date());
  if(planGap(today,p.start)>PLAN_WX_DAYS)return;
  const l=lakeByKey(p.lakes[0].key);if(!l)return;
- const put=h=>{const el=document.querySelector(`[data-planwx="${p.id}"]`);if(el)el.innerHTML=h};
+ const put=h=>{const el=document.querySelector(`[data-planwx="${esc(p.id)}"]`);if(el)el.innerHTML=h};
  const kept=wxSaved(l),fresh=kept&&Date.now()-kept.got<WX_FRESH;
  if(kept)put(planWeatherMarkup(p,kept,!fresh));
  if(fresh)return;
@@ -5493,7 +5491,7 @@ function wirePlanCards(root){
   const p=plans.find(x=>String(x.id)===b.dataset.plantick),i=p&&p.checklist.find(x=>String(x.id)===b.dataset.item);
   if(!i)return;
   i.done=b.checked;savePlans();b.closest(".checkItem").classList.toggle("done",i.done);
-  const n=root.querySelector(`[data-planchk="${p.id}"]`);if(n)n.textContent=t("planOf").replace("{a}",p.checklist.filter(x=>x.done).length).replace("{b}",p.checklist.length);
+  const n=root.querySelector(`[data-planchk="${esc(p.id)}"]`);if(n)n.textContent=t("planOf").replace("{a}",p.checklist.filter(x=>x.done).length).replace("{b}",p.checklist.length);
  });
  const add=$("planItemAdd"),inp=$("planItem");
  if(add){
@@ -5525,7 +5523,7 @@ function renderTrips(){
  $("listTitle").textContent=t("myFishingTrips");$("count").textContent=`${trips.length} ${t("tripsCount")}`;markerLayer.clearLayers();
  $("results").innerHTML=trips.length?trips.map(tr=>{
   const done=(tr.checklist||[]).filter(i=>i.done).length,total=(tr.checklist||[]).length;
-  return `<article class="record tripcard" data-trip="${tr.id}"><div class="topline"><div>
+  return `<article class="record tripcard" data-trip="${esc(tr.id)}"><div class="topline"><div>
    <h4>${esc(tr.lakeName)}</h4>
    <div class="species">${tr.ended?t("completedTrip"):t("activeTrip")}</div></div>
    <span class="pill">${tr.catches.length} ${tr.catches.length===1?t("catchOne"):t("catchMany")}</span></div>
@@ -5534,9 +5532,9 @@ function renderTrips(){
    ${total&&!tr.ended?`<span>✅ ${done}/${total}</span>`:""}</div>
    ${confirmTripId===tr.id
     ?`<div class="confirmRow"><span class="confirmAsk">${t("deleteTripAsk")}</span>
-       <button data-tripdelyes="${tr.id}" class="dangerBtn">${t("delete")}</button>
-       <button data-tripdelno="${tr.id}" class="secondaryAction">${t("cancel")}</button></div>`
-    :`<button data-tripdel="${tr.id}" class="deleteTripCard">${t("deleteTrip")}</button>`}
+       <button data-tripdelyes="${esc(tr.id)}" class="dangerBtn">${t("delete")}</button>
+       <button data-tripdelno="${esc(tr.id)}" class="secondaryAction">${t("cancel")}</button></div>`
+    :`<button data-tripdel="${esc(tr.id)}" class="deleteTripCard">${t("deleteTrip")}</button>`}
    </article>`;
  }).join(""):`<div class="record empty">${t("noTripsYet")}</div>`;
  /* The card opens the trip, so every control inside it has to stop the click
@@ -6630,16 +6628,34 @@ function persistDurable(){
    in-memory structures the top of this file already built from localStorage.
    Returns true when anything changed so the caller can re-render. */
 async function restoreDurable(){
- let file=null;
+ let file=null,fileSeen=false;
  try{
   const r=await fetch("__storage/osl-user.json",{cache:"no-store"});
-  if(r.ok)file=await r.json();
+  if(r.ok){
+   /* a file that exists but will not parse must not be overwritten by the
+      write at the end of this function */
+   fileSeen=true;
+   file=await r.json();
+  }
  }catch(e){ /* the plain web: nothing at that path, and nothing to do */ }
+ /* The app keeps the file from before the last save as osl-user.bak.json.
+    It is used when the main file is missing, will not parse, or holds
+    nothing at all while the copy does. */
+ let recovered=false;
+ const holds=f=>!!(f&&f.data&&typeof f.data==="object"&&Object.keys(f.data).some(k=>typeof f.data[k]==="string"));
+ if(nativeBridge("persistStore")&&!holds(file)){
+  try{
+   const r=await fetch("__storage/osl-user.bak.json",{cache:"no-store"});
+   if(r.ok){const b=await r.json();if(holds(b)){file=b;recovered=true}}
+  }catch(e){}
+ }
  const localAt=Number(localStorage.getItem(SAVED_AT_KEY)||0);
  let changed=false;
  /* The Documents copy wins when it is newer -- and, key by key, when the web
     copy of that key can no longer be read at all. */
- const fileNewer=!!(file&&file.data&&Number(file.savedAt||0)>localAt);
+ /* A recovered copy is older than the stamp of the save that went wrong, so
+    it also wins when the phone holds nothing of its own. */
+ const fileNewer=!!(file&&file.data&&(Number(file.savedAt||0)>localAt||(recovered&&DURABLE_JSON_KEYS.every(k=>storedRaw(k)==null))));
  if(file&&file.data){
   for(const k of DURABLE_KEYS){
    if(!fileNewer&&!(DURABLE_JSON_KEYS.indexOf(k)>=0&&!storedReadable(k)))continue;
@@ -6663,9 +6679,10 @@ async function restoreDurable(){
  }
  // First run after this update, or a fresh install restored from an iCloud
  // device backup: make sure the Documents file exists from here on. On the
- // web this is only the stamp write.
+ // web this is only the stamp write. Skipped when a file was there but
+ // unreadable, so a damaged copy is never replaced with an empty one.
  durableReady=true;
- persistDurable();
+ if(!(fileSeen&&!file))persistDurable();
  // The web fallback can at least ask Safari not to evict. Best effort;
  // browsers that do not support it ignore it.
  if(!nativeBridge("persistStore")&&navigator.storage&&navigator.storage.persist)
@@ -6706,12 +6723,31 @@ function exportMyData(){
 
 /* A backup replaces what is on the device, so it asks first, with the counts
    side by side. Nothing to lose on this device: nothing to ask. */
+/* A backup is a file from outside the app. Before anything is written, every
+   list in it must hold what the app would have put there, and every id must
+   be a plain number or a short plain word, since ids end up in the page. */
+function backupOk(d){
+ const obj=v=>!!v&&typeof v==="object"&&!Array.isArray(v);
+ const idOk=v=>(typeof v==="number"&&isFinite(v))||(typeof v==="string"&&/^[\w.-]{1,64}$/.test(v));
+ const ids=(v,depth)=>{
+  if(depth>12)return false;
+  if(Array.isArray(v))return v.every(x=>ids(x,depth+1));
+  if(obj(v))return Object.keys(v).every(k=>(k==="id"?idOk(v[k]):ids(v[k],depth+1)));
+  return true;
+ };
+ const list=(v,each)=>v==null||(Array.isArray(v)&&v.every(each));
+ const text=x=>typeof x==="string";
+ return obj(d)&&ids(d,0)
+  &&list(d.trips,tr=>obj(tr)&&idOk(tr.id)&&list(tr.catches,obj)&&list(tr.checklist,obj))
+  &&list(d.favorites,text)&&list(d.recent,text)&&list(d.trails,obj)&&list(d.plans,obj)
+  &&(d.spots==null||(obj(d.spots)&&Object.values(d.spots).every(x=>list(x,obj))));
+}
 function importMyData(file){
  const r=new FileReader();
  r.onload=()=>{
   let d=null;
   try{d=JSON.parse(r.result)}catch(e){}
-  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","favParks","plans"].some(k=>d[k]&&typeof d[k]==="object"))return toast(t("restoreBad"));
+  if(!d||typeof d!=="object"||!["trips","favorites","spots","trails","favParks","plans"].some(k=>d[k]&&typeof d[k]==="object")||!backupOk(d))return toast(t("restoreBad"));
   const spotsIn=o=>Object.values(o&&typeof o==="object"?o:{}).reduce((n,x)=>n+(Array.isArray(x)?x.length:0),0);
   const len=x=>Array.isArray(x)?x.length:0;
   const here=[trips.length,favoriteKeys.size,spotsIn(savedSpots)];
@@ -6732,6 +6768,15 @@ function askFirst(title,lines,yes,go){
  document.body.appendChild(box);box.querySelector(".askNo").focus();
 }
 function restoreMyData(d){
+  const reload=()=>{
+   trips=storedJSON("osl-trips",[]);
+   migrateTrips();
+   favoriteKeys=new Set(storedJSON("osl-favorites",[]));
+   recentLakes=storedJSON("osl-recent",[]);
+   reloadSpotsAndTrails();
+   reloadFavParks();
+   plans=readPlans();planForm=null;planStep="form";planFound=null;planFormOpen=false;
+  };
   const before={};
   for(const k of DURABLE_KEYS)before[k]=storedRaw(k);
   try{
@@ -6751,19 +6796,15 @@ function restoreMyData(d){
    /* Plans: a backup made before v8l leaves the ones on this phone alone. */
    if(Array.isArray(d.plans))localStorage.setItem("osl-plans",JSON.stringify(d.plans.filter(planValid)));
    unsavedStore={};
+   /* memory first; the Documents file is written only once that has worked */
+   reload();
    persistDurable();
-   trips=storedJSON("osl-trips",[]);
-   migrateTrips();
-   favoriteKeys=new Set(storedJSON("osl-favorites",[]));
-   recentLakes=storedJSON("osl-recent",[]);
-   reloadSpotsAndTrails();
-   reloadFavParks();
-   plans=readPlans();planForm=null;planStep="form";planFound=null;planFormOpen=false;
    apply();toast(t("restoreDone"));
   }catch(e){
-   /* no room for it: put everything back rather than leave half of each */
+   /* put everything back, in storage and in memory, rather than leave half of each */
    for(const k of DURABLE_KEYS){try{if(before[k]==null)localStorage.removeItem(k);else localStorage.setItem(k,before[k])}catch(_){}}
-   toast(t("storageFull"));
+   try{reload();apply()}catch(_){}
+   toast(t(e&&(e.name==="QuotaExceededError"||e.code===22)?"storageFull":"restoreBad"));
   }
 }
 
