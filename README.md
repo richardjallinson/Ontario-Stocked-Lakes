@@ -57,7 +57,7 @@ Enable it under **Settings → Pages → Source: GitHub Actions**.
 | `manifest.webmanifest` | PWA manifest |
 | `ontario-waterbodies.json` | Aquatic Resource Area index — every named lake and pond (~2 MB) |
 | `ontario-stocking.json` | Bundled stocking snapshot (~2 MB) |
-| `ontario-regulations-2026.json` | Imported 2026 regulation summary (~1 MB) |
+| `ontario-regulations-2027.json` | Ontario's 2027 fishing rules by zone and water (~0.5 MB) |
 | `fish-advisories-2025.json` | Fish consumption advisory locations (~11 MB) |
 | `ontario-places.json` | GeoNames town gazetteer, for "12 km N of Apsley" |
 | `ontario-nearby.json` | OpenStreetMap camping and lodging within 10 km |

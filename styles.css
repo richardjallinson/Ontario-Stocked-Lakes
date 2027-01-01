@@ -724,7 +724,9 @@ body.filtering .sectiontitle{margin-top:14px}
 .ruleAlert b{color:#7A5B10;font-size:13.5px}
 .ruleAlert p{margin:4px 0 8px;font-size:12.5px;line-height:1.45;color:#6B5416}
 .exRow{display:grid;gap:5px;font-size:12.5px;margin-bottom:7px}
-.exRow span{display:block}
+.exRow+.exRow{border-top:1px solid #E4CE96;padding-top:8px}
+.ruleAlert .exRow span{display:block;overflow-wrap:anywhere;background:none;border:0;border-radius:0;padding:0;font-size:12.5px;font-weight:400;line-height:1.45;color:inherit}
+.ruleAlert .exRow .exKind{font-weight:700;color:#7A5B10}
 .exRow small{display:block;color:var(--muted);font-size:10.5px}
 .ruleFine{font-size:11.5px;color:var(--muted);line-height:1.45;margin:11px 0 9px}
 .ruleLink{display:block;text-align:center;background:var(--green);color:#fff;text-decoration:none;
