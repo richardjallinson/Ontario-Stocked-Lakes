@@ -310,6 +310,7 @@ const I18N={
   myLakesSub:"Lakes and parks you've saved. Tap \u2606 on any lake or park to keep it here.",filterSavedPh:"Filter your saved lakes",
   planTitle:"Plan a trip",planChange:"Change trip",planSub:"Pick your dates and how far you’ll go.",planFrom:"Leaving from",planFromPh:"Type a town",planFromMe:"My location, or type a town",planGotMe:"Using your location.",planNoLoc:"Could not get your location. Type a town instead.",planStart:"First day",planEnd:"Last day",planFar:"How far",planFish:"Fish",planLaunchTick:"Boat launch close by",planCampTick:"Camping close by",planGo:"Find lakes",planWait:"Still loading the lakes. Try again in a moment.",planPast:"Those dates have passed. Pick new ones.",planOrder:"The last day is before the first day.",planLong:"A trip can be up to {n} days.",planNoTown:"No town called “{q}” was found. Check the spelling.",planRange:"{a} to {b}",planRangeMonth:"{m} {a} to {b}",planNear:", near {town}",planNearMe:", near you",planBest:"Best fishing days on your trip",planMoon:"Stars follow the moon. They are a tradition, not a promise of fish.",planLakes:"Lakes for this trip",planLakeOne:"lake",planLakeMany:"lakes",planOfTown:"{d} of {town}",planOfMe:"{d} of you",planStocked:"{n} stocked in {y}",planLaunch:"Boat launch",planLaunchKm:"Boat launch {d} away",planNoLaunch:"No boat launch listed within {n} km",planNoCamp:"No camping listed within {n} km",planSee:"See lake",planAddLake:"Add to trip",planIn:"In my trip",planFull:"A trip can hold up to {n} lakes.",planNone:"No stocked lakes fit. Try a longer distance, another fish, or untick a box.",planMore:"Show {n} more lakes",planLines:"Distances are straight lines. The road is longer. “Close by” means a launch within {a} km or camping within {b} km. That launch may be on a different water, so check before you go.",planAway:"Also in your trip (tap to take out)",planSaveOne:"Save trip (1 lake)",planSaveN:"Save trip ({n} lakes)",planSaved:"Trip saved.",planNext:"My next trip",planNextMany:"My next trips",planInDays:"In {n} days",planTomorrow:"Tomorrow",planNow:"On now",planOpenPlan:"Open this plan",planWx:"Weather",planWxLater:"Shows up about {n} days before you go",planWxLoading:"Getting the forecast…",planWxNotYet:"The forecast does not reach your dates yet",planWxNone:"No forecast right now. It needs a signal.",planWxSaved:"Saved {when}.",planWxRest:"Later days show up as the date gets closer.",planWxSource:"Data Source: Environment and Climate Change Canada.",planFromLake:"{d} from the lake",planBooking:"Booking",planRules:"Fishing rules, Zone {z}",planSeason:"Check that the season is open on your dates",planOpen:"Open",planStartTrip:"Start Fishing Trip",planOpenTrip:"Open my fishing trip",planBring:"What to bring",planBringSub:"Your checklist",planOf:"{a} of {b}",planSoon:"On {d}, a green “Start Fishing Trip” button shows here.",planSend:"Send to a friend",planOffline:"Saved on your phone, so you can open it at the lake with no signal.",planDelete:"Delete plan",planDelAsk:"Delete this plan?",planDeleted:"Plan deleted.",planAnother:"Plan another trip",planPastTitle:"Past plans",planAgain:"Use again",planTextTitle:"Fishing trip:",
   photoAdd:"Add photo",photoAddForm:"📷 Add a photo",photoChange:"Change photo",photoRemove:"Remove photo",photoRemoveSure:"Tap again to remove the photo",photoRemoved:"Photo removed.",photoShare:"Share picture",photoFriend:"What a friend sees",photoLake:"Show the lake name",photoLakeNote:"Off unless you turn it on, so your spot stays yours. Photos stay on your phone.",photoDone:"Close",photoSaved:"Photo saved.",photoSaveFail:"The photo could not be saved. Your catch is safe.",photoBad:"The app could not read that picture. Try another one.",photoGone:"This photo is not on this device.",photoAlt:"Photo of your {fish}",photoChosen:"The photo you picked",photoDownloaded:"Picture saved to your downloads.",photoShareFail:"Could not share the picture.",
+  regOwn:"This water has its own rules",regOwnSub:"Where these differ from the zone rules above, follow these.",regOwnOnly:"Ontario has no zone-wide limit for this fish here, so these are the rules.",regKey:"S = sport licence, C = conservation licence.",regExtra:"Extra fishing opportunity",regApplies:"Applies to",regLimit:"Limit",regSize:"Size",regBait:"Bait",regGear:"Hooks and lines",regOther:"Also",regTime:"Time of day",regTag:"Tag",regHold:"Holding fish",regYearTag:"Ontario {year} rules",regFrom:"From Ontario’s {year} Fishing Regulations Summary. It is not the full legal text, and a variation order can change a rule during the year.",regCheckYear:"Check {year} Fishing Regulations",
   tripsCatches:"Trips & catches",logbookSub:"Your logbook, stored on this device.",
   findFishHead:"\uD83D\uDD0E Find Fish",findFishSub:"Find which lakes hold a species, near you.",
   modeAny:"Anywhere the fish are",modeStocked:"Stocked lakes only",
@@ -744,6 +745,7 @@ const I18N={
   myLakesSub:"Vos lacs et parcs enregistr\u00e9s. Touchez \u2606 sur un lac ou un parc pour l'ajouter ici.",filterSavedPh:"Filtrer vos lacs enregistr\u00e9s",
   planTitle:"Planifier une sortie",planChange:"Modifier la sortie",planSub:"Choisissez vos dates et la distance.",planFrom:"Point de départ",planFromPh:"Entrez une ville",planFromMe:"Ma position, ou une ville",planGotMe:"Votre position est utilisée.",planNoLoc:"Position introuvable. Entrez plutôt une ville.",planStart:"Premier jour",planEnd:"Dernier jour",planFar:"Distance",planFish:"Poisson",planLaunchTick:"Rampe de mise à l’eau à proximité",planCampTick:"Camping à proximité",planGo:"Trouver des lacs",planWait:"Chargement des lacs en cours. Réessayez dans un instant.",planPast:"Ces dates sont passées. Choisissez-en d’autres.",planOrder:"Le dernier jour est avant le premier.",planLong:"Une sortie peut durer jusqu’à {n} jours.",planNoTown:"Aucune ville nommée « {q} ». Vérifiez l’orthographe.",planRange:"{a} au {b}",planRangeMonth:"{a} au {b} {m}",planNear:", près de {town}",planNearMe:", près de vous",planBest:"Meilleurs jours de pêche de votre sortie",planMoon:"Les étoiles suivent la lune. C’est une tradition, pas une promesse de poisson.",planLakes:"Lacs pour cette sortie",planLakeOne:"lac",planLakeMany:"lacs",planOfTown:"{d} de {town}",planOfMe:"{d} de vous",planStocked:"{n} ensemencés en {y}",planLaunch:"Rampe de mise à l’eau",planLaunchKm:"Rampe de mise à l’eau à {d}",planNoLaunch:"Aucune rampe répertoriée à moins de {n} km",planNoCamp:"Aucun camping répertorié à moins de {n} km",planSee:"Voir le lac",planAddLake:"Ajouter",planIn:"Dans ma sortie",planFull:"Une sortie peut compter jusqu’à {n} lacs.",planNone:"Aucun lac ensemencé ne correspond. Essayez une plus grande distance, un autre poisson, ou décochez une case.",planMore:"Afficher {n} autres lacs",planLines:"Les distances sont à vol d’oiseau. La route est plus longue. « À proximité » : une rampe à moins de {a} km ou un camping à moins de {b} km. Cette rampe peut être sur un autre plan d’eau : vérifiez avant de partir.",planAway:"Aussi dans votre sortie (touchez pour retirer)",planSaveOne:"Enregistrer la sortie (1 lac)",planSaveN:"Enregistrer la sortie ({n} lacs)",planSaved:"Sortie enregistrée.",planNext:"Ma prochaine sortie",planNextMany:"Mes prochaines sorties",planInDays:"Dans {n} jours",planTomorrow:"Demain",planNow:"En cours",planOpenPlan:"Ouvrir ce plan",planWx:"Météo",planWxLater:"S’affiche environ {n} jours avant le départ",planWxLoading:"Chargement des prévisions…",planWxNotYet:"Les prévisions ne couvrent pas encore vos dates",planWxNone:"Pas de prévisions pour l’instant. Il faut du réseau.",planWxSaved:"Enregistré : {when}.",planWxRest:"Les jours suivants s’afficheront à l’approche de la date.",planWxSource:"Source des données : Environnement et Changement climatique Canada.",planFromLake:"À {d} du lac",planBooking:"Réserver",planRules:"Règlements de pêche, zone {z}",planSeason:"Vérifiez que la saison est ouverte à vos dates",planOpen:"Ouvrir",planStartTrip:"Démarrer une sortie",planOpenTrip:"Ouvrir ma sortie de pêche",planBring:"Quoi apporter",planBringSub:"Votre liste",planOf:"{a} sur {b}",planSoon:"Le {d}, un bouton vert « Démarrer une sortie » s’affichera ici.",planSend:"Envoyer à un ami",planOffline:"Enregistré sur votre téléphone : vous pouvez l’ouvrir au lac sans réseau.",planDelete:"Supprimer le plan",planDelAsk:"Supprimer ce plan?",planDeleted:"Plan supprimé.",planAnother:"Planifier une autre sortie",planPastTitle:"Plans passés",planAgain:"Réutiliser",planTextTitle:"Sortie de pêche :",
   photoAdd:"Ajouter une photo",photoAddForm:"📷 Ajouter une photo",photoChange:"Changer la photo",photoRemove:"Retirer la photo",photoRemoveSure:"Touchez encore pour retirer la photo",photoRemoved:"Photo retirée.",photoShare:"Partager l’image",photoFriend:"Ce que voit un ami",photoLake:"Afficher le nom du lac",photoLakeNote:"Désactivé à moins que vous l’activiez : votre coin reste le vôtre. Les photos restent sur votre téléphone.",photoDone:"Fermer",photoSaved:"Photo enregistrée.",photoSaveFail:"La photo n’a pas pu être enregistrée. Votre prise est intacte.",photoBad:"L’application n’a pas pu lire cette image. Essayez-en une autre.",photoGone:"Cette photo n’est pas sur cet appareil.",photoAlt:"Photo de votre prise : {fish}",photoChosen:"La photo choisie",photoDownloaded:"Image enregistrée dans vos téléchargements.",photoShareFail:"Impossible de partager l’image.",
+  regOwn:"Ce plan d’eau a ses propres règles",regOwnSub:"Là où elles diffèrent des règles de la zone ci-dessus, suivez celles-ci.",regOwnOnly:"L’Ontario n’a pas de limite de zone pour ce poisson ici; voici donc les règles.",regKey:"S = permis de pêche sportive, C = permis de pêche écologique.",regExtra:"Possibilité de pêche supplémentaire",regApplies:"S’applique à",regLimit:"Limite",regSize:"Taille",regBait:"Appâts",regGear:"Hameçons et lignes",regOther:"Aussi",regTime:"Heures",regTag:"Étiquette",regHold:"Garde du poisson",regYearTag:"Règles de l’Ontario {year}",regFrom:"Tiré du Résumé des règlements de pêche {year} de l’Ontario. Ce n’est pas le texte légal complet, et une ordonnance de modification peut changer une règle en cours d’année.",regCheckYear:"Vérifier les règlements de pêche {year}",
   tripsCatches:"Sorties et prises",logbookSub:"Votre carnet, conserv\u00e9 sur cet appareil.",
   findFishHead:"\uD83D\uDD0E Trouver du poisson",findFishSub:"Trouvez les lacs o\u00f9 vit une esp\u00e8ce, pr\u00e8s de vous.",
   modeAny:"Partout o\u00f9 vit le poisson",modeStocked:"Lacs ensemenc\u00e9s seulement",
@@ -915,7 +917,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8o";
+const APP_VERSION="v8p";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -2442,7 +2444,8 @@ function assignFMZ(){
   // exception or an additional opportunity. Free, offline, and exact.
   const wli=String(l.waterbodyId||"").trim();
   if(wli){
-   const hit=(exceptionIndex.get(wli)||[]).concat(additionalIndex.get(wli)||[])[0];
+   const own=(exceptionIndex.get(wli)||[]).concat(additionalIndex.get(wli)||[]);
+   const hit=own.find(r=>!r.place)||own[0];
    if(hit&&hit.zone){l.fmz=Number(hit.zone);return}
   }
  });
@@ -4281,7 +4284,6 @@ function regulationUrl(l){return l.fmz?`${REGS_BASE}${l.fmz}`:"https://www.ontar
 
 
 const ONTARIO_REGS_SUMMARY_URL="https://www.ontario.ca/document/ontario-fishing-regulations-summary";
-const ONTARIO_REGS_UPDATED="2026-08-04";
 const ECCC_ALERTS_API="https://api.weather.gc.ca/collections/weather-alerts/items";
 const ECCC_WEATHER_HOME="https://weather.gc.ca/";
 
@@ -4321,46 +4323,11 @@ async function weatherAlertsForLake(l){
 function officialRuleSource(l){
  return l&&l.fmz?`${REGS_BASE}${l.fmz}`:ONTARIO_REGS_SUMMARY_URL;
 }
-function regulationConfidence(l,species){
- const r=resolveVerifiedRule(l,species);
- if(r.status==="zone") return {level:"verified",label:"Verified 2026 zone rule"};
- if(r.status==="exception") return {level:"exception",label:"Waterbody exception — verify exact rule"};
- return {level:"official",label:"Official Ontario rule required"};
-}
-const VERIFIED_ZONE_RULES={
-  "11":{
-    "Brook Trout":{season:"Feb 15 – Sep 30",sport:"5",conservation:"2",size:"Sport: max 1 over 31 cm • Conservation: none over 31 cm",source:"Ontario 2026 FMZ 11"}
-  },
-  "17":{
-    "Brook Trout":{season:"4th Saturday in Apr – Sep 30",sport:"2",conservation:"1",size:"No zone-wide size restriction stated",source:"Ontario 2026 FMZ 17"},
-    "Brown Trout":{season:"4th Saturday in Apr – Sep 30",sport:"5",conservation:"2",size:"No zone-wide size restriction stated",source:"Ontario 2026 FMZ 17"}
-  },
-  "10":{
-    "Brook Trout":{season:"Jan 1 – Sep 30",sport:"5",conservation:"2",size:"No zone-wide size restriction stated",source:"Ontario 2026 FMZ 10"},
-    "Brown Trout":{season:"Open all year",sport:"5",conservation:"2",size:"No zone-wide size restriction stated",source:"Ontario 2026 FMZ 10"},
-    "Channel Catfish":{season:"Open all year",sport:"12",conservation:"6",size:"No zone-wide size restriction stated",source:"Ontario 2026 FMZ 10"}
-  }
-};
-const KNOWN_WATERBODY_EXCEPTION_NAMES={
- "11":["cut lake","french river provincial park","green lake","lake nipissing","lake temagami","mcconnell lake","shanty lake","surecatch lake","trout lake"],
- "17":["lake scugog","trent river"]
-};
 function canonicalSpecies(s){
  const x=String(s||"").trim().toLowerCase();
  const map={"brook trout":"Brook Trout","brown trout":"Brown Trout","channel catfish":"Channel Catfish"};
  return map[x]||String(s||"").trim();
 }
-function hasKnownWaterbodyException(l){
- const names=KNOWN_WATERBODY_EXCEPTION_NAMES[String(l.fmz)]||[];
- return names.includes(String(l.name||"").trim().toLowerCase());
-}
-function resolveVerifiedRule(l,species){
- const sp=canonicalSpecies(species),zone=VERIFIED_ZONE_RULES[String(l.fmz)]||{},rule=zone[sp]||null;
- if(!rule)return {status:"unverified",species:sp};
- if(hasKnownWaterbodyException(l))return {status:"exception",species:sp,rule};
- return {status:"zone",species:sp,rule};
-}
-
 let fullRegs=null,fullRegsLoaded=false,zoneRuleIndex=new Map(),exceptionIndex=new Map(),additionalIndex=new Map();
 
 /* Regulations go stale on a schedule, and stale fishing rules are the one
@@ -4376,7 +4343,7 @@ let fullRegs=null,fullRegsLoaded=false,zoneRuleIndex=new Map(),exceptionIndex=ne
    So the app checks rather than trusting the calendar. The year is read from
    the file's own metadata rather than hardcoded, so regenerating the data is
    all that is needed to clear the warning. */
-const REGS_YEAR_FALLBACK=2026;
+const REGS_YEAR_FALLBACK=2027;
 function regsYear(){
  const y=fullRegs&&fullRegs.meta&&Number(fullRegs.meta.year);
  return Number.isFinite(y)&&y>2000?y:REGS_YEAR_FALLBACK;
@@ -4395,62 +4362,49 @@ function regsStaleNote(){
 }
 async function loadFullRegulations(){
  try{
-  fullRegs=await fetch("ontario-regulations-2026.json").then(r=>r.json());
+  fullRegs=await fetch("ontario-regulations-2027.json").then(r=>r.json());
   fullRegs.zoneRules.forEach(r=>zoneRuleIndex.set(`${r.zone}|${canonicalSpecies(r.species)}`,r));
   const add=(map,k,v)=>{if(!map.has(k))map.set(k,[]);map.get(k).push(v)};
-  fullRegs.exceptions.forEach(r=>{if(r.wli)add(exceptionIndex,String(r.wli),r)});
-  fullRegs.additional.forEach(r=>{if(r.wli)add(additionalIndex,String(r.wli),r)});
+  /* one rule can cover many waters: a lake system, a park, half a zone */
+  const places=fullRegs.places||{},watersOf=r=>r.place?places[r.place]||[]:r.wli?[r.wli]:[];
+  fullRegs.exceptions.forEach(r=>watersOf(r).forEach(w=>add(exceptionIndex,String(w),r)));
+  fullRegs.additional.forEach(r=>watersOf(r).forEach(w=>add(additionalIndex,String(w),r)));
   fullRegsLoaded=true;assignFMZ();apply();
- }catch(e){console.warn("Full 2026 regulations unavailable",e)}
+ }catch(e){console.warn("Full regulations unavailable",e)}
 }
-function fullRuleFor(l,species){
- const sp=canonicalSpecies(species), wli=String(l.waterbodyId||"");
- const ex=(exceptionIndex.get(wli)||[]).filter(r=>!r.species||canonicalSpecies(r.species)===sp);
- const add=(additionalIndex.get(wli)||[]).filter(r=>!r.species||canonicalSpecies(r.species)===sp);
- const zone=zoneRuleIndex.get(`${l.fmz}|${sp}`)||null;
- return {sp,zone,exceptions:ex,additional:add,general:fullRegs&&fullRegs.zoneGeneral?fullRegs.zoneGeneral[String(l.fmz)]||{}:{}};
+/* The rules a water has of its own. A rule can cover only part of a water, or
+   a whole group of them, so the words saying where it applies stay with it. */
+function ownRulesHtml(r){
+ const rows=[...r.exceptions,...r.additional.map(x=>({...x,extra:true}))]
+  .sort((a,b)=>(a.where?1:0)-(b.where?1:0)||String(a.where||"").localeCompare(String(b.where||"")));
+ if(!rows.length)return "";
+ const line=(k,v)=>v?`<span><small>${t(k)}</small>${esc(v)}</span>`:"";
+ let last="";
+ const html=rows.map(x=>{
+  const w=x.where&&x.where!==last?x.where:"";last=x.where||"";
+  return `<div class="exRow">${line("regApplies",w)}${x.extra?`<span class="exKind">${t("regExtra")}</span>`:""}${
+   line("season",x.season)}${line("regLimit",x.limit)}${line("regSize",x.size)}${line("regBait",x.bait)}${
+   line("regGear",x.gear)}${line("regTime",x.time)}${line("regTag",x.tag)}${line("regHold",x.impound)}${line("regOther",x.general)}</div>`;
+ }).join("");
+ return `<div class="ruleAlert"><b>${t("regOwn")}</b><p>${t(r.zone?"regOwnSub":"regOwnOnly")}${rows.some(x=>x.limit)?" "+t("regKey"):""}</p>${html}</div>`;
 }
 function fullRegCard(l,species){
- if(!fullRegsLoaded)return exactRuleCard(l,species);
- const r=fullRuleFor(l,species);
- if(r.exceptions.length||r.additional.length){
-  const rows=[...r.exceptions.map(x=>({kind:"Waterbody exception",...x})),...r.additional.map(x=>({kind:"Additional fishing opportunity",...x}))];
-  return `<div class="regCard exception"><div class="regTitle"><b>⚠️ ${esc(r.sp)} — FMZ ${l.fmz}</b><span>Exact waterbody rule found</span></div>
-   ${rows.map(x=>`<div class="exactException"><b>${esc(x.kind)}</b>${x.season?`<span>Season: ${esc(x.season)}</span>`:""}${x.limit?`<span>Limit: ${esc(x.limit)}</span>`:""}${x.size?`<span>Size: ${esc(x.size)}</span>`:""}${x.bait?`<span>Bait: ${esc(x.bait)}</span>`:""}${x.gear?`<span>Gear: ${esc(x.gear)}</span>`:""}${x.time?`<span>Time: ${esc(x.time)}</span>`:""}</div>`).join("")}
+ const r=fullRegsLoaded&&l.fmz?speciesRule(l,species):null;
+ if(!r||!(r.zone||r.exceptions.length||r.additional.length))return regulationCard(l,species);
+ const own=ownRulesHtml(r),g=(fullRegs.zoneGeneral||{})[String(l.fmz)]||{},z=r.zone;
+ return `<div class="regCard ${own?"exception":"verified"}"><div class="regTitle"><b>🎣 ${esc(speciesLabel(species))} — FMZ ${l.fmz}</b><span>${t("regYearTag").replace("{year}",regsYear())}</span></div>
+   ${z?`<div class="regGrid exact"><div><small>${t("sportLimit")}</small><b>${esc(z.sport||"—")}</b></div><div><small>${t("conservationLimit")}</small><b>${esc(z.conservation||"—")}</b></div><div><small>${t("season")}</small><b>${esc(z.season||"—")}</b></div><div><small>Aggregate trout/salmon</small><b>${esc(z.aggregate||"—")}</b></div></div>`:""}
+   ${own}
+   ${g.bait?`<p class="ruleNote"><b>${t("regBait")}:</b> ${esc(g.bait)}</p>`:""}${g.gear?`<p class="ruleNote"><b>${t("regGear")}:</b> ${esc(g.gear)}</p>`:""}${g.general?`<p class="ruleNote">${esc(g.general)}</p>`:""}
+   <p class="regWarning">${t("regFrom").replace("{year}",regsYear())}</p>
    <a target="_blank" rel="noopener" href="${officialRuleSource(l)}">${t("verify")}</a></div>`;
- }
- if(r.zone){
-  const g=r.general||{};
-  return `<div class="regCard verified"><div class="regTitle"><b>🎣 ${esc(r.sp)} — FMZ ${l.fmz}</b><span>Imported 2026 Ontario data</span></div>
-   <div class="regGrid exact"><div><small>${t("sportLimit")}</small><b>${esc(r.zone.sport||"—")}</b></div><div><small>${t("conservationLimit")}</small><b>${esc(r.zone.conservation||"—")}</b></div><div><small>${t("season")}</small><b>${esc(r.zone.season||"—")}</b></div><div><small>Aggregate trout/salmon</small><b>${esc(r.zone.aggregate||"—")}</b></div></div>
-   ${g.bait?`<p class="ruleNote"><b>Bait:</b> ${esc(g.bait)}</p>`:""}${g.gear?`<p class="ruleNote"><b>Gear:</b> ${esc(g.gear)}</p>`:""}${g.general?`<p class="ruleNote">${esc(g.general)}</p>`:""}
-   <p class="regWarning">Imported from Ontario's 2026 open regulation workbook. Ontario states the dataset is not a complete legal representation; variation orders may supersede it.</p>
-   <a target="_blank" rel="noopener" href="${officialRuleSource(l)}">${t("verify")}</a></div>`;
- }
- return regulationCard(l,r.sp);
-}
-
-function exactRuleCard(l,species){
- const r=resolveVerifiedRule(l,species);
- if(r.status==="zone"){
-  return `<div class="regCard verified"><div class="regTitle"><b>🎣 ${esc(r.species)} — FMZ ${l.fmz}</b><span>Verified zone-wide 2026 rule</span></div>
-  <div class="regGrid exact"><div><small>${t("sportLimit")}</small><b>${esc(r.rule.sport)}</b></div><div><small>${t("conservationLimit")}</small><b>${esc(r.rule.conservation)}</b></div><div><small>Slot / size</small><b>${esc(r.rule.size)}</b></div><div><small>${t("season")}</small><b>${esc(r.rule.season)}</b></div></div>
-  <p class="regWarning">These are catch/possession limits for the selected licence type. Zone-wide rule shown only when the app has not identified a packaged waterbody exception. Fish sanctuaries, bait/gear rules and variation orders can still override normal rules.</p>
-  <div class="sourceStamp">Ontario 2026 regulations • current-summary check: Aug. 4, 2026</div>
-  <a target="_blank" rel="noopener" href="${officialRuleSource(l)}">Verify Current FMZ ${l.fmz} Regulations</a></div>`;
- }
- if(r.status==="exception"){
-  return `<div class="regCard exception"><div class="regTitle"><b>⚠️ ${esc(r.species)} — special waterbody</b><span>Exception check required</span></div>
-  <p>This lake is identified in the packaged Ontario waterbody-exception index for FMZ ${l.fmz}. The app will not substitute the normal zone-wide limit, season or slot size.</p><div class="exceptionChecklist"><span>✓ Zone identified</span><span>✓ Species identified</span><span>⚠ Waterbody exception applies</span></div><a target="_blank" rel="noopener" href="${officialRuleSource(l)}">Open Exact Ontario Exception</a></div>`;
- }
- return regulationCard(l,r.species);
 }
 
 function regulationCard(l,species){
  const sp=species||"selected species";
  if(!l.fmz)return `<div class="regCard warning"><b>Limits &amp; slot sizes</b><p>FMZ could not be determined for this lake. Open Ontario's current regulations before fishing.</p><a target="_blank" rel="noopener" href="${regulationUrl(l)}">Check Official Regulations</a></div>`;
  return `<div class="regCard">
-   <div class="regTitle"><b>🎣 ${esc(sp)} — FMZ ${l.fmz}</b><span>2026 rules</span></div>
+   <div class="regTitle"><b>🎣 ${esc(sp)} — FMZ ${l.fmz}</b><span>${t("regYearTag").replace("{year}",regsYear())}</span></div>
    <div class="regGrid">
      <div><small>${t("sportLimit")}</small><b>See official rule</b></div>
      <div><small>${t("conservationLimit")}</small><b>See official rule</b></div>
@@ -4543,8 +4497,8 @@ function regCategoryFor(species,fmz){
 
 /* Everything known about one species on one lake. */
 function speciesRule(l,species){
- const cat=regCategoryFor(species,l.fmz);
- const cats=regCategoriesFor(species);
+ const cats=regCategoriesFor(species),named=canonicalSpecies(species);
+ const cat=regCategoryFor(species,l.fmz)||(zoneRuleIndex.has(`${l.fmz}|${named}`)?named:null);
  const wli=String(l.waterbodyId||"").trim();
  // A waterbody exception overrides the zone table, so it is looked up first
  // and reported even when it carries no species of its own.
@@ -4580,22 +4534,11 @@ function speciesRuleCard(l,species){
   body+=`<p class="setNote">Ontario's FMZ ${esc(l.fmz)} table does not list a catch limit under this species' name. That does not mean there is no rule — check the official summary before keeping one.</p>`;
  }
 
- if(r.exceptions.length){
-  body+=`<div class="ruleAlert"><b>This waterbody has its own rule</b>
-   <p>A waterbody exception is listed for this lake, and it overrides the zone limit above.</p>
-   ${r.exceptions.slice(0,3).map(e=>`<div class="exRow">
-     ${e.season?`<span><small>Season</small>${esc(e.season)}</span>`:""}
-     ${e.limit?`<span><small>Limit</small>${esc(e.limit)}</span>`:""}
-     ${e.size?`<span><small>Size</small>${esc(e.size)}</span>`:""}
-   </div>`).join("")}</div>`;
- }
- if(r.additional.length){
-  body+=`<p class="setNote">An additional fishing opportunity is also listed for this waterbody.</p>`;
- }
+ body+=ownRulesHtml(r);
 
  return `<div class="ruleDrawer">
   ${plateFor(species,"plate")}
-  <div class="ruleHead"><b>${esc(speciesLabel(species))}</b><span>FMZ ${esc(l.fmz)} • 2026</span></div>
+  <div class="ruleHead"><b>${esc(speciesLabel(species))}</b><span>FMZ ${esc(l.fmz)} • ${regsYear()}</span></div>
   ${body}
   <p class="ruleFine">Summary only. Sanctuaries, bait and gear restrictions and in-season variation orders can all change this.</p>
   <a class="ruleLink" target="_blank" rel="noopener" href="${officialRuleSource(l)}">Verify on Ontario's official FMZ ${esc(l.fmz)} page</a>
@@ -4696,7 +4639,7 @@ ${presentBlock(l)}
  <div id="lake-camping" class="tabAnchor"></div>${lakeCampingCard(l)}
  <div class="infoCard"><h3>Fishing information</h3><p>Stocking records are useful planning information, but fishing seasons, limits and exceptions can change. Check Ontario's current regulations before fishing.</p>
  <div class="actionstack">
- <a class="secondaryAction" target="_blank" rel="noopener" href="https://www.ontario.ca/document/ontario-fishing-regulations-summary">Check 2026 Fishing Regulations</a>
+ <a class="secondaryAction" target="_blank" rel="noopener" href="https://www.ontario.ca/document/ontario-fishing-regulations-summary">${t("regCheckYear").replace("{year}",regsYear())}</a>
  <a class="secondaryAction" target="_blank" rel="noopener" href="https://www.ontario.ca/fishonline">Open Ontario Fish ON-Line</a>
  </div></div>
  <a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}">Get Directions</a>`;
@@ -7094,7 +7037,7 @@ function helpMarkup(){
  </div>
  <div class="aboutBlock"><h3>${t("dataSources")}</h3>
   <a target="_blank" rel="noopener" href="https://www.ontario.ca/fishonline">Ontario Fish ON-Line / ON-Pêche</a>
-  <a target="_blank" rel="noopener" href="https://www.ontario.ca/document/ontario-fishing-regulations-summary">2026 Ontario Fishing Regulations Summary</a>
+  <a target="_blank" rel="noopener" href="https://www.ontario.ca/document/ontario-fishing-regulations-summary">${regsYear()} Ontario Fishing Regulations Summary</a>
   <a target="_blank" rel="noopener" href="https://weather.gc.ca/">Environment Canada Weather</a>
  </div>
  ${speciesArtCredit?`<div class="aboutBlock"><h3>${t("illustrations")}</h3>
