@@ -917,7 +917,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="v8p";
+const APP_VERSION="v8q";
 /* Offline map saving rides on the service worker, and the service worker
    only registers over http(s). Inside the App Store wrapper the page loads
    over stockedlakes://, WKWebView will not run a service worker on a custom
@@ -3353,6 +3353,17 @@ function plateFor(species,cls){
   <figcaption class="plateCap"><i>${esc(a.sci||"")}</i><span>${t("plateNote")}</span></figcaption>
  </figure>`;
 }
+
+/* A picture that does not arrive (weak signal) is asked for twice more, then
+   its box goes away. A broken-image mark tells the angler nothing. */
+document.addEventListener("error",e=>{
+ const img=e.target;
+ if(!img||img.tagName!=="IMG"||!img.closest(".plate,.findPlate"))return;
+ const n=Number(img.dataset.tries||0);
+ if(n>=2){img.closest("figure").remove();return}
+ img.dataset.tries=n+1;
+ setTimeout(()=>{if(img.isConnected)img.src=img.getAttribute("src").split("?")[0]+"?try="+(n+1)},n?3000:800);
+},true);
 
 /* "About 12 km N of Apsley." Nearest wins, but a town people have heard of
    beats a hamlet slightly further away, so distance is discounted by

@@ -3,7 +3,7 @@
    load isn't blocked on ~12 MB. Live government API calls always go to the
    network so regulations and advisories are never served stale. */
 
-const VERSION = "v8p";
+const VERSION = "v8q";
 const SHELL = `osl-shell-${VERSION}`;
 /* Deliberately NOT versioned. The data cache used to be osl-data-${VERSION},
    and activate deletes every cache that is not current — so every app update
@@ -190,9 +190,15 @@ self.addEventListener("fetch", e => {
   if (DATA_FILES.some(f => url.pathname.endsWith(f)) || isPlate(url.pathname)) {
     e.respondWith(
       caches.open(DATA).then(async c => {
-        const hit = await c.match(req);
+        /* A sign-in or error page can come back as a good answer to a picture
+           request. Only a real picture is kept, and only one is served. */
+        const plate = isPlate(url.pathname);
+        const usable = r => !plate || /^image\//.test(r.headers.get("content-type") || "");
+        const key = plate ? url.origin + url.pathname : req;
+        let hit = await c.match(key);
+        if (hit && !usable(hit)) hit = undefined;
         const refresh = fetch(req).then(res => {
-          if (res.ok) c.put(req, res.clone());
+          if (res.ok && usable(res)) c.put(key, res.clone());
           return res;
         }).catch(() => hit);
         return hit || refresh;
